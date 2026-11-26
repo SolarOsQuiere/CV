@@ -1,0 +1,437 @@
+/* Planes pendientes: bolsa de tela y galleta de la suerte. Fondo granate con farolillos y oro. */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(0.8rem, 3vh, 2rem) 0.8rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background:
+        radial-gradient(ellipse at 50% 30%, rgba(255, 190, 90, 0.16) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 0%, #4a0f16 0%, #230509 60%, #110204 100%);
+    outline: none;
+    color: #fff;
+    font-family: "Muli", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    animation: entrar 0.5s ease both;
+}
+
+/* ---------- Farolillos de fondo ---------- */
+.fondo { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+
+.farol {
+    position: absolute;
+    left: var(--x);
+    top: 0;
+    width: var(--s);
+    height: calc(var(--s) * 1.25);
+    border-radius: 45% 45% 40% 40%;
+    background: radial-gradient(circle at 40% 30%, #ff8a5c 0%, #d4252c 55%, #7d0d14 100%);
+    box-shadow: 0 0 1.2rem rgba(255, 120, 70, 0.55);
+    transform-origin: 50% calc(var(--y) * -1);
+    translate: 0 var(--y);
+    opacity: 0.8;
+    animation: mecer var(--d) ease-in-out var(--t) infinite alternate;
+}
+
+.farol::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    width: 1px;
+    height: var(--y);
+    background: rgba(255, 210, 140, 0.45);
+}
+
+.farol::after {
+    content: "";
+    position: absolute;
+    left: 25%;
+    right: 25%;
+    top: -0.12rem;
+    height: 0.2rem;
+    border-radius: 2px;
+    background: #f5c15d;
+}
+
+/* ---------- Escena ---------- */
+.escena { position: relative; width: min(100%, 34rem); }
+
+.head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 0.6rem; }
+
+.head-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    font-family: "Saira Extra Condensed", "Muli", sans-serif;
+    font-size: clamp(1.8rem, 6vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #ffe3a3;
+}
+
+.head-icono { color: #f5c15d; filter: drop-shadow(0 0 8px rgba(245, 193, 93, 0.7)); }
+.head-count { margin: 0.1rem 0 0; color: rgba(255, 255, 255, 0.65); font-size: 0.9rem; }
+.head-count strong { color: #ffd27a; }
+
+.close {
+    appearance: none;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    height: 44px;
+    padding: 0 1.1rem;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.close:hover { background: rgba(255, 255, 255, 0.18); }
+.close:focus-visible, .btn:focus-visible, .bolsa:focus-visible, .ficha:focus-visible { outline: 2px solid #ffd27a; outline-offset: 3px; }
+
+/* ---------- Zona: galleta arriba, bolsa abajo ---------- */
+.zona { position: relative; display: flex; flex-direction: column; align-items: center; }
+
+.escenario {
+    position: relative;
+    width: 100%;
+    height: clamp(20rem, 46vh, 22rem);
+}
+
+/* ---------- La bolsa ---------- */
+.bolsa {
+    appearance: none;
+    position: relative;
+    width: clamp(9rem, 34vw, 11.5rem);
+    margin-top: -1.2rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    transform-origin: 50% 100%;
+    -webkit-tap-highlight-color: transparent;
+    animation: respirar 3.6s ease-in-out infinite;
+}
+
+.bolsa:disabled { cursor: default; }
+.bolsa-svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.5)); transition: filter 0.3s ease; }
+.bolsa:not(:disabled):hover .bolsa-svg { filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 18px rgba(255, 190, 90, 0.65)); }
+
+.bolsa-sombra {
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    bottom: -0.5rem;
+    height: 0.9rem;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.45);
+    filter: blur(6px);
+    z-index: -1;
+}
+
+.bolsa.is-cayendo { animation: caer 1.2s cubic-bezier(0.3, 0.1, 0.4, 1) both; }
+.fase-agitando .bolsa { animation: agitar 1.3s ease-in-out both; }
+.bolsa-cuerda { fill: none; stroke: #c1272d; stroke-width: 6; stroke-linecap: round; }
+.bolsa-cola { stroke-width: 4; }
+.bolsa-nudo { fill: #d9363c; stroke: #8f1a1f; stroke-width: 2; }
+.bolsa-parche { fill: #c1272d; stroke: #f5c15d; stroke-width: 3; }
+.bolsa-parche-borde { fill: none; stroke: rgba(245, 193, 93, 0.6); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.bolsa-signo { fill: #ffe3a3; font-family: "Saira Extra Condensed", "Muli", sans-serif; font-size: 40px; font-weight: 700; }
+.bolsa-puntadas { fill: none; stroke: rgba(255, 235, 190, 0.55); stroke-width: 2; stroke-dasharray: 6 5; stroke-linecap: round; }
+
+/* ---------- La galleta ---------- */
+.galleta {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: min(78%, 16.5rem);
+    margin-left: calc(min(78%, 16.5rem) / -2);
+    transform-origin: 50% 70%;
+    animation: salir 1.1s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+.galleta-svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.4)); }
+.galleta-sombra { fill: rgba(0, 0, 0, 0.35); }
+.galleta-brillo { fill: none; stroke: rgba(255, 255, 255, 0.5); stroke-width: 4; stroke-linecap: round; }
+
+.mitad { transform-origin: 120px 120px; transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+.fase-abierta .izq { transform: translate(-34px, 8px) rotate(-20deg); }
+.fase-abierta .der { transform: translate(34px, 8px) rotate(20deg); }
+
+/* Chispas al partirse */
+.chispas { position: absolute; left: 50%; top: 52%; width: 0; height: 0; pointer-events: none; }
+.chispa { position: absolute; left: -0.2rem; top: -0.2rem; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: #ffe3a3; box-shadow: 0 0 8px #f5c15d; opacity: 0; }
+.fase-abierta .chispa { animation: chispa 1s ease-out var(--d) both; }
+
+/* ---------- El papel ---------- */
+.papel {
+    position: absolute;
+    left: 50%;
+    top: 56%;
+    z-index: 2;
+    box-sizing: border-box;
+    width: min(92vw, 25rem);
+    margin-left: calc(min(92vw, 25rem) / -2);
+    padding: 1.1rem 1.4rem 1.2rem;
+    border-radius: 6px;
+    background:
+        linear-gradient(90deg, rgba(193, 39, 45, 0.9) 0 0.45rem, transparent 0.45rem calc(100% - 0.45rem), rgba(193, 39, 45, 0.9) calc(100% - 0.45rem)),
+        linear-gradient(#fdf3d9, #f4e2b4);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+    color: #3a2410;
+    text-align: center;
+    transform-origin: 50% 0;
+    animation: desplegar 0.8s cubic-bezier(0.2, 0.9, 0.3, 1) 0.35s both;
+}
+
+.papel-sello { margin: 0 0 0.3rem; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.3em; text-transform: uppercase; color: #a3262b; }
+.papel-icono { display: block; margin-bottom: 0.2rem; font-size: 1.9rem; color: #c1272d; }
+.papel-titulo { margin: 0 0 0.35rem; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.25rem, 4.5vw, 1.6rem); line-height: 1.2; }
+.papel-texto { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 1rem; font-style: italic; line-height: 1.45; color: #5a3d20; }
+.papel-categoria { display: inline-block; margin-top: 0.7rem; padding: 0.1rem 0.7rem; border: 1px solid #c1272d; border-radius: 999px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #a3262b; }
+
+/* Al releer un plan ya sacado no se repite la animacion */
+.is-estatica .galleta, .is-estatica .papel, .is-estatica .chispa { animation: none; }
+.is-estatica .mitad { transition: none; }
+
+/* ---------- Mensaje y acciones ---------- */
+.mensaje { min-height: 1.4em; margin: 1.1rem 0 0.7rem; text-align: center; font-size: 0.95rem; color: rgba(255, 255, 255, 0.8); }
+.acciones { display: flex; justify-content: center; min-height: 44px; }
+
+.btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 1.3rem;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.btn:hover:not(:disabled) { transform: translateY(-1px); background: rgba(255, 255, 255, 0.2); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn-principal { border-color: #f5c15d; background: #b8232a; }
+.btn-principal:hover:not(:disabled) { background: #d12d34; }
+
+/* ---------- Historial ---------- */
+.historial { margin-top: 1.2rem; padding-top: 0.9rem; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.historial-titulo { margin: 0 0 0.6rem; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255, 227, 163, 0.75); }
+.fichas { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0; padding: 0; list-style: none; }
+
+.ficha {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid rgba(245, 193, 93, 0.35);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffe9bd;
+    font: inherit;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.ficha:hover:not(:disabled) { background: rgba(245, 193, 93, 0.2); }
+.ficha:disabled { opacity: 0.5; cursor: default; }
+.ficha.is-actual { border-color: #f5c15d; background: rgba(245, 193, 93, 0.25); }
+
+/* ---------- Animaciones ---------- */
+@keyframes entrar { from { opacity: 0; } to { opacity: 1; } }
+
+@keyframes mecer { from { rotate: -7deg; } to { rotate: 7deg; } }
+
+@keyframes respirar {
+    0%, 100% { transform: translateY(0) scale(1, 1); }
+    50% { transform: translateY(-4px) scale(1.015, 0.99); }
+}
+
+/* La bolsa cae desde arriba, rebota y se aplasta un poco */
+@keyframes caer {
+    0% { transform: translateY(-85vh) rotate(-12deg); }
+    55% { transform: translateY(0) rotate(3deg) scale(1.08, 0.88); }
+    72% { transform: translateY(-1.6rem) rotate(-2deg) scale(0.97, 1.05); }
+    86% { transform: translateY(0) scale(1.03, 0.97); }
+    100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes agitar {
+    0%, 100% { transform: rotate(0) scale(1); }
+    10% { transform: rotate(-9deg) translateX(-6px) scale(1.04, 0.96); }
+    22% { transform: rotate(9deg) translateX(6px) scale(0.97, 1.04); }
+    34% { transform: rotate(-8deg) translateX(-5px); }
+    46% { transform: rotate(8deg) translateX(5px); }
+    58% { transform: rotate(-6deg) translateX(-4px); }
+    70% { transform: rotate(6deg) translateX(4px); }
+    82% { transform: rotate(-3deg) scale(1.06, 0.94); }
+}
+
+/* La galleta sale de la bolsa (abajo), gira y se coloca arriba */
+@keyframes salir {
+    0% { transform: translateY(19rem) scale(0.2) rotate(-50deg); opacity: 0; }
+    35% { opacity: 1; }
+    65% { transform: translateY(-1.6rem) scale(1.12) rotate(14deg); }
+    82% { transform: translateY(0.3rem) scale(0.98) rotate(-4deg); }
+    100% { transform: translateY(0) scale(1) rotate(0); opacity: 1; }
+}
+
+@keyframes desplegar {
+    0% { transform: scaleY(0) rotateX(-70deg); opacity: 0; }
+    60% { opacity: 1; }
+    100% { transform: scaleY(1) rotateX(0); opacity: 1; }
+}
+
+@keyframes chispa {
+    0% { transform: rotate(var(--a)) translateY(0) scale(1); opacity: 1; }
+    100% { transform: rotate(var(--a)) translateY(-7.5rem) scale(0.2); opacity: 0; }
+}
+
+@media (max-width: 480px) {
+    .papel { padding: 0.9rem 1.1rem 1rem; }
+    .escenario { height: 21.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .overlay, .farol, .bolsa, .bolsa.is-cayendo, .fase-agitando .bolsa, .galleta, .papel, .chispa { animation: none; }
+    .mitad { transition: none; }
+    .chispas { display: none; }
+}
+
+/* ---------- Pestanas: bolsa al azar / lista ---------- */
+.vistas {
+    display: inline-flex;
+    gap: 0.25rem;
+    margin: 0.2rem auto 0.6rem;
+    padding: 0.25rem;
+    border: 1px solid rgba(245, 193, 93, 0.3);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.25);
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.vista {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 40px;
+    padding: 0 1.1rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: rgba(255, 233, 189, 0.75);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.vista:hover { color: #fff; }
+.vista:focus-visible { outline: 2px solid #ffd27a; outline-offset: 2px; }
+.vista.is-activa { background: #b8232a; color: #fff; box-shadow: 0 2px 10px rgba(184, 35, 42, 0.5); }
+
+/* ---------- Lista de planes ---------- */
+.lista { padding-top: 0.4rem; }
+
+.lista-titulo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 1rem 2px 0.6rem;
+    font-family: "Saira Extra Condensed", "Muli", sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #ffd27a;
+}
+
+.lista-titulo::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(245, 193, 93, 0.5), transparent); }
+.lista-titulo small { order: 2; padding: 0.05rem 0.55rem; border-radius: 999px; background: rgba(245, 193, 93, 0.2); font-size: 0.75rem; letter-spacing: 0; }
+.lista-hechos { color: #8fe3b4; }
+.lista-hechos::after { background: linear-gradient(90deg, rgba(143, 227, 180, 0.45), transparent); }
+.lista-hechos small { background: rgba(143, 227, 180, 0.2); }
+
+.planes { display: flex; flex-direction: column; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+
+.plan-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid rgba(245, 193, 93, 0.28);
+    border-left: 4px solid #c1272d;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(255, 243, 217, 0.1), rgba(255, 243, 217, 0.04));
+    animation: aparecer 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) calc(var(--i, 0) * 70ms) both;
+}
+
+.plan-icono {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ff8a72, #c1272d);
+    box-shadow: 0 0 12px rgba(214, 60, 60, 0.45);
+    color: #fff3d9;
+    font-size: 1.05rem;
+}
+
+.plan-texto-caja { min-width: 0; }
+.plan-titulo { margin: 0 0 0.15rem; font-size: 1.05rem; font-weight: 800; line-height: 1.25; color: #fff1cf; }
+.plan-texto { margin: 0; font-size: 0.9rem; line-height: 1.4; color: rgba(255, 255, 255, 0.72); }
+
+.plan-categoria {
+    display: inline-block;
+    margin-top: 0.45rem;
+    padding: 0.05rem 0.65rem;
+    border: 1px solid rgba(245, 193, 93, 0.5);
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #ffd27a;
+}
+
+/* Los hechos van apagados y en verde, con el titulo tachado */
+.plan-item.is-hecho { border-left-color: #3fb97f; opacity: 0.82; }
+.plan-item.is-hecho .plan-icono { background: radial-gradient(circle at 35% 30%, #7fe6b0, #1f9a63); box-shadow: 0 0 12px rgba(63, 185, 127, 0.4); }
+.plan-item.is-hecho .plan-titulo { text-decoration: line-through; text-decoration-color: rgba(255, 241, 207, 0.5); }
+.plan-item.is-hecho .plan-categoria { border-color: rgba(143, 227, 180, 0.5); color: #8fe3b4; }
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(14px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .plan-item { animation: none; }
+}

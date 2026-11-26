@@ -55,6 +55,7 @@ public partial class MarinaPage : IDisposable
     // Coleccion de logros
     private bool _redFlagsAbiertas;
     private bool _scrabbleAbierto;
+    private bool _planesAbiertos;
     private bool _logrosAbiertos;
     private string? _aviso;
     private DateTimeOffset _ultimaComprobacion = DateTimeOffset.UtcNow;
@@ -196,6 +197,13 @@ public partial class MarinaPage : IDisposable
     private void AbrirScrabble() => _scrabbleAbierto = true;
 
     private void CerrarScrabble() => _scrabbleAbierto = false;
+
+    private void AbrirPlanes() => _planesAbiertos = true;
+
+    private void CerrarPlanes() => _planesAbiertos = false;
+
+    /// <summary>Planes que aun estan en la bolsa (los que no se han hecho).</summary>
+    private static int NumPlanes => MarinaPlanes.Todos.Count(p => !p.Hecho);
 
     private void CerrarLogros() => _logrosAbiertos = false;
 
