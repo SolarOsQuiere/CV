@@ -635,3 +635,47 @@
 @media (max-width: 720px) {
     .scrabble-btn { padding: 0.55rem 0.8rem; font-size: 0.85rem; }
 }
+
+/* ---------- Boton de los planes pendientes (la bolsa), entre el Scrabble y los logros ---------- */
+.planes-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.6rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.planes-btn:hover { transform: translateY(-2px); border-color: #ff7d6e; background: rgba(214, 60, 60, 0.22); }
+.planes-btn:focus-visible { outline: 2px solid #ff7d6e; outline-offset: 3px; }
+.planes-icono { width: 1.7rem; height: 1.7rem; flex-shrink: 0; color: #ff8f7e; filter: drop-shadow(0 0 6px rgba(255, 120, 100, 0.5)); }
+
+.planes-count {
+    padding: 0.05rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(214, 60, 60, 0.3);
+    color: #ffb3a8;
+    font-size: 0.8rem;
+}
+
+/* En pantallas estrechas caben cuatro botones solo con el icono (las etiquetas se quedan en el aria-label). */
+@media (max-width: 560px) {
+    .marina-acciones { gap: 0.4rem; }
+    .planes-btn, .scrabble-btn { padding: 0.55rem 0.7rem; }
+    .planes-btn > span:not(.planes-count), .scrabble-btn > span:not(.scrabble-icono) { display: none; }
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .planes-btn { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(40, 32, 24, 0.78); }
+}

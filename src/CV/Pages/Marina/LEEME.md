@@ -11,6 +11,8 @@ el resto de la web: solo se llega escribiendo `/CV/Marina`.
 | `MarinaConfig.cs` | Ruta, foto y fechas (el momento de la cita y el inicio de la cuenta) |
 | `MarinaLogros.cs` | **La coleccion de logros: aqui se va rellenando** |
 | `Logros/` | La vitrina de logros (`LogrosPanel`: mueble de madera con puertas de cristal que se abren en 3D, objetos sobre peanas y ficha de detalle) y el modelo `Logro` |
+| `MarinaPlanes.cs` | **La lista de planes pendientes** (los papelitos de la bolsa) |
+| `Planes/` | La bolsa y la galleta de la suerte (`PlanesPanel`) y el modelo `Plan` |
 | `Scrabble/` | El Scrabble para dos con chat (ver abajo) |
 | `BlankLayout.razor` | Layout sin cabecera ni menu (solo lo usa esta pagina) |
 | `../../wwwroot/assets/marina/marina.webp` | La foto |
@@ -45,6 +47,15 @@ esta resuelto (localStorage); el boton "Volver a jugar" lo repite.
 - `MarinaRedFlags.cs`: **la coleccion de red flags**. El buscaminas tiene tantas minas como entradas haya aqui (y el campo crece con ellas).
 - `RedFlags/`: `RedFlagsPanel` (juego y expediente), `Tablero` (logica del buscaminas), `RedFlag` (modelo) e iconos SVG.
 - Controles: toque/clic descubre; mantener pulsado, clic derecho o el boton de modo ponen bandera.
+
+## Planes pendientes (la bolsa)
+
+El boton "Planes" abre una bolsa de tela: al entrar cae y rebota; al pulsarla se agita, sale una **galleta de la suerte**, gira, se parte en dos con chispas
+y despliega un papel con el plan. Los planes salen **al azar y sin repetir** hasta que la bolsa se vacia (entonces "Volver a llenar la bolsa"). Debajo
+quedan los ya sacados, que se pueden volver a leer. Todo es CSS y C#, sin JavaScript propio.
+
+- `MarinaPlanes.cs`: **la lista de planes**, donde se va rellenando. Con `Hecho: true` un plan deja de salir de la bolsa.
+- `Planes/`: `PlanesPanel` (la escena: farolillos, bolsa, galleta y papel) y `Plan` (modelo: titulo, descripcion, icono de Font Awesome, categoria y si esta hecho).
 
 ## Scrabble (dos jugadores + chat)
 

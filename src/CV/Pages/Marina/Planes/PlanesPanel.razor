@@ -1,0 +1,222 @@
+@* Planes pendientes: una bolsa de tela de la que se saca un papelito al azar, como una galleta de la suerte china.
+   La bolsa cae al entrar, se agita al pulsarla, sale una galleta, se parte en dos y despliega el plan. *@
+<div class="overlay" role="dialog" aria-modal="true" aria-label="Planes pendientes"
+     tabindex="-1" @ref="_panel" @onclick="OnCerrar" @onkeydown="Teclado">
+
+    @* Farolillos que cuelgan y se mecen al fondo *@
+    <div class="fondo" aria-hidden="true">
+        @for (var i = 0; i < 7; i++)
+        {
+            <span class="farol" style="@EstiloFarol(i)"></span>
+        }
+    </div>
+
+    <div class="escena" @onclick:stopPropagation="true">
+        <header class="head">
+            <div>
+                <h2 class="head-title"><span class="head-icono" aria-hidden="true"><i class="fas fa-gift"></i></span> Planes pendientes</h2>
+                <p class="head-count">
+                    @if (_vista == Vista.Bolsa)
+                    {
+                        <strong>@_bolsa.Count</strong><text>&nbsp;</text>@(_bolsa.Count == 1 ? "papelito" : "papelitos")<text>&nbsp;en la bolsa&nbsp;·&nbsp;</text><strong>@_sacados.Count</strong><text>&nbsp;</text>@(_sacados.Count == 1 ? "sacado" : "sacados")
+                    }
+                    else
+                    {
+                        <strong>@Pendientes.Count</strong><text>&nbsp;</text>@(Pendientes.Count == 1 ? "pendiente" : "pendientes")<text>&nbsp;·&nbsp;</text><strong>@Hechos.Count</strong><text>&nbsp;</text>@(Hechos.Count == 1 ? "hecho" : "hechos")
+                    }
+                </p>
+            </div>
+
+            <button type="button" class="close" aria-label="Volver" @onclick="OnCerrar">
+                <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                <span>Volver</span>
+            </button>
+        </header>
+
+        @* Dos vistas: la bolsa (al azar, con galleta) y la lista con todos los planes *@
+        <div class="vistas" role="tablist" aria-label="Vista de los planes">
+            <button type="button" role="tab" class="vista @(_vista == Vista.Bolsa ? "is-activa" : "")" aria-selected="@(_vista == Vista.Bolsa ? "true" : "false")"
+                    @onclick="() => CambiarVista(Vista.Bolsa)">
+                <i class="fas fa-gift" aria-hidden="true"></i> Bolsa al azar
+            </button>
+            <button type="button" role="tab" class="vista @(_vista == Vista.Lista ? "is-activa" : "")" aria-selected="@(_vista == Vista.Lista ? "true" : "false")"
+                    @onclick="() => CambiarVista(Vista.Lista)">
+                <i class="fas fa-list-ul" aria-hidden="true"></i> Lista
+            </button>
+        </div>
+
+        @if (_vista == Vista.Bolsa)
+        {
+        <div class="zona fase-@(_fase.ToString().ToLowerInvariant()) @(_estatica ? "is-estatica" : "")">
+            @* Aqui sale la galleta y se despliega el papel *@
+            <div class="escenario" aria-live="polite">
+                @if (_fase >= Fase.Saliendo && _actual is { } plan)
+                {
+                    <div class="galleta" @key="_tirada">
+                        <div class="chispas" aria-hidden="true">
+                            @for (var i = 0; i < 14; i++)
+                            {
+                                <span class="chispa" style="--a: @(i * 360 / 14)deg; --d: @(0.04 * i)s"></span>
+                            }
+                        </div>
+
+                        <svg class="galleta-svg" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
+                            <defs>
+                                <linearGradient id="gal-masa" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0" stop-color="#f7cd7a" />
+                                    <stop offset="1" stop-color="#c9822a" />
+                                </linearGradient>
+                            </defs>
+                            <ellipse cx="120" cy="136" rx="86" ry="8" class="galleta-sombra" />
+                            <g class="mitad izq">
+                                <path d="M28 98 C26 38 100 12 120 66 L120 120 C98 108 62 126 28 98 Z" fill="url(#gal-masa)" />
+                                <path d="M40 92 C48 60 84 40 108 64" class="galleta-brillo" />
+                            </g>
+                            <g class="mitad der">
+                                <path d="M212 98 C214 38 140 12 120 66 L120 120 C142 108 178 126 212 98 Z" fill="url(#gal-masa)" />
+                                <path d="M200 92 C192 60 156 40 132 64" class="galleta-brillo" />
+                            </g>
+                        </svg>
+
+                        @if (_fase == Fase.Abierta)
+                        {
+                            <article class="papel">
+                                <p class="papel-sello">Plan pendiente</p>
+                                <span class="papel-icono"><span @key="plan"><i class="fas @plan.Icono" aria-hidden="true"></i></span></span>
+                                <h3 class="papel-titulo">@plan.Titulo</h3>
+                                <p class="papel-texto">@plan.Descripcion</p>
+                                @if (plan.Categoria is { } categoria)
+                                {
+                                    <span class="papel-categoria">@categoria</span>
+                                }
+                            </article>
+                        }
+                    </div>
+                }
+            </div>
+
+            @* La bolsa *@
+            <button type="button" class="bolsa @(_entrando ? "is-cayendo" : "")" disabled="@(Ocupado || Vacia)"
+                    aria-label="@(Vacia ? "La bolsa está vacía" : "Bolsa de planes: pulsa para sacar uno")" @onclick="SacarAsync">
+                <svg class="bolsa-svg" viewBox="0 0 200 230" aria-hidden="true" focusable="false">
+                    <defs>
+                        <linearGradient id="bolsa-tela" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#d6a45c" />
+                            <stop offset="1" stop-color="#8f5f2a" />
+                        </linearGradient>
+                        <radialGradient id="bolsa-luz" cx="0.3" cy="0.3" r="0.7">
+                            <stop offset="0" stop-color="#ffffff" stop-opacity="0.35" />
+                            <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+                        </radialGradient>
+                    </defs>
+                    @* Cuerpo, cuello y boca fruncida *@
+                    <path d="M46 96 C16 138 12 196 40 216 C72 232 128 232 160 216 C188 196 184 138 154 96 Z" fill="url(#bolsa-tela)" />
+                    <path d="M72 96 C78 76 72 58 62 42 L138 42 C128 58 122 76 128 96 Z" fill="#b57e3a" />
+                    <path d="M54 44 C68 18 84 36 100 20 C116 36 132 18 146 44 Z" fill="#a4712f" />
+                    <path d="M46 96 C16 138 12 196 40 216 C72 232 128 232 160 216 C188 196 184 138 154 96 Z" fill="url(#bolsa-luz)" />
+                    @* Cuerda roja con lazo *@
+                    <path d="M64 92 C90 104 110 104 136 92" class="bolsa-cuerda" />
+                    <circle cx="100" cy="100" r="8" class="bolsa-nudo" />
+                    <path d="M100 104 C92 120 84 126 78 134 M100 104 C108 120 116 126 122 134" class="bolsa-cuerda bolsa-cola" />
+                    @* Parche con el signo de interrogacion *@
+                    <circle cx="100" cy="166" r="30" class="bolsa-parche" />
+                    <circle cx="100" cy="166" r="24" class="bolsa-parche-borde" />
+                    <text x="100" y="178" text-anchor="middle" class="bolsa-signo">?</text>
+                    @* Puntadas *@
+                    <path d="M30 200 C60 222 140 222 170 200" class="bolsa-puntadas" />
+                </svg>
+                <span class="bolsa-sombra" aria-hidden="true"></span>
+            </button>
+        </div>
+
+        <p class="mensaje" aria-live="polite">@Mensaje</p>
+
+        <div class="acciones">
+            @if (Vacia)
+            {
+                <button type="button" class="btn btn-principal" @onclick="Rellenar">
+                    <i class="fas fa-redo" aria-hidden="true"></i> Volver a llenar la bolsa
+                </button>
+            }
+            else if (_fase == Fase.Abierta)
+            {
+                <button type="button" class="btn btn-principal" @onclick="SacarAsync" disabled="@Ocupado">
+                    <i class="fas fa-hand-sparkles" aria-hidden="true"></i> Sacar otro plan
+                </button>
+            }
+        </div>
+
+        @if (_sacados.Count > 0)
+        {
+            <section class="historial" aria-label="Planes ya sacados">
+                <h3 class="historial-titulo">Ya han salido</h3>
+                <ul class="fichas">
+                    @foreach (var sacado in _sacados)
+                    {
+                        <li>
+                            <button type="button" class="ficha @(sacado == _actual && _fase == Fase.Abierta ? "is-actual" : "")" disabled="@Ocupado" @onclick="() => Releer(sacado)">
+                                <span @key="sacado"><i class="fas @sacado.Icono" aria-hidden="true"></i></span>
+                                <span>@sacado.Titulo</span>
+                            </button>
+                        </li>
+                    }
+                </ul>
+            </section>
+        }
+        }
+        else
+        {
+            @* La lista: todos los planes, los pendientes primero y los hechos aparte *@
+            <section class="lista" aria-label="Lista de planes">
+                @if (MarinaPlanes.Todos.Count == 0)
+                {
+                    <p class="mensaje">Todavía no hay planes: añádelos en MarinaPlanes.cs.</p>
+                }
+
+                @if (Pendientes.Count > 0)
+                {
+                    <h3 class="lista-titulo">Pendientes <small>@Pendientes.Count</small></h3>
+                    <ul class="planes">
+                        @for (var i = 0; i < Pendientes.Count; i++)
+                        {
+                            var p = Pendientes[i];
+                            <li class="plan-item" style="--i: @i">
+                                <span class="plan-icono" aria-hidden="true"><span @key="p"><i class="fas @p.Icono"></i></span></span>
+                                <div class="plan-texto-caja">
+                                    <h4 class="plan-titulo">@p.Titulo</h4>
+                                    <p class="plan-texto">@p.Descripcion</p>
+                                    @if (p.Categoria is { } categoria)
+                                    {
+                                        <span class="plan-categoria">@categoria</span>
+                                    }
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                }
+
+                @if (Hechos.Count > 0)
+                {
+                    <h3 class="lista-titulo lista-hechos">Hechos <small>@Hechos.Count</small></h3>
+                    <ul class="planes">
+                        @for (var i = 0; i < Hechos.Count; i++)
+                        {
+                            var p = Hechos[i];
+                            <li class="plan-item is-hecho" style="--i: @(Pendientes.Count + i)">
+                                <span class="plan-icono" aria-hidden="true"><span @key="p"><i class="fas fa-check"></i></span></span>
+                                <div class="plan-texto-caja">
+                                    <h4 class="plan-titulo">@p.Titulo</h4>
+                                    <p class="plan-texto">@p.Descripcion</p>
+                                    @if (p.Categoria is { } categoria)
+                                    {
+                                        <span class="plan-categoria">@categoria</span>
+                                    }
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                }
+            </section>
+        }
+    </div>
+</div>
