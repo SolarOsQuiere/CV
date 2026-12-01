@@ -1,6 +1,7 @@
 using System.Globalization;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
+using Microsoft.JSInterop;
 
 namespace CV.Pages.Marina.Logros;
 
@@ -33,6 +34,8 @@ public partial class LogrosPanel : IDisposable
     [Parameter, EditorRequired] public IReadOnlyList<Logro> Logros { get; set; } = [];
 
     /// <summary>Instante con el que se decide que logros estan desbloqueados.</summary>
+    [Inject] private IJSRuntime JS { get; set; } = default!;
+
     [Parameter] public DateTimeOffset Ahora { get; set; } = DateTimeOffset.UtcNow;
 
     /// <summary>Se lanza al volver del viaje (boton, fondo o tecla Escape).</summary>
@@ -58,6 +61,11 @@ public partial class LogrosPanel : IDisposable
     private bool _fotoAbierta;
     private int? _fotoIndice;
     private int _fotoId;
+    private bool _fotoAcelerada;
+    private ElementReference _fotoRef;
+    private ElementReference _volverRef;
+    private bool _enfocarVolver;
+    private IJSObjectReference? _modulo;
 
     /// <summary>El logro cuya foto se esta viendo (solo si tiene imagen y esta desbloqueado).</summary>
     private Logro? FotoLogro =>
@@ -106,6 +114,12 @@ public partial class LogrosPanel : IDisposable
         {
             await _panel.FocusAsync();
             _ = ViajarAsync(_cancelar.Token);
+        }
+
+        if (_enfocarVolver && _fotoAbierta)
+        {
+            _enfocarVolver = false;
+            await _volverRef.FocusAsync(preventScroll: true);
         }
     }
 
@@ -198,9 +212,31 @@ public partial class LogrosPanel : IDisposable
         _fotoIndice = indice;
         _fotoId++;
         _fotoAbierta = true;
+        _fotoAcelerada = false;
+        _enfocarVolver = true;
     }
 
     private void CerrarFoto() => _fotoAbierta = false;
+
+    // Pulsar en cualquier sitio de la foto acelera la animacion en marcha; no la cierra (solo lo hace el boton Volver).
+    private async Task AcelerarFotoAsync()
+    {
+        if (_fotoAcelerada)
+        {
+            return;
+        }
+
+        _fotoAcelerada = true;
+        try
+        {
+            _modulo ??= await JS.InvokeAsync<IJSObjectReference>("import", "./assets/marina/acelerar.js");
+            await _modulo.InvokeVoidAsync("acelerar", _fotoRef, 8);
+        }
+        catch (JSException)
+        {
+            // Sin JS la foto sigue a su ritmo.
+        }
+    }
 
     /// <summary>Muestra el efecto durante unos segundos; cada pulsacion usa una semilla distinta, asi que no sale igual.</summary>
     private void LanzarEfecto(EfectoLogro efecto)
@@ -252,27 +288,15 @@ public partial class LogrosPanel : IDisposable
 
     private Task Teclado(KeyboardEventArgs e)
     {
-        if (e.Key == "Escape")
-        {
-            // Con la foto abierta, Escape solo la cierra; otra vez vuelve de la vitrina.
-            if (_fotoAbierta)
-            {
-                CerrarFoto();
-                return Task.CompletedTask;
-            }
-
-            return OnCerrar.InvokeAsync();
-        }
-
         if (_fotoAbierta)
         {
-            // Mientras se ve la foto, Intro o espacio la cierran y las flechas no mueven la seleccion.
-            if (e.Key is "Enter" or " ")
-            {
-                CerrarFoto();
-            }
-
+            // Con la foto abierta no se vuelve con el teclado: solo con el boton Volver de la camara.
             return Task.CompletedTask;
+        }
+
+        if (e.Key == "Escape")
+        {
+            return OnCerrar.InvokeAsync();
         }
 
         if (_viajando)
@@ -313,5 +337,6 @@ public partial class LogrosPanel : IDisposable
     {
         _cancelar.Cancel();
         _cancelar.Dispose();
+        _ = _modulo?.DisposeAsync();
     }
 }
