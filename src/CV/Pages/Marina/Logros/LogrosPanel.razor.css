@@ -1166,8 +1166,8 @@
 
 /* Maquina de escribir: cada letra aparece de golpe, una tras otra, cuando la foto ya ha salido */
 .palabra { display: inline-block; margin-right: 0.28em; }
-.letra { opacity: 0; animation: tecla 0.01s steps(1, end) calc(3.3s + var(--i) * 34ms) both; }
-@keyframes tecla { to { opacity: 1; } }
+.letra { display: inline-block; opacity: 0; animation: tecla 0.16s ease-out calc(3.3s + var(--i) * 34ms) both; }
+@keyframes tecla { from { opacity: 0; transform: translateY(4px) rotate(-3deg); } to { opacity: 1; transform: none; } }
 
 .polaroid-fecha { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #8a7350; }
 
