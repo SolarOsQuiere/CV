@@ -30,7 +30,17 @@ public enum EfectoLogro
     /// <summary>Un cumplido: caritas y brillos subiendo, y piropos que aparecen por la pantalla.</summary>
     Elogio,
     /// <summary>El millon de segundos: ceros dorados cayendo, "1.000.000" y cronometros.</summary>
-    Millon
+    Millon,
+    /// <summary>Cocinero enfadado: caras de rabia y llamas subiendo, y gritos de cocina de Overcooked.</summary>
+    Enfado,
+    /// <summary>Adulta funcional: casillas marcadas, facturas, llaves y calendarios, con "¡Hecho!" y "Al dia".</summary>
+    Adulta,
+    /// <summary>Albanil: ladrillos cayendo, herramientas saltando y frases de obra.</summary>
+    Obras,
+    /// <summary>Acero para barcos: entrenar para la competicion. Pesas, musculo, anclas y sudor, con gritos de gimnasio.</summary>
+    Entreno,
+    /// <summary>Visita a Logrono: copas de vino, uvas y pinchos subiendo, con brindis riojanos.</summary>
+    Rioja
 }
 
 /// <summary>Como se mueve una particula (cada movimiento es una animacion CSS distinta).</summary>
@@ -176,6 +186,66 @@ public static class EfectosLogro
                 Crear(8, _ => new Particula(Uno(["⏱️", "🕐", "⏲️"]), Movimiento.Subir,
                     X: Entre(4, 94), Y: 0, Dx: Entre(-8, 8), Altura: 0, Giro: 0,
                     Duracion: Entre(2.8, 3.8), Retraso: Entre(0, 1.8), Tamano: Entre(2, 3.8)))),
+
+            // Cocinero enfadado: se increpa en el Overcooked. Rabia y llamas suben, y salen los gritos de la cocina.
+            EfectoLogro.Enfado => Mezclar(
+                Crear(18, _ => new Particula(Uno(["😡", "🤬", "💢", "🔥", "👿", "💥"]), Movimiento.Subir,
+                    X: Entre(2, 96), Y: 0, Dx: Entre(-9, 9), Altura: 0, Giro: 0,
+                    Duracion: Entre(2.4, 3.6), Retraso: Entre(0, 1.7), Tamano: Entre(2.2, 4.6))),
+                Crear(8, i => new Particula(Uno(["¡CEBOLLA!", "¡SE QUEMA!", "¡MUÉVETE!", "¡RÁPIDO!", "¡NO, NO, NO!", "¡EL PLATO!", "¡CORTA!", "¡FUEGO!"]), Movimiento.Pop,
+                    X: Entre(4, 56), Y: Entre(10, 84), Dx: 0, Altura: 0, Giro: Entre(-12, 12),
+                    Duracion: Entre(1.6, 2.2), Retraso: 0.1 + i * 0.4, Tamano: Entre(2.6, 4.4), Color: Uno(["#ff4d4d", "#ffb347", "#ffffff"]))),
+                Crear(8, _ => new Particula(Uno(["🥕", "🍅", "🧅", "🍳"]), Movimiento.Salto,
+                    X: Entre(6, 92), Y: 0, Dx: Entre(14, 36) * Signo(), Altura: Entre(40, 78), Giro: Entre(360, 800) * Signo(),
+                    Duracion: Entre(2.2, 3), Retraso: Entre(0, 1.4), Tamano: Entre(2.4, 4)))),
+
+            // Adulta funcional: cumplir con las obligaciones. Casillas marcadas, facturas y llaves; todo "hecho" y "al dia".
+            EfectoLogro.Adulta => Mezclar(
+                Crear(22, _ => new Particula(Uno(["✅", "☑️", "📅", "🧾", "🔑", "📬", "📋", "💶"]), Movimiento.Pop,
+                    X: Entre(2, 94), Y: Entre(4, 88), Dx: 0, Altura: 0, Giro: Entre(-14, 14),
+                    Duracion: Entre(1.6, 2.4), Retraso: Entre(0, 2), Tamano: Entre(2, 4))),
+                Crear(6, i => new Particula(Uno(["¡Hecho!", "Al día", "Pagado", "Cita confirmada", "Sin pendientes"]), Movimiento.Pop,
+                    X: Entre(4, 62), Y: Entre(10, 82), Dx: 0, Altura: 0, Giro: Entre(-6, 6),
+                    Duracion: Entre(1.9, 2.5), Retraso: 0.3 + i * 0.5, Tamano: Entre(2.4, 3.8), Color: Uno(["#7dff9a", "#ffffff", "#ffe27a"]))),
+                Crear(10, _ => new Particula(Uno(["⭐", "✨"]), Movimiento.Subir,
+                    X: Entre(2, 96), Y: 0, Dx: Entre(-8, 8), Altura: 0, Giro: 0,
+                    Duracion: Entre(2.8, 3.8), Retraso: Entre(0, 1.8), Tamano: Entre(1.8, 3.4)))),
+
+            // Albanil: empezar a gestionar cosas del piso. Ladrillos que caen, herramientas que saltan y frases de obra.
+            EfectoLogro.Obras => Mezclar(
+                Crear(26, _ => new Particula("🧱", Movimiento.Caer,
+                    X: Entre(0, 96), Y: 0, Dx: Entre(-3, 3), Altura: 0, Giro: Entre(-180, 180),
+                    Duracion: Entre(1.8, 3), Retraso: Entre(0, 1.8), Tamano: Entre(2, 4.4))),
+                Crear(12, _ => new Particula(Uno(["🔨", "🧰", "🪣", "🚧", "🏗️", "🪜", "🔧"]), Movimiento.Salto,
+                    X: Entre(6, 92), Y: 0, Dx: Entre(10, 30) * Signo(), Altura: Entre(34, 72), Giro: Entre(180, 600) * Signo(),
+                    Duracion: Entre(2.2, 3.2), Retraso: Entre(0, 1.6), Tamano: Entre(2.4, 4))),
+                Crear(5, i => new Particula(Uno(["¡Manos a la obra!", "Presupuesto", "Reforma", "Cita con el técnico", "Una chapuza más"]), Movimiento.Pop,
+                    X: Entre(4, 58), Y: Entre(12, 82), Dx: 0, Altura: 0, Giro: Entre(-8, 8),
+                    Duracion: Entre(1.9, 2.5), Retraso: 0.3 + i * 0.5, Tamano: Entre(2.4, 3.8), Color: Uno(["#ffd27a", "#ffffff", "#ffb347"])))),
+
+            // Acero para barcos: entrenar para la competicion. Pesas que saltan, musculo, anclas y sudor, con gritos de gimnasio.
+            EfectoLogro.Entreno => Mezclar(
+                Crear(12, _ => new Particula(Uno(["🏋️", "⚓", "🔩", "⛓️"]), Movimiento.Salto,
+                    X: Entre(6, 92), Y: 0, Dx: Entre(8, 26) * Signo(), Altura: Entre(34, 70), Giro: Entre(180, 540) * Signo(),
+                    Duracion: Entre(2.2, 3.2), Retraso: Entre(0, 1.5), Tamano: Entre(2.6, 4.4))),
+                Crear(20, _ => new Particula(Uno(["💪", "💦", "🔥", "⚡", "🥵"]), Movimiento.Subir,
+                    X: Entre(2, 96), Y: 0, Dx: Entre(-8, 8), Altura: 0, Giro: 0,
+                    Duracion: Entre(2.4, 3.6), Retraso: Entre(0, 1.8), Tamano: Entre(2, 4.2))),
+                Crear(6, i => new Particula(Uno(["¡Una más!", "ACERO", "Sin excusas", "¡Fuerza!", "Modo bestia", "A por la competición"]), Movimiento.Pop,
+                    X: Entre(4, 58), Y: Entre(10, 82), Dx: 0, Altura: 0, Giro: Entre(-10, 10),
+                    Duracion: Entre(1.8, 2.4), Retraso: 0.2 + i * 0.45, Tamano: Entre(2.6, 4.4), Color: Uno(["#c9d6df", "#ffffff", "#9fd3ff"])))),
+
+            // Visita a Logrono: vino y pinchos. Copas y uvas suben, y salen brindis y pistas de La Rioja.
+            EfectoLogro.Rioja => Mezclar(
+                Crear(22, _ => new Particula(Uno(["🍷", "🍇", "🥂", "🍾", "🧀", "🥖"]), Movimiento.Subir,
+                    X: Entre(2, 96), Y: 0, Dx: Entre(-9, 9), Altura: 0, Giro: 0,
+                    Duracion: Entre(2.6, 3.8), Retraso: Entre(0, 1.8), Tamano: Entre(2, 4.4))),
+                Crear(6, i => new Particula(Uno(["¡Salud!", "Rioja", "Un pincho", "Calle Laurel", "¡Otra ronda!", "Logroño"]), Movimiento.Pop,
+                    X: Entre(4, 58), Y: Entre(10, 82), Dx: 0, Altura: 0, Giro: Entre(-9, 9),
+                    Duracion: Entre(1.8, 2.4), Retraso: 0.2 + i * 0.45, Tamano: Entre(2.6, 4.2), Color: Uno(["#ff8aa0", "#ffffff", "#ffd27a"]))),
+                Crear(8, _ => new Particula(Uno(["🍷", "🍇"]), Movimiento.Salto,
+                    X: Entre(6, 92), Y: 0, Dx: Entre(10, 28) * Signo(), Altura: Entre(34, 70), Giro: Entre(180, 520) * Signo(),
+                    Duracion: Entre(2.2, 3), Retraso: Entre(0, 1.4), Tamano: Entre(2.4, 4)))),
 
             _ => Crear(54, _ => new Particula(
                 string.Empty, Movimiento.Caer,

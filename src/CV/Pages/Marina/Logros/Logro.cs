@@ -17,6 +17,10 @@ namespace CV.Pages.Marina.Logros;
 /// <param name="Nuevo">Muestra una insignia "NEW" sobre el logro hasta que se pulsa (para destacar el que se acaba de conseguir).</param>
 /// <param name="Comentario">Texto que sustituye a la linea del % de jugadores (p. ej. "Solo tu hermana y tu tenéis este logro").</param>
 /// <param name="Efecto">Animacion a pantalla completa que se lanza al pulsar el logro ya desbloqueado.</param>
+/// <param name="Imagen">
+/// Foto del logro, relativa al base href (p. ej. <c>assets/marina/logros/albanil.png</c>). Hace que el logro tenga marco de polaroid
+/// en la vitrina y que, al pulsarlo desbloqueado, se revele la foto junto a su descripcion.
+/// </param>
 public record Logro(
     string Titulo,
     string Descripcion,
@@ -29,8 +33,12 @@ public record Logro(
     Rareza Rareza = Rareza.Comun,
     double? Porcentaje = null,
     bool Nuevo = false,
-    string? Comentario = null)
+    string? Comentario = null,
+    string? Imagen = null)
 {
+    /// <summary>Tiene una foto asociada: en la vitrina se ve con marco de polaroid y al abrirlo (desbloqueado) se revela la foto.</summary>
+    public bool TieneImagen => !string.IsNullOrWhiteSpace(Imagen);
+
     public bool EstaDesbloqueado(DateTimeOffset ahora) =>
         Conseguido || (Desbloqueo is not null && Desbloqueo <= ahora);
 }
@@ -39,7 +47,7 @@ public record Logro(
 /// Categoria de un logro: las cuatro primeras van de mas a menos frecuente; <see cref="Frikada"/> es una categoria aparte
 /// (con su propio color) para las frikadas. En la vitrina salen en este orden.
 /// </summary>
-public enum Rareza { Comun, Raro, Epico, Legendario, Frikada }
+public enum Rareza { Comun, Raro, Epico, Legendario, Frikada, Hyrox }
 
 public static class RarezaExtensions
 {
@@ -49,6 +57,7 @@ public static class RarezaExtensions
         Rareza.Raro => "Raro",
         Rareza.Epico => "Épico",
         Rareza.Frikada => "Frikada",
+        Rareza.Hyrox => "Hyrox",
         _ => "Legendario"
     };
 
@@ -58,6 +67,7 @@ public static class RarezaExtensions
         Rareza.Raro => "Raros",
         Rareza.Epico => "Épicos",
         Rareza.Frikada => "Frikadas",
+        Rareza.Hyrox => "Hyrox",
         _ => "Legendarios"
     };
 
@@ -71,6 +81,7 @@ public static class RarezaExtensions
         Rareza.Raro => (10, 28),
         Rareza.Epico => (3, 9),
         Rareza.Frikada => (8, 34),
+        Rareza.Hyrox => (3, 14),
         _ => (0.4, 2.4)
     };
 }

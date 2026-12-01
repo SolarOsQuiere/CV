@@ -50,15 +50,27 @@
                                         var conseguido = logro.EstaDesbloqueado(Ahora);
                                         <li>
                                             <button type="button"
-                                                    class="objeto @rareza.Clase() @(conseguido ? "is-unlocked" : "is-locked") @(_seleccionado == indice ? "is-selected" : "")"
+                                                    class="objeto @rareza.Clase() @(conseguido ? "is-unlocked" : "is-locked") @(_seleccionado == indice ? "is-selected" : "") @(logro.TieneImagen ? "con-foto" : "")"
                                                     style="--i: @indice" tabindex="@(_abierta ? 0 : -1)"
                                                     aria-pressed="@(_seleccionado == indice ? "true" : "false")"
                                                     aria-label="@TituloVisible(logro, conseguido)"
                                                     @onclick="() => Elegir(indice)">
                                                 <span class="peana" aria-hidden="true">
                                                     <span class="medalla">
-                                                        @* El script de Font Awesome cambia cada <i> por un <svg>; con @key el icono se recrea al desbloquearse. *@
-                                                        <span class="medalla-icono" @key="conseguido"><i class="fas @(conseguido ? logro.Icono : "fa-lock")"></i></span>
+                                                        @if (logro.TieneImagen && conseguido)
+                                                        {
+                                                            @* Con foto y desbloqueado: la miniatura va dentro del marco de polaroid *@
+                                                            <img class="medalla-foto" src="@logro.Imagen" alt="" loading="lazy" decoding="async" />
+                                                        }
+                                                        else
+                                                        {
+                                                            @* El script de Font Awesome cambia cada <i> por un <svg>; con @key el icono se recrea al desbloquearse. *@
+                                                            <span class="medalla-icono" @key="conseguido"><i class="fas @(conseguido ? logro.Icono : "fa-lock")"></i></span>
+                                                        }
+                                                        @if (logro.TieneImagen)
+                                                        {
+                                                            <span class="insignia-foto" aria-hidden="true"><i class="fas fa-camera"></i></span>
+                                                        }
                                                     </span>
                                                 </span>
                                                 @if (conseguido && EsNuevo(indice))
@@ -103,8 +115,19 @@
                 </button>
 
                 var ok = elegido.EstaDesbloqueado(Ahora);
-                <span class="ficha-medalla @elegido.Rareza.Clase() @(ok ? "is-unlocked" : "is-locked")" aria-hidden="true">
-                    <span @key="(_seleccionado, ok)"><i class="fas @(ok ? elegido.Icono : "fa-lock")"></i></span>
+                <span class="ficha-medalla @elegido.Rareza.Clase() @(ok ? "is-unlocked" : "is-locked") @(elegido.TieneImagen ? "con-foto" : "")" aria-hidden="true">
+                    @if (elegido.TieneImagen && ok)
+                    {
+                        <img class="ficha-foto" src="@elegido.Imagen" alt="" decoding="async" />
+                    }
+                    else
+                    {
+                        <span @key="(_seleccionado, ok)"><i class="fas @(ok ? elegido.Icono : "fa-lock")"></i></span>
+                    }
+                    @if (elegido.TieneImagen)
+                    {
+                        <span class="insignia-foto" aria-hidden="true"><i class="fas fa-camera"></i></span>
+                    }
                 </span>
 
                 <div class="ficha-texto">
@@ -118,6 +141,10 @@
                     </p>
                     <h3 class="ficha-titulo">@TituloVisible(elegido, ok)</h3>
                     <p class="ficha-desc">@TextoVisible(elegido, ok)</p>
+                    @if (elegido.TieneImagen && ok)
+                    {
+                        <button type="button" class="ver-foto" @onclick="AbrirFoto"><i class="fas fa-camera" aria-hidden="true"></i> Ver la foto</button>
+                    }
                     @if (elegido.Comentario is { } comentario)
                     {
                         <p class="ficha-jugadores"><i class="fas fa-user-friends" aria-hidden="true"></i> <strong>@comentario</strong></p>
@@ -158,6 +185,80 @@
                 <span class="p p-@(particula.Movimiento.ToString().ToLowerInvariant()) @(particula.Glifo.Length == 0 ? "p-vacio" : "")"
                       style="@EstiloParticula(particula)">@particula.Glifo</span>
             }
+        </div>
+    }
+
+    @* La foto del logro: se revela como una polaroid junto a su descripcion (solo logros desbloqueados con imagen) *@
+    @if (_fotoAbierta && FotoLogro is { } foto)
+    {
+        <div class="foto-fondo @foto.Rareza.Clase()" role="dialog" aria-modal="true" aria-label="Foto: @foto.Titulo" @key="@($"foto-{_fotoId}")" @onclick="CerrarFoto">
+            <span class="foto-flash" aria-hidden="true"></span>
+
+            @* Una camara instantanea: dispara el flash y la polaroid va saliendo por la ranura, imprimiendose a tirones *@
+            <div class="imprimir">
+                <svg class="camara" viewBox="0 0 220 150" aria-hidden="true" focusable="false">
+                    <defs>
+                        <linearGradient id="cam-cuerpo" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#f7f0e0" />
+                            <stop offset="1" stop-color="#d8cbb0" />
+                        </linearGradient>
+                        <radialGradient id="cam-lente" cx="0.38" cy="0.35" r="0.75">
+                            <stop offset="0" stop-color="#6d8bb3" />
+                            <stop offset="0.45" stop-color="#1c2a40" />
+                            <stop offset="1" stop-color="#0a0f18" />
+                        </radialGradient>
+                    </defs>
+                    <rect x="10" y="26" width="200" height="116" rx="18" fill="url(#cam-cuerpo)" />
+                    <rect x="10" y="26" width="200" height="30" rx="18" fill="#2b2b2e" />
+                    <rect x="10" y="44" width="200" height="12" fill="#2b2b2e" />
+                    <rect x="34" y="34" width="34" height="14" rx="3" fill="#5a6070" />
+                    <circle cx="184" cy="41" r="6" fill="#d9363c" />
+                    <rect x="136" y="32" width="38" height="18" rx="4" class="camara-bulbo" />
+                    <circle cx="110" cy="92" r="38" fill="#3a3a3f" />
+                    <circle cx="110" cy="92" r="31" fill="#1b1b1f" />
+                    <circle cx="110" cy="92" r="25" fill="url(#cam-lente)" />
+                    <ellipse cx="101" cy="83" rx="8" ry="5" fill="rgba(255,255,255,0.6)" transform="rotate(-30 101 83)" />
+                    <rect x="22" y="118" width="176" height="4" fill="#e8453c" />
+                    <rect x="22" y="122" width="176" height="4" fill="#f7a823" />
+                    <rect x="22" y="126" width="176" height="4" fill="#5ab552" />
+                    <rect x="22" y="130" width="176" height="4" fill="#3a8fd9" />
+                    <rect x="38" y="137" width="144" height="8" rx="4" fill="#15130f" />
+                </svg>
+
+                <div class="salida">
+                    <figure class="polaroid" @onclick:stopPropagation="true">
+                        <span class="cinta cinta-izq" aria-hidden="true"></span>
+                        <span class="cinta cinta-der" aria-hidden="true"></span>
+
+                        <div class="polaroid-marco">
+                            <img class="polaroid-img" src="@foto.Imagen" alt="@foto.Titulo" decoding="async" />
+                            <span class="polaroid-brillo" aria-hidden="true"></span>
+                            <span class="polaroid-icono" aria-hidden="true"><i class="fas @foto.Icono"></i></span>
+                        </div>
+
+                        <figcaption class="polaroid-pie">
+                            <strong class="polaroid-titulo">@foto.Titulo</strong>
+                            @* La descripcion se escribe letra a letra cuando la foto ya ha salido, como a boli sobre la polaroid *@
+                            <span class="polaroid-texto" aria-label="@foto.Descripcion">
+                                @{ var n = 0; }
+                                @foreach (var palabra in foto.Descripcion.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+                                {
+                                    <span class="palabra" aria-hidden="true">@foreach (var letra in palabra){<span class="letra" style="--i: @(n++)">@letra</span>}</span>
+                                    n++;
+                                }
+                            </span>
+                            @if (foto.Desbloqueo is { } cuando)
+                            {
+                                <small class="polaroid-fecha">@Fecha(cuando)</small>
+                            }
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+
+            <button type="button" class="foto-cerrar" aria-label="Cerrar la foto" @onclick="CerrarFoto" @onclick:stopPropagation="true">
+                <i class="fas fa-times" aria-hidden="true"></i> Cerrar
+            </button>
         </div>
     }
 

@@ -54,6 +54,15 @@ public partial class LogrosPanel : IDisposable
     private IReadOnlyList<Particula>? _particulas;
     private int _efectoId;
 
+    // Foto del logro abierta (polaroid): indice del logro y contador para reiniciar su animacion en cada apertura
+    private bool _fotoAbierta;
+    private int? _fotoIndice;
+    private int _fotoId;
+
+    /// <summary>El logro cuya foto se esta viendo (solo si tiene imagen y esta desbloqueado).</summary>
+    private Logro? FotoLogro =>
+        _fotoIndice is { } i && i < Logros.Count && Logros[i].TieneImagen && Logros[i].EstaDesbloqueado(Ahora) ? Logros[i] : null;
+
     // Logros "nuevos" que ya se han pulsado (dejan de mostrar la insignia NEW)
     private readonly HashSet<int> _vistos = [];
 
@@ -169,8 +178,29 @@ public partial class LogrosPanel : IDisposable
         if (logro.EstaDesbloqueado(Ahora))
         {
             LanzarEfecto(logro.Efecto);
+
+            // Los que tienen foto la revelan junto a la descripcion.
+            if (logro.TieneImagen)
+            {
+                AbrirFoto();
+            }
         }
     }
+
+    /// <summary>Revela la foto del logro elegido (se reinicia la animacion en cada apertura).</summary>
+    private void AbrirFoto()
+    {
+        if (_seleccionado is not { } indice || !Logros[indice].TieneImagen || !Logros[indice].EstaDesbloqueado(Ahora))
+        {
+            return;
+        }
+
+        _fotoIndice = indice;
+        _fotoId++;
+        _fotoAbierta = true;
+    }
+
+    private void CerrarFoto() => _fotoAbierta = false;
 
     /// <summary>Muestra el efecto durante unos segundos; cada pulsacion usa una semilla distinta, asi que no sale igual.</summary>
     private void LanzarEfecto(EfectoLogro efecto)
@@ -224,7 +254,25 @@ public partial class LogrosPanel : IDisposable
     {
         if (e.Key == "Escape")
         {
+            // Con la foto abierta, Escape solo la cierra; otra vez vuelve de la vitrina.
+            if (_fotoAbierta)
+            {
+                CerrarFoto();
+                return Task.CompletedTask;
+            }
+
             return OnCerrar.InvokeAsync();
+        }
+
+        if (_fotoAbierta)
+        {
+            // Mientras se ve la foto, Intro o espacio la cierran y las flechas no mueven la seleccion.
+            if (e.Key is "Enter" or " ")
+            {
+                CerrarFoto();
+            }
+
+            return Task.CompletedTask;
         }
 
         if (_viajando)

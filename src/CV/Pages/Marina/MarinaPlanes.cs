@@ -23,6 +23,8 @@ internal static class MarinaPlanes
         new("Ver Attack on Titan", "Empezar la serie y ver unos cuantos capítulos seguidos.",
             "fa-tv", "Casa"),
         new("Cena de ir elegantes", "Arreglarnos como para una gran ocasión y salir a cenar.",
-            "fa-wine-glass-alt", "Comida")
+            "fa-wine-glass-alt", "Comida"),
+        new("Ver competición Hyrox", "Ir a ver una competición de Hyrox y animar a los que compiten.",
+            "fa-dumbbell", "Deporte")
     ];
 }
