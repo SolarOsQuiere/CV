@@ -47,8 +47,8 @@ internal static class MarinaLogros
         new("Sobrevivir a Oporto", "Sobrevivir a Oporto.", "fa-wine-bottle",
             Desbloqueo: new(2026, 12, 6, 0, 0, 0, TimeSpan.FromHours(1)), Pista: "Sobrevivir a Oporto."),
 
-        new("500.000 segundos", "Medio millón de segundos ya. Qué raro, con lo despacio que pasa el tiempo.", "fa-hourglass-half",
-            Conseguido: true, Efecto: EfectoLogro.Tiempo),
+        new("500.000 de segundos", "Medio millón de segundos ya. Qué raro, con lo despacio que pasa el tiempo.", "fa-stopwatch",
+            Conseguido: true, Efecto: EfectoLogro.Tiempo, Nuevo: true),
 
         new("1.000.000 de segundos", "Atravesaste el millón como si nada.", "fa-stopwatch",
             Conseguido: true, Efecto: EfectoLogro.Millon),

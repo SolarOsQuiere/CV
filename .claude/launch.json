@@ -1,0 +1,18 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "cv-web",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": [
+        "run",
+        "--project", "src/CV/CV.csproj",
+        "--no-launch-profile",
+        "-p:OutDir=C:/Users/d074064/AppData/Local/Temp/claude/c5c4ae94-f279-487b-bc6d-8e8a1fe549a8/scratchpad/out-run/",
+        "--urls", "http://localhost:5290",
+        "--", "--pathbase=/CV"
+      ],
+      "port": 5290
+    }
+  ]
+}
