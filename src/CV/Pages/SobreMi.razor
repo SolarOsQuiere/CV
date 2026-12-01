@@ -16,7 +16,7 @@
             @foreach (var img in Images)
             {
                 <div class="gallery-item" @onclick="() => OpenImage(img)">
-                    <img src="@img" />
+                    <img src="@img" loading="lazy" decoding="async" />
                 </div>
             }
         </div>
