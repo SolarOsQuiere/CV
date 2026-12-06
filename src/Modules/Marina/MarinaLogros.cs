@@ -65,7 +65,7 @@ internal static class MarinaLogros
             Imagen: "_content/Marina/logros/albanil.webp"),
 
         new("Marina en La Rioja", "Visitar Logroño.", "fa-map-marker-alt",
-            Conseguido: true, Efecto: EfectoLogro.Rioja, Rareza: Rareza.Raro, Nuevo: true,
+            Conseguido: true, Efecto: EfectoLogro.Rioja, Rareza: Rareza.Raro,
             Imagen: "_content/Marina/logros/visita-logrono.webp"),
 
         new("AOT", "Ver Attack on Titan.", "fa-tv",
