@@ -147,3 +147,13 @@
 .sd-code figcaption { padding: 0.45rem 1rem; background: #1b2633; color: #9fb3c8; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; }
 .sd-code pre { margin: 0; padding: 1rem; overflow-x: auto; }
 .sd-code code { color: #e6edf3; font-family: var(--cv-font-mono); font-size: 0.85rem; line-height: 1.55; white-space: pre; }
+
+/* ---- Tabla de datos (sd-table): listados con cabecera, filas a rayas y zona de acciones ---- */
+.sd-table-wrap { overflow-x: auto; border: 1px solid var(--cv-border, #dde3e9); border-radius: .5rem; }
+.sd-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.sd-table th, .sd-table td { padding: .65rem .9rem; text-align: left; border-bottom: 1px solid var(--cv-border, #dde3e9); }
+.sd-table thead th { background: rgba(127, 127, 127, .08); font-weight: 700; white-space: nowrap; }
+.sd-table tbody tr:nth-child(even) { background: rgba(127, 127, 127, .04); }
+.sd-table tbody tr:hover { background: rgba(127, 127, 127, .1); }
+.sd-table tbody tr:last-child td { border-bottom: none; }
+.sd-table .sd-table-actions { display: flex; gap: .4rem; justify-content: flex-end; white-space: nowrap; }

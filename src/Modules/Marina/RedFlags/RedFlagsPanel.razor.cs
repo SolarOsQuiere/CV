@@ -29,6 +29,8 @@ public partial class RedFlagsPanel(IJSRuntime JS) : IDisposable
     /// <summary>Se lanza al volver (boton, fondo o tecla Escape).</summary>
     [Parameter] public EventCallback OnCerrar { get; set; }
 
+    private Task Cerrar() => OnCerrar.InvokeAsync();
+
     private readonly CancellationTokenSource _cancelar = new();
     private CancellationTokenSource? _pulsacion;
 

@@ -19,10 +19,9 @@
                 </p>
             </div>
 
-            <button type="button" class="close" aria-label="Volver" @onclick="OnCerrar">
-                <i class="fas fa-arrow-left" aria-hidden="true"></i>
-                <span>Volver</span>
-            </button>
+            <SD.CvButton Title="Volver" OnClick="Cerrar">
+                <SD.Icon Class="fas fa-arrow-left" />&nbsp;Volver
+            </SD.CvButton>
         </header>
 
         <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="@Total" aria-valuenow="@Desbloqueados">
@@ -96,10 +95,11 @@
 
                 @if (!_abierta)
                 {
-                    <button type="button" class="abrir" @onclick="AbrirVitrina">
-                        <i class="fas fa-key" aria-hidden="true"></i>
-                        <span>Pulsa para abrir la vitrina</span>
-                    </button>
+                    <div class="abrir">
+                        <SD.CvButton Variant="ButtonVariant.Primary" OnClick="AbrirVitrina">
+                            <SD.Icon Class="fas fa-key" />&nbsp;Pulsa para abrir la vitrina
+                        </SD.CvButton>
+                    </div>
                 }
             </div>
 
@@ -143,7 +143,7 @@
                     <p class="ficha-desc">@TextoVisible(elegido, ok)</p>
                     @if (elegido.TieneImagen && ok)
                     {
-                        <button type="button" class="ver-foto" @onclick="AbrirFoto"><i class="fas fa-camera" aria-hidden="true"></i> Ver la foto</button>
+                        <SD.CvButton OnClick="AbrirFoto"><SD.Icon Class="fas fa-camera" />&nbsp;Ver la foto</SD.CvButton>
                     }
                     @if (elegido.Comentario is { } comentario)
                     {
@@ -160,13 +160,9 @@
                 </div>
 
                 <div class="ficha-nav">
-                    <button type="button" class="nav" aria-label="Logro anterior" @onclick="Anterior">
-                        <i class="fas fa-chevron-left" aria-hidden="true"></i>
-                    </button>
+                    <SD.CvButton Title="Logro anterior" OnClick="Anterior"><SD.Icon Class="fas fa-chevron-left" /></SD.CvButton>
                     <span class="ficha-pos">@((_seleccionado ?? 0) + 1) / @Total</span>
-                    <button type="button" class="nav" aria-label="Logro siguiente" @onclick="Siguiente">
-                        <i class="fas fa-chevron-right" aria-hidden="true"></i>
-                    </button>
+                    <SD.CvButton Title="Logro siguiente" OnClick="Siguiente"><SD.Icon Class="fas fa-chevron-right" /></SD.CvButton>
                 </div>
             }
             else

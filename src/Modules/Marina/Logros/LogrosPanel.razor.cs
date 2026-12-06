@@ -41,6 +41,8 @@ public partial class LogrosPanel : IDisposable
     /// <summary>Se lanza al volver del viaje (boton, fondo o tecla Escape).</summary>
     [Parameter] public EventCallback OnCerrar { get; set; }
 
+    private Task Cerrar() => OnCerrar.InvokeAsync();
+
     private readonly CancellationTokenSource _cancelar = new();
 
     private ElementReference _panel;

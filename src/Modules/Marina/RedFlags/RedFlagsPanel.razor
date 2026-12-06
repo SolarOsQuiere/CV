@@ -19,10 +19,9 @@
                 </p>
             </div>
 
-            <button type="button" class="close" aria-label="Volver" @onclick="OnCerrar">
-                <i class="fas fa-arrow-left" aria-hidden="true"></i>
-                <span>Volver</span>
-            </button>
+            <SD.CvButton Title="Volver" OnClick="Cerrar">
+                <SD.Icon Class="fas fa-arrow-left" />&nbsp;Volver
+            </SD.CvButton>
         </header>
 
         @if (_cargando)
@@ -182,9 +181,9 @@
                     @if (Banderas.Count > 1)
                     {
                         <div class="ficha-nav">
-                            <button type="button" class="nav" aria-label="Anterior" @onclick="() => Mover(-1)"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                            <SD.CvButton Title="Anterior" OnClick="() => Mover(-1)"><SD.Icon Class="fas fa-chevron-left" /></SD.CvButton>
                             <span class="ficha-pos">@(_seleccionada + 1) / @Banderas.Count</span>
-                            <button type="button" class="nav" aria-label="Siguiente" @onclick="() => Mover(1)"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+                            <SD.CvButton Title="Siguiente" OnClick="() => Mover(1)"><SD.Icon Class="fas fa-chevron-right" /></SD.CvButton>
                         </div>
                     }
                 }
@@ -194,9 +193,7 @@
                 }
             </section>
 
-            <button type="button" class="rejugar" @onclick="Rejugar">
-                <i class="fas fa-redo" aria-hidden="true"></i> Volver a jugar
-            </button>
+            <div class="rejugar-caja"><SD.CvButton Variant="ButtonVariant.Primary" OnClick="Rejugar"><SD.Icon Class="fas fa-redo" />&nbsp;Volver a jugar</SD.CvButton></div>
         }
     </div>
 

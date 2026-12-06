@@ -14,6 +14,8 @@ public partial class ScrabblePanel(IJSRuntime JS) : IAsyncDisposable
     /// <summary>Se lanza al volver (boton, fondo o tecla Escape).</summary>
     [Parameter] public EventCallback OnCerrar { get; set; }
 
+    private Task Cerrar() => OnCerrar.InvokeAsync();
+
     /// <summary>Codigo de sala que viene en el enlace de invitacion (<c>?sala=ABC12</c>): se deja escrito en "Entrar con código".</summary>
     [Parameter] public string? CodigoInicial { get; set; }
 
@@ -24,7 +26,7 @@ public partial class ScrabblePanel(IJSRuntime JS) : IAsyncDisposable
 
     private readonly ScrabbleSesion _sesion = new(new JsGameTransport(JS, "./_content/Marina/scrabble-mqtt.js"));
     private ElementReference _panel;
-    private ElementReference _campoNombre;
+    private SD.TextField? _campoNombre;
     private bool _enlaceCopiado;
     private bool _eliminado;
 
@@ -92,7 +94,7 @@ public partial class ScrabblePanel(IJSRuntime JS) : IAsyncDisposable
         if (firstRender)
         {
             // Con enlace de invitacion se va directo al campo del nombre.
-            await (Invitado && _campoNombre.Context is not null ? _campoNombre.FocusAsync() : _panel.FocusAsync());
+            await (Invitado && _campoNombre is not null ? _campoNombre.Input.FocusAsync() : _panel.FocusAsync());
         }
     }
 

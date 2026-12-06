@@ -391,6 +391,103 @@
     animation: pop-in 1.2s cubic-bezier(0.2, 1.2, 0.3, 1) both;
 }
 
+/* El titulo final late y brilla */
+.marina-final {
+    animation: pop-in 1.2s cubic-bezier(0.2, 1.2, 0.3, 1) both, latido-final 2.4s ease-in-out 1.2s infinite;
+}
+
+@keyframes latido-final {
+    0%, 100% { scale: 1; text-shadow: 0 0 40px rgba(255, 190, 110, 0.55); }
+    50% { scale: 1.06; text-shadow: 0 0 70px rgba(255, 210, 122, 1), 0 0 20px rgba(255, 122, 156, 0.8); }
+}
+
+/* ---------- Celebracion de las 0:00 ---------- */
+.fiesta {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.fiesta-destello {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 45%, rgba(255, 220, 150, 0.85), transparent 60%);
+    animation: destello 2.2s ease-out both;
+}
+
+@keyframes destello { 0% { opacity: 1; } 100% { opacity: 0; } }
+
+.fuego {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 0;
+    height: 0;
+}
+
+.fuego i {
+    position: absolute;
+    left: -3px;
+    top: -3px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: 0 0 10px 2px var(--c);
+    opacity: 0;
+    animation: estallido var(--d) ease-out var(--t) infinite;
+}
+
+@keyframes estallido {
+    0% { opacity: 0; transform: rotate(var(--a)) translateY(0) scale(0.4); }
+    8% { opacity: 1; }
+    60% { opacity: 1; }
+    100% { opacity: 0; transform: rotate(var(--a)) translateY(-16vmin) scale(1); }
+}
+
+.confeti {
+    position: absolute;
+    top: -4%;
+    left: var(--x);
+    width: calc(var(--s) * 0.6);
+    height: var(--s);
+    background: var(--c);
+    border-radius: 2px;
+    animation: lluvia var(--d) linear var(--t) infinite;
+}
+
+@keyframes lluvia {
+    0% { opacity: 0; translate: 0 0; rotate: 0deg; }
+    8% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { opacity: 0; translate: var(--dx) 112vh; rotate: var(--r); }
+}
+
+.corazon {
+    position: absolute;
+    bottom: -8%;
+    left: var(--x);
+    font-size: var(--s);
+    line-height: 1;
+    color: var(--c);
+    filter: drop-shadow(0 0 8px var(--c));
+    animation: subida var(--d) ease-out var(--t) infinite;
+}
+
+@keyframes subida {
+    0% { opacity: 0; translate: 0 0; scale: 0.6; }
+    12% { opacity: 1; scale: 1; }
+    85% { opacity: 1; }
+    100% { opacity: 0; translate: var(--dx) -112vh; scale: 1.2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fiesta, .marina-final { animation: none; }
+    .fuego i, .confeti, .corazon { animation: none; opacity: 0; }
+}
+
 /* ---------- Logros: boton y aviso ---------- */
 /* Barra inferior con los dos accesos: red flags (izquierda) y logros (derecha) */
 .marina-acciones {
@@ -406,7 +503,8 @@
     pointer-events: none;
 }
 
-.marina-acciones > button { pointer-events: auto; }
+.marina-acciones > button,
+.marina-acciones ::deep .btn-cv { pointer-events: auto; }
 
 .flags-btn {
     appearance: none;

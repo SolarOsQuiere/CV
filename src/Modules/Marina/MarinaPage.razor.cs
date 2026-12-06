@@ -40,6 +40,28 @@ public partial class MarinaPage : IDisposable
         })
         .ToArray();
 
+    /// <summary>Pieza de la celebracion de las 0:00: posicion (%), deriva (vw), tamano (rem), duracion y retraso (s), giro (deg) y color.</summary>
+    private record Pieza(int X, int Y, int Deriva, double Tamano, double Duracion, double Retraso, int Giro, string Color);
+
+    private static readonly string[] ColoresFiesta = ["#ffd27a", "#ff7a9c", "#7fd1ae", "#fff3d6", "#ff9f5a", "#b69cff"];
+
+    /// <summary>Confeti que cae (fijo, sin azar, para que siempre sea igual).</summary>
+    private static readonly Pieza[] Confeti = Enumerable.Range(0, 70)
+        .Select(i => new Pieza((i * 29 + 7) % 100, 0, ((i * 11) % 30) - 15, 0.5 + (i * 3 % 5) * 0.12,
+            3.2 + (i * 7 % 9) * 0.35, (i * 0.23) % 4, 180 + (i * 53) % 540, ColoresFiesta[i % ColoresFiesta.Length]))
+        .ToArray();
+
+    /// <summary>Corazones que suben.</summary>
+    private static readonly Pieza[] Corazones = Enumerable.Range(0, 16)
+        .Select(i => new Pieza((i * 41 + 5) % 100, 0, ((i * 17) % 20) - 10, 1.3 + (i * 5 % 6) * 0.35,
+            5 + (i * 3 % 5), (i * 0.45) % 5, 0, i % 2 == 0 ? "#ff7a9c" : "#ffd27a"))
+        .ToArray();
+
+    /// <summary>Fuegos artificiales: cada uno es un estallido de rayos en un punto de la pantalla, repetido.</summary>
+    private static readonly Pieza[] Fuegos = Enumerable.Range(0, 7)
+        .Select(i => new Pieza(14 + (i * 23) % 72, 12 + (i * 17) % 38, 0, 0, 2.4, i * 0.55, 0, ColoresFiesta[i % ColoresFiesta.Length]))
+        .ToArray();
+
     // Geometria del reloj de arena (viewBox 0 0 120 180): cuello, base de la ampolla inferior y alto de cada ampolla.
     private const double YCuello = 90;
     private const double YBase = 158;

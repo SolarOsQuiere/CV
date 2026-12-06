@@ -438,28 +438,17 @@
 
 /* Invitacion a abrir */
 .abrir {
-    appearance: none;
     position: absolute;
     left: 50%;
     top: 50%;
     z-index: 4;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.7rem;
-    padding: 0.85rem 1.5rem;
     transform: translate(-50%, -50%);
-    border: 1px solid #ffb347;
     border-radius: 999px;
-    background: rgba(22, 13, 5, 0.82);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
     box-shadow: 0 0 34px rgba(255, 179, 71, 0.4);
-    color: #fff;
-    font: inherit;
-    font-weight: 800;
-    cursor: pointer;
     animation: latido 2.2s ease-in-out infinite;
 }
+
+.abrir ::deep .btn-cv { padding: 0.85rem 1.5rem; }
 
 .abrir i { color: #ffb347; }
 .abrir:hover { background: rgba(60, 36, 12, 0.9); }

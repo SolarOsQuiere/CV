@@ -258,3 +258,7 @@ input[type="text"]:focus-visible { outline: 2px solid #ffd27a; outline-offset: 1
 
 .invitado { margin: 0 0 1rem; padding: 0.6rem 0.8rem; border-radius: 10px; background: rgba(255, 179, 71, 0.16); font-size: 0.9rem; }
 .invitado strong { color: #ffd27a; letter-spacing: 0.1em; }
+
+/* Campos del Design System (SD.TextField) dentro de las filas flexibles */
+.chat-form ::deep .sd-input,
+.invitacion ::deep .sd-input { flex: 1; min-width: 0; }
