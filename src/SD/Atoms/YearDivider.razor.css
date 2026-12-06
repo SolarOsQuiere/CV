@@ -1,0 +1,14 @@
+/* Separador de ano: texto + linea que ocupa el resto del ancho. */
+
+.course-year {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2.25rem 0 1rem;
+}
+
+.course-year:first-of-type { margin-top: 0; }
+
+.course-year::after { content: ""; flex: 1; height: 1px; background: var(--cv-line); }
+
+.course-year span { color: var(--cv-ink); font-size: 1.5rem; font-weight: 800; }

@@ -1,0 +1,49 @@
+@* Portada del Storybook: explica Atomic Design y enlaza con cada nivel. *@
+<div class="sb-welcome">
+    <h1>Banco de pruebas de componentes</h1>
+    <p class="sb-lead">
+        Aquí se ven, de forma aislada, los componentes de cada parte de la web antes de usarla. Se agrupan por
+        <strong>contexto</strong> (Design System compartido + una librería por zona funcional) y, dentro de cada uno,
+        según <strong>Atomic Design</strong>: de lo más pequeño a lo más grande.
+    </p>
+
+    <ul class="sb-contexts">
+        @foreach (var contexto in ContextInfo.All)
+        {
+            var delContexto = StoryCatalog.All.Where(s => s.Context == contexto).ToList();
+            <li class="sb-context-card">
+                <h2>@contexto.Name <small>@contexto.Tagline · <code>@contexto.Project</code></small></h2>
+                <p>@contexto.Description</p>
+
+                <ol class="sb-levels">
+                    @foreach (var nivel in LevelInfo.All)
+                    {
+                        var stories = delContexto.Where(s => s.Level == nivel.Level).ToList();
+                        if (stories.Count == 0) { continue; }
+
+                        <li class="sb-level sb-level-@nivel.Level.ToString().ToLowerInvariant()">
+                            <div class="sb-level-head">
+                                <span class="sb-level-name">@nivel.Name</span>
+                                <span class="sb-level-tag">@nivel.Tagline</span>
+                            </div>
+                            <p>@nivel.Description</p>
+                            <p class="sb-level-rule"><strong>Regla:</strong> @nivel.Rule</p>
+                            <p class="sb-level-links">
+                                @foreach (var story in stories)
+                                {
+                                    <a href="story/@story.Id">@story.DisplayName</a>
+                                }
+                            </p>
+                            <p class="sb-level-folder"><i class="far fa-folder"></i> <code>@string.Join(", ", stories.Select(x => x.Component is null ? "" : contexto.Folder(x.Component, x.Level)).Where(x => x.Length > 0).Distinct())</code></p>
+                        </li>
+                    }
+                </ol>
+            </li>
+        }
+    </ul>
+
+    <p class="sb-note">
+        Después vienen las <strong>páginas</strong>: una plantilla rellena con datos reales. Esas viven en el proyecto
+        <code>CV</code> (<code>Pages/</code>) y son lo que se despliega.
+    </p>
+</div>

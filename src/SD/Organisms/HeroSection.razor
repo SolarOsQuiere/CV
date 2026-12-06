@@ -1,0 +1,72 @@
+@namespace SD
+@* Portada: saludo, nombre, presentacion, stack, datos clave, acciones, contacto y foto. *@
+<section class="resume-section hero" id="@Id">
+    <div class="resume-section-content hero-grid">
+
+        <div class="hero-text">
+            <p class="hero-hello">@Greeting</p>
+            <h1>@FirstName <span class="hero-accent">@LastName</span></h1>
+            <p class="hero-eyebrow">@Eyebrow</p>
+
+            <p class="hero-lead">@Lead</p>
+            @foreach (var parrafo in Paragraphs)
+            {
+                <p>@parrafo</p>
+            }
+            @if (!string.IsNullOrWhiteSpace(Footnote))
+            {
+                <p class="hero-edu">@Footnote</p>
+            }
+
+            <ChipList Items="Stack" AriaLabel="Stack" />
+
+            <dl class="hero-stats">
+                @foreach (var stat in Stats)
+                {
+                    <div><dt>@stat.Value</dt><dd>@stat.Label</dd></div>
+                }
+            </dl>
+
+            @if (Actions is not null)
+            {
+                <div class="hero-actions no-print">@Actions</div>
+            }
+
+            @if (ContactLinks.Any())
+            {
+                <ContactBlock Label="@ContactLabel" Links="ContactLinks" />
+            }
+        </div>
+
+        <div class="hero-photo">
+            <div class="hero-photo-frame">
+                <img src="@PhotoSrc" alt="@PhotoAlt" />
+            </div>
+        </div>
+
+    </div>
+</section>
+
+@code {
+    /// <summary>Id de la seccion (ancla del menu).</summary>
+    [Parameter] public string Id { get; set; } = "inicio";
+
+    [Parameter] public string Greeting { get; set; } = "";
+    [Parameter, EditorRequired] public string FirstName { get; set; } = "";
+    [Parameter, EditorRequired] public string LastName { get; set; } = "";
+    [Parameter] public string Eyebrow { get; set; } = "";
+    [Parameter] public string Lead { get; set; } = "";
+    [Parameter] public IEnumerable<string> Paragraphs { get; set; } = [];
+    [Parameter] public string? Footnote { get; set; }
+    [Parameter] public IEnumerable<string> Stack { get; set; } = [];
+    [Parameter] public IEnumerable<HeroStat> Stats { get; set; } = [];
+
+    /// <summary>Botones de accion; sin contenido no se pinta la zona (p. ej. en el documento imprimible).</summary>
+    [Parameter] public RenderFragment? Actions { get; set; }
+
+    [Parameter] public string ContactLabel { get; set; } = "";
+    [Parameter] public IEnumerable<ContactLink> ContactLinks { get; set; } = [];
+
+    [Parameter, EditorRequired] public string PhotoSrc { get; set; } = "";
+    [Parameter] public string PhotoAlt { get; set; } = "";
+}

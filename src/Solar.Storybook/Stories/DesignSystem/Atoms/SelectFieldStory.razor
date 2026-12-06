@@ -1,0 +1,30 @@
+@attribute [Story(StoryLevel.Atoms, "SelectField", Component = typeof(SD.SelectField),
+    Description = "Desplegable de una opción. Se enlaza con @bind-Value (el valor de la opción elegida). Para etiqueta, pista y error usa FormField.")]
+
+<StoryVariant Title="Normal" Code="@CodeUso">
+    <SD.SelectField Options="_opciones" @bind-Value="_valor" />
+    <p style="margin-top:.5rem">Valor: <code>@_valor</code></p>
+</StoryVariant>
+
+<StoryVariant Title="Con etiqueta (FormField)">
+    <SD.FormField Label="Idioma del documento" For="story-select">
+        <SD.SelectField Id="story-select" Options="_opciones" @bind-Value="_valor" />
+    </SD.FormField>
+</StoryVariant>
+
+@code {
+    private string _valor = "es";
+
+    private readonly IReadOnlyList<SD.SelectOption> _opciones =
+    [
+        new("es", "Español"),
+        new("en", "English"),
+        new("fr", "Français")
+    ];
+
+    private const string CodeUso = """
+        <SD.SelectField Options="opciones" @bind-Value="valor" />
+
+        // opciones: IReadOnlyList<SD.SelectOption> = [new("es", "Español"), new("en", "English")]
+        """;
+}

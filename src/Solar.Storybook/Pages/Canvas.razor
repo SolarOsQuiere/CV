@@ -1,0 +1,25 @@
+@page "/canvas/{*Id}"
+
+@* Lienzo: solo la story, sin menu. El Shell lo carga en un <iframe> para que el ancho del iframe
+   sea el ancho de "pantalla" y las media queries de los componentes respondan como en la web real. *@
+
+<div class="sb-canvas sb-bg-@(Bg ?? "light")">
+    @if (_story is null)
+    {
+        <p class="sb-empty">No existe ninguna story con id «@Id».</p>
+    }
+    else
+    {
+        <DynamicComponent Type="_story.StoryType" />
+    }
+</div>
+
+@code {
+    private StoryEntry? _story;
+
+    [Parameter] public string? Id { get; set; }
+
+    [Parameter, SupplyParameterFromQuery(Name = "bg")] public string? Bg { get; set; }
+
+    protected override void OnParametersSet() => _story = StoryCatalog.Find(Id);
+}

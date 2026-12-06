@@ -1,0 +1,14 @@
+@* Documento completo para imprimir / PDF del certificado. Por defecto, apaisado. *@
+<DocumentLayout Orientation="Orientation" Language="@Lang">
+    <ChildContent>
+        <CertificateContent Model="Model" Culture="@Culture" />
+    </ChildContent>
+</DocumentLayout>
+
+@code {
+    [Parameter] public CertificateModel Model { get; set; } = new();
+    [Parameter] public string Culture { get; set; } = "es-ES";
+    [Parameter] public PageOrientation Orientation { get; set; } = PageOrientation.Landscape;
+
+    private string Lang => DocTexts.CultureOf(Culture).TwoLetterISOLanguageName;
+}

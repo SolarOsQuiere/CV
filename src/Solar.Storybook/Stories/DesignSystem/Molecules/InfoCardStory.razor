@@ -1,0 +1,21 @@
+@attribute [Story(StoryLevel.Molecules, "InfoCard", Component = typeof(SD.InfoCard),
+    Description = "Tarjeta informativa: cabecera con icono + texto libre. Para guías, avisos y bloques de documentación; se coloca en una .cv-grid.")]
+
+<StoryVariant Title="En rejilla" Code="@CodeUso">
+    <div class="cv-grid">
+        <SD.InfoCard Icon="fas fa-lock" Title="Qué es la clave privada">
+            <p>Es tu secreto personal. Debe ser una contraseña solo tuya, que no compartes con nadie.</p>
+        </SD.InfoCard>
+        <SD.InfoCard Icon="fas fa-exclamation-triangle" Title="Consejo importante">
+            <p>No compartas nunca tu clave privada.</p>
+        </SD.InfoCard>
+    </div>
+</StoryVariant>
+
+@code {
+    private const string CodeUso = """
+        <SD.InfoCard Icon="fas fa-lock" Title="Qué es la clave privada">
+            <p>Es tu secreto personal.</p>
+        </SD.InfoCard>
+        """;
+}

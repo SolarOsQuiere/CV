@@ -1,0 +1,17 @@
+@attribute [Story(StoryLevel.Molecules, "SegmentedControl", Component = typeof(SD.SegmentedControl),
+    Description = "Selector de una opción entre pocas, con título y una línea de ayuda por opción. Presentacional: OnSelect devuelve el id elegido.")]
+
+<StoryVariant Title="Interactivo" Code="@("<SD.SegmentedControl Options=\"opciones\" Selected=\"@actual\" OnSelect=\"Elegir\" />")">
+    <SD.SegmentedControl Options="_opciones" Selected="@_actual" AriaLabel="Tipo de generador" OnSelect="@(id => _actual = id)" />
+    <p style="margin-top:.5rem">Elegida: <code>@_actual</code></p>
+</StoryVariant>
+
+@code {
+    private string _actual = "clave";
+
+    private static readonly IReadOnlyList<SegmentOption> _opciones =
+    [
+        new("clave", "Clave", "Texto de 15 a 128 caracteres"),
+        new("codigo", "Código", "PIN numérico de 4 a 16 cifras")
+    ];
+}

@@ -1,0 +1,28 @@
+@namespace SD
+@* Grupo de tecnologias: cabecera y rejilla de TechTile. El contenido hijo se pinta debajo (p. ej. una ChipList). *@
+<article class="cv-card tech-group @(Wide ? "tech-wide" : "")">
+    <CardHeading Icon="@Icon" Title="@Title" />
+
+    @if (Items.Any())
+    {
+        <ul class="tech-tiles">
+            @foreach (var item in Items)
+            {
+                <li><TechTile Item="item" /></li>
+            }
+        </ul>
+    }
+
+    @ChildContent
+</article>
+
+@code {
+    [Parameter, EditorRequired] public string Icon { get; set; } = "";
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter] public IEnumerable<TechItem> Items { get; set; } = [];
+
+    /// <summary>Ocupa todo el ancho de la rejilla.</summary>
+    [Parameter] public bool Wide { get; set; }
+
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

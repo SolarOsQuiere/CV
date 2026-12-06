@@ -1,0 +1,44 @@
+@attribute [Story(StoryLevel.Atoms, "CvButton", Component = typeof(SD.CvButton),
+    Description = "Botón de la web. Con Href se pinta como enlace <a>; sin Href, como <button> y avisa con OnClick.")]
+
+<StoryVariant Title="Variantes" Code="@CodeVariantes">
+    <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+        <SD.CvButton>Por defecto</SD.CvButton>
+        <SD.CvButton Variant="ButtonVariant.Primary">Primario</SD.CvButton>
+        <SD.CvButton Disabled="true">Deshabilitado</SD.CvButton>
+    </div>
+</StoryVariant>
+
+<StoryVariant Title="Como enlace" Description="Con External=true abre en pestaña nueva con rel=noopener." Code="@CodeEnlace">
+    <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+        <SD.CvButton Href="https://github.com" External="true" Variant="ButtonVariant.Primary">
+            <SD.Icon Class="fas fa-external-link-alt" />&nbsp;Demo
+        </SD.CvButton>
+        <SD.CvButton Href="https://github.com" External="true">
+            <SD.Icon Class="fab fa-github" />&nbsp;GitHub
+        </SD.CvButton>
+    </div>
+</StoryVariant>
+
+<StoryVariant Title="Con evento" Description="Sin Href es un <button>: aquí cuenta los clics.">
+    <div style="display:flex;gap:0.75rem;align-items:center">
+        <SD.CvButton Variant="ButtonVariant.Primary" OnClick="() => _clics++">Pulsa</SD.CvButton>
+        <span>Clics: <strong>@_clics</strong></span>
+    </div>
+</StoryVariant>
+
+@code {
+    private int _clics;
+
+    private const string CodeVariantes = """
+        <SD.CvButton>Por defecto</SD.CvButton>
+        <SD.CvButton Variant="ButtonVariant.Primary">Primario</SD.CvButton>
+        <SD.CvButton Disabled="true">Deshabilitado</SD.CvButton>
+        """;
+
+    private const string CodeEnlace = """
+        <SD.CvButton Href="https://github.com" External="true" Variant="ButtonVariant.Primary">
+            <SD.Icon Class="fas fa-external-link-alt" />&nbsp;Demo
+        </SD.CvButton>
+        """;
+}

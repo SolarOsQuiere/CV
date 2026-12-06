@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+	<PropertyGroup>
+		<TargetFramework>net11.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<!-- Permitir la localization de toda la app -->
+		<BlazorWebAssemblyLoadAllGlobalizationData>true</BlazorWebAssemblyLoadAllGlobalizationData>
+		<!-- Nombres de assets estables (sin hash): evita 404 por caché al redeployar en GitHub Pages -->
+		<WasmFingerprintAssets>false</WasmFingerprintAssets>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.0" />
+		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="11.0.0" PrivateAssets="all" />
+		<!-- Sistema de diseno compartido y contextos (ver src/README.md) -->
+		<ProjectReference Include="..\SD\SD.csproj" />
+		<ProjectReference Include="..\Modules\CV\CV.csproj" />
+		<ProjectReference Include="..\Modules\Marina\Marina.csproj" />
+		<ProjectReference Include="..\Modules\PasswordManager\PasswordManager.csproj" />
+		<ProjectReference Include="..\Modules\BlazorDocs\BlazorDocs.csproj" />
+	</ItemGroup>
+
+</Project>

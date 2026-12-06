@@ -1,0 +1,26 @@
+@attribute [Story(StoryLevel.Molecules, "ResultField", Component = typeof(SD.ResultField),
+    Description = "Resultado de solo lectura con botón de copiar. Presentacional: OnCopy avisa y quien lo usa decide cómo copiar y cuándo poner Copied.")]
+
+<StoryVariant Title="Interactivo" Description="Aquí OnCopy solo activa el estado «copiado» un momento." Code="@("<SD.ResultField Value=\"@resultado\" Copied=\"copiado\" OnCopy=\"Copiar\" />")">
+    <SD.ResultField Value="aB3$kP9!xQ7#mZ2&" Copied="_copiado" OnCopy="Copiar" />
+</StoryVariant>
+
+<StoryVariant Title="Oculto (Type=password)">
+    <SD.ResultField Value="aB3$kP9!xQ7#mZ2&" Type="password" />
+</StoryVariant>
+
+<StoryVariant Title="Vacío (botón desactivado)">
+    <SD.ResultField Value="" Placeholder="Aquí aparecerá el resultado" />
+</StoryVariant>
+
+@code {
+    private bool _copiado;
+
+    private async Task Copiar()
+    {
+        _copiado = true;
+        StateHasChanged();
+        await Task.Delay(1500);
+        _copiado = false;
+    }
+}

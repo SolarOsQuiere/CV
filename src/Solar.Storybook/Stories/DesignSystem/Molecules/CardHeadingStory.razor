@@ -1,0 +1,10 @@
+@attribute [Story(StoryLevel.Molecules, "CardHeading", Component = typeof(SD.CardHeading),
+    Description = "Cabecera de tarjeta: icono en cuadro + título. La variante Large es la de las tarjetas de proyecto.")]
+
+<StoryVariant Title="Normal" Code="@("<SD.CardHeading Icon=\"fas fa-code\" Title=\"Lenguajes\" />")">
+    <SD.CardHeading Icon="fas fa-code" Title="Lenguajes de programación" />
+</StoryVariant>
+
+<StoryVariant Title="Large">
+    <SD.CardHeading Icon="fas fa-key" Title="PasswordManager" Large="true" />
+</StoryVariant>

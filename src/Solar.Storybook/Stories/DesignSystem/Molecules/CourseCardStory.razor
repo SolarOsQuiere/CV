@@ -1,0 +1,22 @@
+@attribute [Story(StoryLevel.Molecules, "CourseCard", Component = typeof(SD.CourseCard),
+    Description = "Curso o certificación: una ListItemCard compacta que añade subtítulo, credencial, descripción (HTML propio) y enlace de verificación. Todo lo opcional se omite si no se pasa.")]
+
+<StoryVariant Title="Completo" Code="@CodeCompleto">
+    <SD.CourseCard Logo="@Sample.LogoDocker" LogoAlt="Docker" Fecha="dic. 2022" Titulo="Azure Fundamentals"
+                Subtitle="Microsoft Learn" Credential="994243461" CredentialLabel="ID de credencial:"
+                DescriptionHtml="<ul><li>Conceptos de nube</li><li>Servicios principales de Azure</li></ul>"
+                VerifyUrl="https://www.credly.com" VerifyLabel="Verificar" />
+</StoryVariant>
+
+<StoryVariant Title="Mínimo" Description="Solo título y fecha.">
+    <SD.CourseCard Logo="@Sample.LogoHiberus" LogoAlt="Hiberus" Fecha="feb. 2026" Titulo="Accesibilidad web" />
+</StoryVariant>
+
+@code {
+    private const string CodeCompleto = """
+        <SD.CourseCard Logo="…" LogoAlt="Docker" Fecha="dic. 2022" Titulo="Azure Fundamentals"
+                    Subtitle="Microsoft Learn" Credential="994243461"
+                    DescriptionHtml="<ul><li>…</li></ul>"
+                    VerifyUrl="https://…" VerifyLabel="Verificar" />
+        """;
+}

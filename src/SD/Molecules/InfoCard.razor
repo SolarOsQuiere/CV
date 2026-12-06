@@ -1,0 +1,12 @@
+@namespace SD
+@* Tarjeta informativa: cabecera con icono + texto libre. Para guias, avisos y bloques de documentacion. *@
+<article class="cv-card sd-info-card">
+    <CardHeading Icon="@Icon" Title="@Title" />
+    <div class="sd-info-body">@ChildContent</div>
+</article>
+
+@code {
+    [Parameter, EditorRequired] public string Icon { get; set; } = "";
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

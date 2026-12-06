@@ -1,0 +1,10 @@
+@attribute [Story(StoryLevel.Molecules, "TechTile", Component = typeof(SD.TechTile),
+    Description = "Baldosa de una tecnología: sus iconos y el nombre, enlazada a su web. Si lleva varios iconos se reducen para que quepan.")]
+
+<StoryVariant Title="Un icono / varios iconos">
+    <div style="display:flex;gap:0.6rem;max-width:380px">
+        <div style="flex:1"><SD.TechTile Item="Sample.Lenguajes[1]" /></div>
+        <div style="flex:1"><SD.TechTile Item="Sample.Lenguajes[0]" /></div>
+        <div style="flex:1"><SD.TechTile Item="Sample.Lenguajes[2]" /></div>
+    </div>
+</StoryVariant>

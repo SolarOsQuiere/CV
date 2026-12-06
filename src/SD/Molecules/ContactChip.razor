@@ -1,0 +1,19 @@
+@namespace SD
+@* Enlace de contacto con icono. Sin Label es circular y solo lleva el icono. *@
+<a class="contact-chip @(Label is null ? "contact-chip-icon" : "")" href="@Href"
+   aria-label="@(Label is null ? AriaLabel : null)" title="@(Label is null ? AriaLabel : null)"
+   target="@(External ? "_blank" : null)" rel="@(External ? "noopener noreferrer" : null)">
+    <Icon Class="@Icon" />
+    @if (Label is not null)
+    {
+        <span>@Label</span>
+    }
+</a>
+
+@code {
+    [Parameter, EditorRequired] public string Href { get; set; } = "";
+    [Parameter, EditorRequired] public string Icon { get; set; } = "";
+    [Parameter] public string? Label { get; set; }
+    [Parameter] public string? AriaLabel { get; set; }
+    [Parameter] public bool External { get; set; }
+}

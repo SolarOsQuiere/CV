@@ -1,0 +1,10 @@
+@namespace SD
+@* Selector de idioma: control segmentado (p. ej. ES | EN). No cambia la cultura: avisa con OnChange. *@
+<div class="lang-switch" role="group" aria-label="@Label">
+    @foreach (var idioma in Languages)
+    {
+        var activo = idioma.Code == Current;
+        <button type="button" class="@(activo ? "active" : "")" aria-pressed="@activo"
+                @onclick="() => Cambiar(idioma.Code)">@idioma.Label</button>
+    }
+</div>

@@ -1,0 +1,21 @@
+@attribute [Story(StoryLevel.Atoms, "Icon", Component = typeof(SD.Icon),
+    Description = "Icono de Font Awesome o Devicon. Es el átomo más pequeño: solo pinta una <i> con las clases que le pases.")]
+
+<StoryVariant Title="Font Awesome" Code="@("<SD.Icon Class=\"fas fa-code\" />")">
+    <div style="display:flex;gap:1.25rem;font-size:1.75rem;color:var(--cv-accent-dark)">
+        <SD.Icon Class="fas fa-code" />
+        <SD.Icon Class="fas fa-cubes" />
+        <SD.Icon Class="fas fa-file-pdf" />
+        <SD.Icon Class="fab fa-github" />
+        <SD.Icon Class="far fa-envelope" />
+    </div>
+</StoryVariant>
+
+<StoryVariant Title="Devicon" Description="Los iconos de tecnologías llevan la clase «colored» para usar su color de marca.">
+    <div style="display:flex;gap:1.25rem;font-size:2.25rem">
+        <SD.Icon Class="devicon-csharp-plain colored" />
+        <SD.Icon Class="devicon-dotnetcore-plain colored" />
+        <SD.Icon Class="devicon-docker-plain colored" />
+        <SD.Icon Class="devicon-git-plain colored" />
+    </div>
+</StoryVariant>

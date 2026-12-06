@@ -1,0 +1,23 @@
+﻿@namespace CV
+@using SolarBlazorDocs.Components
+@using CV.Pages
+
+@* Documento imprimible con el curriculum completo: todas las secciones en un unico documento.
+   Se renderiza con SolarBlazorDocs (HtmlRenderer) y se imprime con SolarBlazorDocs.Browser. *@
+
+<DocumentLayout Language="@Language">
+    <HeadContent>
+        <base href="@BaseUri" />
+        <link rel="stylesheet" href="@(BaseUri)_content/SD/css/design-system.css" />
+        <link rel="stylesheet" href="@(BaseUri)Solar.Web.styles.css" />
+        <link rel="stylesheet" href="@(BaseUri)_content/CV/css/document.css" />
+    </HeadContent>
+    <ChildContent>
+        <Inicio />
+        <Experiencia />
+        <Education />
+        <Cursos />
+        <Tecnologias />
+        <SobreMi />
+    </ChildContent>
+</DocumentLayout>

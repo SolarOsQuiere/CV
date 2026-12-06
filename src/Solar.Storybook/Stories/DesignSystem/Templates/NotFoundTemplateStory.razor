@@ -1,0 +1,18 @@
+@attribute [Story(StoryLevel.Templates, "NotFoundTemplate", Component = typeof(SD.NotFoundTemplate),
+    Description = "Página 404: código, título, texto y un hueco Action para el botón de vuelta.")]
+
+<StoryVariant Title="404" Frame="true" Height="420px" Code="@CodeUso">
+    <SD.NotFoundTemplate Heading="Página no encontrada" Text="La dirección que buscas no existe o ha cambiado.">
+        <Action>
+            <SD.CvButton Href="/" Variant="ButtonVariant.Primary">Volver al inicio</SD.CvButton>
+        </Action>
+    </SD.NotFoundTemplate>
+</StoryVariant>
+
+@code {
+    private const string CodeUso = """
+        <SD.NotFoundTemplate Heading="@Common["notfound_title"]" Text="@Common["notfound_text"]">
+            <Action><SD.CvButton Href="@Nav.BaseUri" Variant="ButtonVariant.Primary">Volver</SD.CvButton></Action>
+        </SD.NotFoundTemplate>
+        """;
+}

@@ -1,0 +1,18 @@
+@namespace SD
+@* Plantilla de seccion del CV: contenedor con id (ancla del menu), titulo opcional y hueco de contenido. *@
+<section class="resume-section @CssClass" id="@Id">
+    <div class="resume-section-content">
+        @if (!string.IsNullOrWhiteSpace(Title))
+        {
+            <SectionTitle Title="@Title" />
+        }
+        @ChildContent
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public string Id { get; set; } = "";
+    [Parameter] public string? Title { get; set; }
+    [Parameter] public string? CssClass { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

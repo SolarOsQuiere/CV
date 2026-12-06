@@ -1,0 +1,39 @@
+@attribute [Route(PasswordManagerRoutes.Documentation)]
+@layout PasswordManagerLayout
+
+<PageTitle>PasswordManager · Documentación</PageTitle>
+
+<SD.SectionTemplate Id="@PasswordManagerRoutes.MenuDocumentation" Title="Cómo usar PasswordManager sin complicarte">
+    <p>
+        PasswordManager es una aplicación gratuita y abierta a todo el mundo. Sirve para calcular siempre la misma clave o el mismo
+        PIN a partir de dos datos fáciles de recordar: tu clave privada y el nombre del sitio donde quieres entrar. Todo se calcula
+        en tu navegador: no se guarda ni se envía nada.
+    </p>
+
+    <div class="cv-grid pm-docs">
+        <SD.InfoCard Icon="fas fa-lock" Title="Qué es la clave privada">
+            <p>Es tu secreto personal. Debe ser una contraseña solo tuya, que no compartes con nadie. Es la parte importante que hace que el resultado sea tuyo y no de otra persona.</p>
+        </SD.InfoCard>
+        <SD.InfoCard Icon="fas fa-globe" Title="Qué es la clave pública">
+            <p>Es el nombre del sitio o servicio donde quieres acceder: una web, una aplicación o una plataforma. Sirve para que cada sitio tenga un resultado diferente.</p>
+        </SD.InfoCard>
+        <SD.InfoCard Icon="fas fa-sync-alt" Title="Cómo funciona">
+            <p>Si escribes siempre la misma clave privada, la misma clave pública y la misma longitud, la app te devuelve exactamente el mismo resultado. No hace falta memorizar muchas claves distintas.</p>
+        </SD.InfoCard>
+        <SD.InfoCard Icon="fas fa-key" Title="Generador de clave">
+            <p>Elige la opción de clave si quieres una contraseña completa. Indica la longitud y la app genera un resultado estable, con mayúscula, minúscula, número y símbolo entre los primeros caracteres.</p>
+        </SD.InfoCard>
+        <SD.InfoCard Icon="fas fa-th" Title="Código numérico">
+            <p>Elige la opción de código numérico si prefieres un PIN. Puedes pedir entre 4 y 16 cifras. Es útil cuando necesitas códigos más cortos y fáciles de introducir.</p>
+        </SD.InfoCard>
+        <SD.InfoCard Icon="fas fa-lightbulb" Title="Por qué puede ser útil">
+            <p>Te ayuda a no depender de listas o notas con contraseñas. Solo necesitas recordar tu clave privada y escribir el nombre del sitio para volver a calcular el mismo resultado.</p>
+        </SD.InfoCard>
+        <SD.InfoCard Icon="fas fa-exclamation-triangle" Title="Consejo importante">
+            <p>No compartas nunca tu clave privada. Si otra persona la conoce y sabe la clave pública de un sitio, podría obtener el mismo resultado que tú.</p>
+        </SD.InfoCard>
+        <SD.InfoCard Icon="fas fa-heart" Title="Abierta y gratuita">
+            <p>Está pensada para cualquier persona: puedes usarla libremente, sin coste y sin conocimientos técnicos especiales.</p>
+        </SD.InfoCard>
+    </div>
+</SD.SectionTemplate>

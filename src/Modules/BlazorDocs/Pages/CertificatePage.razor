@@ -1,0 +1,50 @@
+@attribute [Route(BlazorDocsRoutes.Certificate)]
+@layout BlazorDocsLayout
+@inject IBrowserDocumentPrinter Printer
+
+<PageTitle>SolarBlazorDocs · Certificado</PageTitle>
+
+<SD.SectionTemplate Id="@BlazorDocsRoutes.MenuCertificate" Title="Demo: certificado">
+    <p>
+        Un diploma apaisado con textos en cuatro idiomas. Cambia el idioma y la fecha y los textos se traducen sin tocar
+        el idioma del resto de la web.
+    </p>
+
+    <DocToolbar @bind-Culture="_culture" @bind-Landscape="_landscape" OnPrint="Imprimir" OnPreview="Previsualizar" />
+
+    <div class="cv-grid">
+        <SD.FormField Label="Nombre" For="bd-recipient">
+            <SD.TextField Id="bd-recipient" @bind-Value="_model.RecipientName" />
+        </SD.FormField>
+        <SD.FormField Label="Curso" For="bd-course">
+            <SD.TextField Id="bd-course" @bind-Value="_model.CourseName" />
+        </SD.FormField>
+        <SD.FormField Label="Horas" For="bd-hours">
+            <SD.NumberField Id="bd-hours" Min="1" Max="999" Value="_model.Hours" ValueChanged="v => _model.Hours = v ?? 0" />
+        </SD.FormField>
+        <SD.FormField Label="Firmante" For="bd-signatory">
+            <SD.TextField Id="bd-signatory" @bind-Value="_model.Signatory" />
+        </SD.FormField>
+    </div>
+
+    <SD.PaperPreview Landscape="_landscape">
+        <CertificateContent Model="_model" Culture="@_culture" />
+    </SD.PaperPreview>
+</SD.SectionTemplate>
+
+@code {
+    private readonly CertificateModel _model = new();
+    private string _culture = "es-ES";
+    private bool _landscape = true;
+
+    private Dictionary<string, object?> Parametros() => new()
+    {
+        [nameof(CertificateDocument.Model)] = _model,
+        [nameof(CertificateDocument.Culture)] = _culture,
+        [nameof(CertificateDocument.Orientation)] = _landscape ? PageOrientation.Landscape : PageOrientation.Portrait
+    };
+
+    private Task Imprimir() => Printer.PrintComponentAsync<CertificateDocument>(Parametros(), _culture);
+
+    private Task Previsualizar() => Printer.PreviewComponentAsync(typeof(CertificateDocument), Parametros(), _culture);
+}

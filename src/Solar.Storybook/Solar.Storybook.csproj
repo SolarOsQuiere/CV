@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<!--
+		Storybook de la web: banco de pruebas visual del Design System (SD) y de cada contexto (Marina), organizado por contexto y segun Atomic Design
+		(atomos, moleculas, organismos y plantillas). Es solo una herramienta de desarrollo:
+		NO se publica ni se despliega (el workflow publica unicamente src/Solar.Web).
+		Es Blazor Server (interactivo en el servidor): arranca y carga al instante, sin descargar .NET al navegador.
+	-->
+	<PropertyGroup>
+		<TargetFramework>net11.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<RootNamespace>Solar.Storybook</RootNamespace>
+		<!-- Las stories se descubren por reflexion: no recortar el ensamblado -->
+		<PublishTrimmed>false</PublishTrimmed>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\SD\SD.csproj" />
+		<ProjectReference Include="..\Modules\Marina\Marina.csproj" />
+	</ItemGroup>
+
+
+</Project>

@@ -1,0 +1,9 @@
+@attribute [Story(StoryLevel.Organisms, "PlanesPanel", Component = typeof(PlanesPanel),
+    Description = "Bolsa de planes al azar: se agita, sale una galleta y se abre el papelito; también hay vista de lista. Los planes salen de MarinaPlanes (datos del propio contexto). Pantalla completa: se ve dentro de un marco.")]
+
+<StoryVariant Title="Panel" Description="OnCerrar aquí solo cuenta las veces que se pulsa Volver." Frame="true" Height="640px" Code="@("<PlanesPanel OnCerrar=\"CerrarPlanes\" />")">
+    <PlanesPanel OnCerrar="@(() => _cierres++)" />
+</StoryVariant>
+<p class="sb-note">Cierres: @_cierres</p>
+
+@code { private int _cierres; }

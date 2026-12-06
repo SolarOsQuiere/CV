@@ -1,0 +1,14 @@
+@namespace SD
+@* Bloque de codigo con rotulo opcional (lenguaje o nombre de fichero). El texto se muestra tal cual, sin resaltado. *@
+<figure class="sd-code">
+    @if (!string.IsNullOrWhiteSpace(Caption))
+    {
+        <figcaption>@Caption</figcaption>
+    }
+    <pre><code>@Code.Trim()</code></pre>
+</figure>
+
+@code {
+    [Parameter, EditorRequired] public string Code { get; set; } = "";
+    [Parameter] public string? Caption { get; set; }
+}

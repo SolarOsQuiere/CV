@@ -1,0 +1,41 @@
+@attribute [Story(StoryLevel.Templates, "PageTemplate", Component = typeof(SD.PageTemplate),
+    Description = "Esqueleto de página: cabecera fija (hueco Header) y cuerpo <main>. Aquí montado con SiteHeader y dos SectionTemplate de relleno: es la maqueta de la web completa. Prueba los tres tamaños de pantalla.")]
+
+<StoryVariant Title="Maqueta de página" Frame="true" Height="620px" Code="@CodeUso">
+    <div style="height:100%;overflow:auto">
+        <SD.PageTemplate>
+            <Header>
+                <SD.SiteHeader BrandName="Héctor Solar Ruiz" BrandPhoto="@Sample.Profile" BrandTarget="inicio"
+                            Items="Sample.Menu" OnNavigate="@(_ => { })">
+                    <Tools><SD.LanguageSwitch Languages="Sample.Languages" Current="es" /></Tools>
+                </SD.SiteHeader>
+            </Header>
+            <ChildContent>
+                <div style="padding-top:var(--cv-header-h)">
+                    <SD.SectionTemplate Id="educacion" Title="Educación">
+                        <div class="cv-grid">
+                            <div class="sb-placeholder">Tarjeta</div>
+                            <div class="sb-placeholder">Tarjeta</div>
+                        </div>
+                    </SD.SectionTemplate>
+                    <SD.SectionTemplate Id="cursos" Title="Cursos">
+                        <SD.YearDivider Year="2025" />
+                        <div class="cv-grid">
+                            <div class="sb-placeholder">Tarjeta</div>
+                            <div class="sb-placeholder">Tarjeta</div>
+                        </div>
+                    </SD.SectionTemplate>
+                </div>
+            </ChildContent>
+        </SD.PageTemplate>
+    </div>
+</StoryVariant>
+
+@code {
+    private const string CodeUso = """
+        <SD.PageTemplate>
+            <Header><AppHeader /></Header>
+            <ChildContent>@Body</ChildContent>
+        </SD.PageTemplate>
+        """;
+}

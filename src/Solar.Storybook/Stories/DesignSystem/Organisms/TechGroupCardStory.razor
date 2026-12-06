@@ -1,0 +1,12 @@
+@attribute [Story(StoryLevel.Organisms, "TechGroupCard", Component = typeof(SD.TechGroupCard),
+    Description = "Grupo de tecnologías: CardHeading y rejilla de TechTile. El contenido hijo se pinta debajo; con Wide ocupa todo el ancho (p. ej. para las metodologías).")]
+
+<StoryVariant Title="Rejilla de tecnologías y grupo ancho">
+    <div class="cv-grid">
+        <SD.TechGroupCard Icon="fas fa-code" Title="Lenguajes de programación" Items="Sample.Lenguajes" />
+
+        <SD.TechGroupCard Icon="fas fa-tasks" Title="Metodologías" Wide="true">
+            <SD.ChipList Items="@(new[] { "Agile", "Scrum", "DDD & Clean Architecture", "SOLID" })" Spacing="ChipListSpacing.Flush" />
+        </SD.TechGroupCard>
+    </div>
+</StoryVariant>

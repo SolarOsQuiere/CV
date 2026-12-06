@@ -1,0 +1,17 @@
+@attribute [Story(StoryLevel.Organisms, "LogrosPanel", Component = typeof(LogrosPanel),
+    Description = "Vitrina de logros agrupados por rareza. Recibe la lista por parámetro (Logro es público); aquí, datos de ejemplo. Los efectos usan el módulo JS del contexto.")]
+
+<StoryVariant Title="Vitrina de ejemplo" Frame="true" Height="700px" Code="@("<LogrosPanel Logros=\"logros\" OnCerrar=\"Cerrar\" />")">
+    <LogrosPanel Logros="_logros" Ahora="DateTimeOffset.UtcNow" OnCerrar="@(() => { })" />
+</StoryVariant>
+
+@code {
+    private static readonly IReadOnlyList<Logro> _logros =
+    [
+        new("Primer paso", "Has abierto la vitrina.", "fa-flag", Conseguido: true, Rareza: Rareza.Comun),
+        new("Constante", "Una semana seguida.", "fa-fire", Conseguido: true, Rareza: Rareza.Raro, Comentario: "Muy poca gente lo tiene"),
+        new("Épico de ejemplo", "Solo se ve desbloqueado.", "fa-crown", Conseguido: true, Rareza: Rareza.Epico, Nuevo: true),
+        new("Sin conseguir", "Aún bloqueado.", "fa-lock", Pista: "Vuelve mañana", Rareza: Rareza.Raro),
+        new("Secreto", "Descúbrelo.", "fa-user-secret", Secreto: true, Rareza: Rareza.Legendario)
+    ];
+}

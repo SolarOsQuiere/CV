@@ -1,0 +1,21 @@
+@namespace SD
+@* Resultado de solo lectura con boton de copiar. Presentacional: el portapapeles lo gestiona quien lo usa (OnCopy). *@
+<div class="sd-result">
+    <TextField Value="@Value" ReadOnly="true" Type="@Type" CssClass="sd-result-box" Id="@Id" Placeholder="@Placeholder" />
+    <CvButton OnClick="@(() => OnCopy.InvokeAsync())" Disabled="@string.IsNullOrWhiteSpace(Value)">
+        <Icon Class="@(Copied ? "fas fa-check" : "far fa-copy")" />&nbsp;@(Copied ? CopiedLabel : CopyLabel)
+    </CvButton>
+</div>
+
+@code {
+    [Parameter] public string Value { get; set; } = "";
+    [Parameter] public string Type { get; set; } = "text";
+    [Parameter] public string? Id { get; set; }
+    [Parameter] public string? Placeholder { get; set; }
+    [Parameter] public string CopyLabel { get; set; } = "Copiar";
+    [Parameter] public string CopiedLabel { get; set; } = "Copiado";
+
+    /// <summary>Muestra el boton en estado "copiado".</summary>
+    [Parameter] public bool Copied { get; set; }
+    [Parameter] public EventCallback OnCopy { get; set; }
+}

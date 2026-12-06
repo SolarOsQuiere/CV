@@ -1,0 +1,18 @@
+@namespace SD
+@* Desplegable de una opcion. Se enlaza con @bind-Value (el valor de la opcion elegida). *@
+<select class="sd-input sd-select @CssClass" id="@Id" value="@Value" @onchange="Cambiar">
+    @foreach (var o in Options)
+    {
+        <option value="@o.Value" selected="@(o.Value == Value)">@o.Label</option>
+    }
+</select>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<SelectOption> Options { get; set; } = [];
+    [Parameter] public string Value { get; set; } = "";
+    [Parameter] public EventCallback<string> ValueChanged { get; set; }
+    [Parameter] public string? Id { get; set; }
+    [Parameter] public string? CssClass { get; set; }
+
+    private Task Cambiar(ChangeEventArgs e) => ValueChanged.InvokeAsync(e.Value?.ToString() ?? "");
+}

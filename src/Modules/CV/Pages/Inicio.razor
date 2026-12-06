@@ -1,0 +1,20 @@
+﻿@{
+    // El boton de PDF solo se pinta en la web (no en el documento imprimible).
+    RenderFragment botonPdf = @<PrintCvButton CssClass="btn-cv btn-cv-primary" Label=@L["hero_pdf"] BusyLabel=@L["hero_generando"] />;
+}
+
+<SD.HeroSection Id="@SectionIds.Inicio"
+             Greeting="@L["hero_hola"]"
+             FirstName="Héctor"
+             LastName="Solar Ruiz"
+             Eyebrow="@L["subtituloProfesional"]"
+             Lead="@L["subtituloPersonal"]"
+             Paragraphs="Parrafos"
+             Footnote="@L["descripcionPersonal3"]"
+             Stack="Stack"
+             Stats="Datos"
+             Actions="@(ShowActions ? botonPdf : null)"
+             ContactLabel="@L["hero_contacto"]"
+             ContactLinks="Contacto"
+             PhotoSrc="@AssetPaths.Profile"
+             PhotoAlt="Héctor Solar Ruiz" />

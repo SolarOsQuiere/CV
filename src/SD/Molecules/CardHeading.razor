@@ -1,0 +1,13 @@
+@namespace SD
+@* Cabecera de tarjeta: icono en cuadro + titulo. *@
+<header class="cv-card-head">
+    <span class="cv-icon @(Large ? "cv-icon-lg" : "")"><Icon Class="@Icon" /></span>
+    <h3>@Title</h3>
+</header>
+
+@code {
+    /// <summary>Clases completas del icono, p. ej. "fas fa-code".</summary>
+    [Parameter, EditorRequired] public string Icon { get; set; } = "";
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter] public bool Large { get; set; }
+}

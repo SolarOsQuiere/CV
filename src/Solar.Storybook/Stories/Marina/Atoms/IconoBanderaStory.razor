@@ -1,0 +1,10 @@
+@attribute [Story(StoryLevel.Atoms, "IconoBandera", Component = typeof(IconoBandera),
+    Description = "Bandera roja en SVG (Font Awesome gratuito no trae una con asta). Hereda el tamaño de su contenedor y acepta atributos HTML sueltos.")]
+
+<StoryVariant Title="Tamaños" Code="@("<IconoBandera width=\"48\" height=\"48\" />")">
+    <div style="display:flex;gap:1.5rem;align-items:end">
+        <IconoBandera width="24" height="24" />
+        <IconoBandera width="48" height="48" />
+        <IconoBandera width="96" height="96" />
+    </div>
+</StoryVariant>

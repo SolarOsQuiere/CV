@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+	<!--
+		Modulo "BlazorDocs": demostracion de SolarBlazorDocs (convertir componentes Razor en documentos imprimibles / PDF).
+		En Blazor WebAssembly usa SolarBlazorDocs.Browser: renderiza el componente a HTML en el navegador y lo imprime
+		("Guardar como PDF") con el motor del propio navegador. Los motores de servidor (Chromium, Excel) no aplican aqui.
+		Solo contiene paginas, documentos de ejemplo y logica propia: los componentes visuales son del Design System (SD).
+		Solo puede depender de SD (y de la libreria SolarBlazorDocs); nunca de otro modulo.
+		El host lo monta con AddBlazorDocsModule() (Program.cs) y anadiendo su ensamblado al Router (App.razor).
+	-->
+	<PropertyGroup>
+		<TargetFramework>net11.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<RootNamespace>BlazorDocs</RootNamespace>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<SupportedPlatform Include="browser" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="11.0.0" />
+		<PackageReference Include="SolarBlazorDocs.Browser" Version="11.0.0" />
+		<ProjectReference Include="..\..\SD\SD.csproj" />
+	</ItemGroup>
+
+</Project>

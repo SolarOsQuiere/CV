@@ -1,0 +1,21 @@
+@namespace SD
+@* Lista de Chip. *@
+<ul class="chips @SpacingClass" aria-label="@AriaLabel">
+    @foreach (var item in Items)
+    {
+        <li><Chip Text="@item" /></li>
+    }
+</ul>
+
+@code {
+    [Parameter, EditorRequired] public IEnumerable<string> Items { get; set; } = [];
+    [Parameter] public string? AriaLabel { get; set; }
+    [Parameter] public ChipListSpacing Spacing { get; set; }
+
+    private string SpacingClass => Spacing switch
+    {
+        ChipListSpacing.Tags => "chips-tags",
+        ChipListSpacing.Flush => "chips-flush",
+        _ => ""
+    };
+}

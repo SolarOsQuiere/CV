@@ -1,0 +1,42 @@
+@attribute [Route(PasswordManagerRoutes.Generator)]
+@layout PasswordManagerLayout
+@inject NavigationManager Nav
+@inject TextVisibilityService Visibility
+@implements IDisposable
+
+@* Seccion PasswordManager. "?tool=clave" (por defecto) o "?tool=codigo" eligen el generador. *@
+
+<PageTitle>PasswordManager · @Perfil.Title</PageTitle>
+
+<SD.SectionTemplate Id="@PasswordManagerRoutes.MenuPassword" Title="@Perfil.Title">
+    <div class="pm-toolbar">
+        <SD.SegmentedControl Options="Opciones" Selected="@Perfil.QueryValue" AriaLabel="Tipo de generador" OnSelect="Elegir" />
+        <SD.CvButton OnClick="Visibility.Toggle" Title="Oculta o muestra el contenido de las claves y de los resultados para trabajar con más privacidad.">
+            <SD.Icon Class="@(Visibility.IsVisible ? "far fa-eye-slash" : "far fa-eye")" />&nbsp;@(Visibility.IsVisible ? "Ocultar campos" : "Mostrar campos")
+        </SD.CvButton>
+    </div>
+
+    @* @key reinicia el formulario al cambiar de generador *@
+    <KeyGeneratorPanel @key="Perfil.Kind" Profile="Perfil" />
+</SD.SectionTemplate>
+
+@code {
+    private static readonly IReadOnlyList<SegmentOption> Opciones =
+    [
+        new(GeneratorProfile.Password.QueryValue, "Clave", "Texto de 15 a 128 caracteres"),
+        new(GeneratorProfile.NumericCode.QueryValue, "Código", "PIN numérico de 4 a 16 cifras")
+    ];
+
+    [SupplyParameterFromQuery(Name = "tool")] public string? Tool { get; set; }
+
+    private GeneratorProfile Perfil => GeneratorProfile.FromQuery(Tool);
+
+    protected override void OnInitialized() => Visibility.Changed += Refrescar;
+
+    public void Dispose() => Visibility.Changed -= Refrescar;
+
+    private void Refrescar() => InvokeAsync(StateHasChanged);
+
+    // Ruta relativa al base href.
+    private void Elegir(string herramienta) => Nav.NavigateTo($"PasswordManager?tool={herramienta}");
+}

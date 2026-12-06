@@ -1,0 +1,158 @@
+@page "/"
+@page "/story/{*Id}"
+@inject NavigationManager Nav
+
+<div class="sb-shell">
+
+    <aside class="sb-sidebar">
+        <a class="sb-brand" href="">
+            <span class="sb-brand-mark"><i class="fas fa-cubes"></i></span>
+            <span><strong>Solar · Storybook</strong><small>Atomic Design</small></span>
+        </a>
+
+        <input class="sb-search" type="search" placeholder="Buscar componente…" aria-label="Buscar componente"
+               @bind="_filtro" @bind:event="oninput" />
+
+        <nav class="sb-nav">
+            @foreach (var contexto in ContextInfo.All)
+            {
+                var delContexto = StoryCatalog.All.Where(s => s.Context == contexto && Coincide(s)).ToList();
+                if (delContexto.Count == 0) { continue; }
+
+                <details class="sb-context" open>
+                    <summary>
+                        <span class="sb-context-name">@contexto.Name</span>
+                        <span class="sb-group-count">@delContexto.Count</span>
+                    </summary>
+
+                    @foreach (var nivel in LevelInfo.All)
+                    {
+                        var stories = delContexto.Where(s => s.Level == nivel.Level).ToList();
+                        if (stories.Count == 0) { continue; }
+
+                        <details class="sb-group" open>
+                            <summary>
+                                <span class="sb-group-name">@nivel.Name</span>
+                                <span class="sb-group-count">@stories.Count</span>
+                            </summary>
+                            <ul>
+                                @foreach (var story in stories)
+                                {
+                                    <li>
+                                        <a href="story/@story.Id" class="@(story.Id == _story?.Id ? "active" : "")">@story.DisplayName</a>
+                                    </li>
+                                }
+                            </ul>
+                        </details>
+                    }
+                </details>
+            }
+        </nav>
+    </aside>
+
+    <section class="sb-main">
+        @if (_story is null)
+        {
+            <Welcome />
+        }
+        else
+        {
+            var info = LevelInfo.For(_story.Level);
+
+            <div class="sb-toolbar">
+                <div class="sb-crumbs">
+                    <span class="sb-badge sb-badge-context">@_story.Context.Name</span>
+                    <span class="sb-badge sb-badge-@_story.Level.ToString().ToLowerInvariant()">@info.Name</span>
+                    <strong>@_story.DisplayName</strong>
+                </div>
+
+                <div class="sb-tools">
+                    <div class="sb-seg" role="group" aria-label="Tamaño de pantalla">
+                        @foreach (var vp in Viewports)
+                        {
+                            <button type="button" class="@(vp == _viewport ? "active" : "")" title="@vp.Tooltip" @onclick="() => _viewport = vp">
+                                <i class="@vp.Icon"></i> @vp.Name
+                            </button>
+                        }
+                    </div>
+                    <div class="sb-seg" role="group" aria-label="Fondo">
+                        @foreach (var fondo in Fondos)
+                        {
+                            <button type="button" class="@(fondo.Key == _fondo ? "active" : "")" title="@fondo.Value" @onclick="() => _fondo = fondo.Key">@fondo.Value</button>
+                        }
+                    </div>
+                    <a class="sb-link" href="@CanvasUrl" target="_blank" rel="noopener" title="Abrir el lienzo en una pestaña nueva"><i class="fas fa-external-link-alt"></i></a>
+                </div>
+            </div>
+
+            <div class="sb-stage-wrap">
+                <iframe class="sb-iframe" title="@_story.Title" src="@CanvasUrl" style="width:@_viewport.Width"></iframe>
+            </div>
+
+            <div class="sb-docs">
+                @if (!string.IsNullOrWhiteSpace(_story.Description))
+                {
+                    <p class="sb-docs-text">@_story.Description</p>
+                }
+
+                @if (_story.Component is not null)
+                {
+                    var parametros = ApiReader.Parameters(_story.Component);
+                    <p class="sb-docs-source">
+                        <i class="far fa-file-code"></i>
+                        <code>@(_story.Context.Folder(_story.Component, _story.Level))/@(_story.Component.Name).razor</code>
+                    </p>
+
+                    @if (parametros.Count > 0)
+                    {
+                        <table class="sb-api">
+                            <thead><tr><th>Parámetro</th><th>Tipo</th><th>Por defecto</th></tr></thead>
+                            <tbody>
+                                @foreach (var p in parametros)
+                                {
+                                    <tr>
+                                        <td><code>@p.Name</code>@if (p.Required) { <span class="sb-req" title="Obligatorio">*</span> }</td>
+                                        <td><code>@p.Type</code></td>
+                                        <td>@if (p.Default.Length > 0) { <code>@p.Default</code> }</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                }
+            </div>
+        }
+    </section>
+</div>
+
+@code {
+    private sealed record Viewport(string Name, string Width, string Icon, string Tooltip);
+
+    private static readonly Viewport[] Viewports =
+    [
+        new("Móvil", "375px", "fas fa-mobile-alt", "375 px"),
+        new("Tablet", "768px", "fas fa-tablet-alt", "768 px"),
+        new("Escritorio", "100%", "fas fa-desktop", "Ancho completo")
+    ];
+
+    private static readonly Dictionary<string, string> Fondos = new()
+    {
+        ["light"] = "Claro",
+        ["gray"] = "Gris",
+        ["dark"] = "Oscuro"
+    };
+
+    private StoryEntry? _story;
+    private string _filtro = "";
+    private string _fondo = "light";
+    private Viewport _viewport = Viewports[2];
+
+    [Parameter] public string? Id { get; set; }
+
+    private string CanvasUrl => Nav.ToAbsoluteUri($"canvas/{_story?.Id}?bg={_fondo}").ToString();
+
+    protected override void OnParametersSet() => _story = StoryCatalog.Find(Id);
+
+    private bool Coincide(StoryEntry s)
+        => string.IsNullOrWhiteSpace(_filtro) || s.Title.Contains(_filtro, StringComparison.OrdinalIgnoreCase);
+}

@@ -1,0 +1,22 @@
+@namespace SD
+@* Campo de texto de una linea. Se enlaza con @bind-Value (se actualiza al escribir). Con Type="password" oculta lo escrito. *@
+<input class="sd-input @(Invalid ? "is-invalid" : "") @CssClass" id="@Id" type="@Type" placeholder="@Placeholder"
+       readonly="@ReadOnly" autocomplete="off" spellcheck="false" aria-invalid="@(Invalid ? "true" : null)"
+       value="@Value" @oninput="Cambiar" />
+
+@code {
+    [Parameter] public string Value { get; set; } = "";
+    [Parameter] public EventCallback<string> ValueChanged { get; set; }
+
+    /// <summary>Tipo HTML del campo: "text" (por defecto) o "password".</summary>
+    [Parameter] public string Type { get; set; } = "text";
+    [Parameter] public string? Placeholder { get; set; }
+    [Parameter] public string? Id { get; set; }
+    [Parameter] public bool ReadOnly { get; set; }
+
+    /// <summary>Pinta el borde de error (el mensaje lo pone FormField).</summary>
+    [Parameter] public bool Invalid { get; set; }
+    [Parameter] public string? CssClass { get; set; }
+
+    private Task Cambiar(ChangeEventArgs e) => ValueChanged.InvokeAsync(e.Value?.ToString() ?? "");
+}

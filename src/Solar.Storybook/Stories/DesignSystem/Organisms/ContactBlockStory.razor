@@ -1,0 +1,21 @@
+@attribute [Story(StoryLevel.Organisms, "ContactBlock", Component = typeof(SD.ContactBlock),
+    Description = "Etiqueta y fila de ContactChip. Recibe una lista de ContactLink: con Label pinta una píldora con texto, sin Label un botón circular.")]
+
+<StoryVariant Title="Correo y redes" Code="@CodeUso">
+    <SD.ContactBlock Label="Contacto" Links="_links" />
+</StoryVariant>
+
+@code {
+    private static readonly ContactLink[] _links =
+    [
+        new("mailto:hola@example.com", "far fa-envelope", "Correo", "hola@example.com"),
+        new("https://www.linkedin.com", "fab fa-linkedin-in", "LinkedIn", External: true),
+        new("https://github.com", "fab fa-github", "GitHub", External: true),
+        new("https://stackoverflow.com", "fab fa-stack-overflow", "Stack Overflow", External: true)
+    ];
+
+    private const string CodeUso = """
+        new ContactLink(href, "fab fa-github", "GitHub", External: true)           // solo icono
+        new ContactLink(mailto, "far fa-envelope", "Correo", "hola@example.com")   // con texto
+        """;
+}

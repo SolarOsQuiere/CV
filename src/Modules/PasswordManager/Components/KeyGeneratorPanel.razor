@@ -1,0 +1,123 @@
+@implements IDisposable
+@inject DeterministicSecretService SecretService
+@inject TextVisibilityService Visibility
+@inject IJSRuntime JS
+
+@* Formulario de un generador (clave o PIN): clave privada, clave publica, longitud y resultado con boton de copiar.
+   Los campos son del Design System; aqui solo hay validacion y calculo. *@
+<div class="pm-panel">
+    <p class="pm-summary">@Profile.Summary</p>
+    <SD.ChipList Items="Profile.Features" Spacing="ChipListSpacing.Tags" AriaLabel="Características" />
+
+    <SD.FormField Label="Clave privada" For="@Id("private")" Error="@Error(nameof(_privateKey))"
+                  Help="Tu clave privada debe ser tu contraseña personal e intransferible. No deberías compartirla con nadie."
+                  Hint="Se usa como tu secreto personal. Debe ser solo tuyo.">
+        <SD.TextField Id="@Id("private")" @bind-Value="_privateKey" Type="@InputType" Placeholder="Clave privada" Invalid="@Invalido(nameof(_privateKey))" />
+    </SD.FormField>
+
+    <SD.FormField Label="Clave pública" For="@Id("public")" Error="@Error(nameof(_publicKey))"
+                  Help="Las claves públicas son los sitios o servicios a los que quieres acceder, por ejemplo una web, app o plataforma."
+                  Hint="Usa aquí el nombre del sitio, app o servicio al que quieres entrar.">
+        <SD.TextField Id="@Id("public")" @bind-Value="_publicKey" Type="@InputType" Placeholder="Clave pública" Invalid="@Invalido(nameof(_publicKey))" />
+    </SD.FormField>
+
+    <SD.FormField Label="@Profile.LengthLabel" For="@Id("length")" Hint="@Profile.LengthHint" Error="@Error(nameof(_length))">
+        <SD.NumberField Id="@Id("length")" @bind-Value="_length" Min="Profile.MinLength" Max="Profile.MaxLength"
+                        Masked="!Visibility.IsVisible" Invalid="@Invalido(nameof(_length))" />
+    </SD.FormField>
+
+    <div class="pm-actions">
+        <SD.CvButton Variant="ButtonVariant.Primary" OnClick="Generar"><SD.Icon Class="fas fa-key" />&nbsp;@Profile.GenerateLabel</SD.CvButton>
+    </div>
+
+    <SD.FormField Label="Resultado" For="@Id("result")">
+        <SD.ResultField Id="@Id("result")" Value="@_resultado" Type="@InputType" Copied="_copiado" OnCopy="Copiar" Placeholder="Aquí aparecerá el resultado" />
+    </SD.FormField>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public GeneratorProfile Profile { get; set; } = GeneratorProfile.Password;
+
+    private string _privateKey = "";
+    private string _publicKey = "";
+    private int? _length;
+    private string _resultado = "";
+    private bool _copiado;
+    private readonly Dictionary<string, string> _errores = [];
+
+    private string InputType => Visibility.IsVisible ? "text" : "password";
+
+    protected override void OnInitialized()
+    {
+        _length = Profile.DefaultLength;
+        Visibility.Changed += Refrescar;
+    }
+
+    public void Dispose() => Visibility.Changed -= Refrescar;
+
+    private void Refrescar() => InvokeAsync(StateHasChanged);
+
+    private string Id(string campo) => $"pm-{Profile.QueryValue}-{campo}";
+
+    private string? Error(string campo) => _errores.GetValueOrDefault(campo);
+
+    private bool Invalido(string campo) => _errores.ContainsKey(campo);
+
+    private bool Validar()
+    {
+        _errores.Clear();
+        ValidarClave(_privateKey, nameof(_privateKey), "privada");
+        ValidarClave(_publicKey, nameof(_publicKey), "pública");
+
+        if (_length is null)
+        {
+            _errores[nameof(_length)] = "Debes indicar la longitud.";
+        }
+        else if (_length < Profile.MinLength || _length > Profile.MaxLength)
+        {
+            _errores[nameof(_length)] = Profile.LengthRangeError;
+        }
+
+        return _errores.Count == 0;
+    }
+
+    private void ValidarClave(string valor, string campo, string nombre)
+    {
+        if (string.IsNullOrWhiteSpace(valor))
+        {
+            _errores[campo] = $"La clave {nombre} es obligatoria.";
+        }
+        else if (valor.Length is < 3 or > 200)
+        {
+            _errores[campo] = $"La clave {nombre} debe tener entre 3 y 200 caracteres.";
+        }
+    }
+
+    private void Generar()
+    {
+        _copiado = false;
+
+        if (!Validar())
+        {
+            _resultado = "";
+            return;
+        }
+
+        _resultado = Profile.Kind == GeneratorKind.NumericCode
+            ? SecretService.GenerateNumericCode(_privateKey, _publicKey, _length!.Value)
+            : SecretService.GeneratePassword(_privateKey, _publicKey, _length!.Value);
+    }
+
+    private async Task Copiar()
+    {
+        if (string.IsNullOrWhiteSpace(_resultado)) return;
+
+        await JS.InvokeVoidAsync("navigator.clipboard.writeText", _resultado);
+        _copiado = true;
+        StateHasChanged();
+
+        await Task.Delay(1800);
+        _copiado = false;
+        StateHasChanged();
+    }
+}

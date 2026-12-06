@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+	<!--
+		Design System oficial de TODA la web (nucleo compartido de DDD): incluye los componentes del curriculum: tokens, tipografia, iconos, CSS base y
+		los componentes genericos, organizados segun Atomic Design:
+		Atoms -> Molecules -> Organisms -> Templates.
+		Son componentes de presentacion: no conocen localizacion, servicios ni rutas;
+		todo les llega por parametros. No conoce ningun contexto (Marina...): son ellos los que dependen de este proyecto, nunca al reves.
+	-->
+	<PropertyGroup>
+		<TargetFramework>net11.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<RootNamespace>SD</RootNamespace>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<SupportedPlatform Include="browser" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="11.0.0" />
+	</ItemGroup>
+
+</Project>

@@ -1,0 +1,61 @@
+@* Contenido reutilizable de la factura: se ve tal cual en la pagina (vista previa) y se envuelve en InvoiceDocument para imprimir /
+   guardar como PDF. Los estilos van embebidos para que el resultado sea identico en pantalla y en el documento. *@
+
+<style>
+    .invoice { font-family: Arial, Helvetica, sans-serif; color: #1f2933; }
+    .invoice h1 { margin: 0; color: #1086c5; font-size: 2rem; text-transform: none; }
+    .invoice .muted { color: #5f6b76; }
+    .invoice table { width: 100%; border-collapse: collapse; margin-top: 1cm; }
+    .invoice th, .invoice td { padding: 8px; border-bottom: 1px solid #dde3e9; text-align: left; }
+    .invoice th { background: #f2f5f8; }
+    .invoice td.num, .invoice th.num { text-align: right; }
+    .invoice tfoot td { border-bottom: none; font-weight: bold; }
+</style>
+
+<div class="invoice">
+    <h1>@T("Invoice") @Model.Number</h1>
+    <p class="muted">@T("Date"): @Model.Date.ToString("d", Ci)</p>
+
+    <p>
+        <strong>@Model.CustomerName</strong><br />
+        @Model.CustomerAddress
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>@T("Description")</th>
+                <th class="num">@T("Quantity")</th>
+                <th class="num">@T("Price")</th>
+                <th class="num">@T("Total")</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var line in Model.Lines)
+            {
+                <tr>
+                    <td>@line.Description</td>
+                    <td class="num">@line.Quantity</td>
+                    <td class="num">@line.UnitPrice.ToString("C", Ci)</td>
+                    <td class="num">@line.Total.ToString("C", Ci)</td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr><td colspan="3" class="num">@T("Subtotal")</td><td class="num">@Model.Subtotal.ToString("C", Ci)</td></tr>
+            <tr><td colspan="3" class="num">@T("Vat") (21%)</td><td class="num">@Model.Tax.ToString("C", Ci)</td></tr>
+            <tr><td colspan="3" class="num">@T("Total")</td><td class="num">@Model.Total.ToString("C", Ci)</td></tr>
+        </tfoot>
+    </table>
+</div>
+
+@code {
+    [Parameter] public InvoiceModel Model { get; set; } = new();
+
+    /// <summary>Cultura del documento (por ejemplo "es-ES"): idioma de los textos y formato de fechas e importes.</summary>
+    [Parameter] public string Culture { get; set; } = "es-ES";
+
+    private CultureInfo Ci => DocTexts.CultureOf(Culture);
+
+    private string T(string key) => DocTexts.T(Culture, key);
+}

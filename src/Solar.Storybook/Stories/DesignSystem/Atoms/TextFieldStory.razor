@@ -1,0 +1,24 @@
+@attribute [Story(StoryLevel.Atoms, "TextField", Component = typeof(SD.TextField),
+    Description = "Campo de texto de una línea. Se enlaza con @bind-Value y se actualiza al escribir. Con Type=\"password\" oculta lo escrito. Para etiqueta, pista y error usa FormField.")]
+
+<StoryVariant Title="Normal" Code="@("<SD.TextField @bind-Value=\"texto\" Placeholder=\"Escribe algo\" />")">
+    <SD.TextField @bind-Value="_texto" Placeholder="Escribe algo" />
+    <p style="margin-top:.5rem">Valor: <code>@_texto</code></p>
+</StoryVariant>
+
+<StoryVariant Title="Contraseña (oculto)">
+    <SD.TextField @bind-Value="_secreto" Type="password" Placeholder="Clave privada" />
+</StoryVariant>
+
+<StoryVariant Title="Solo lectura">
+    <SD.TextField Value="Valor calculado" ReadOnly="true" />
+</StoryVariant>
+
+<StoryVariant Title="Con error">
+    <SD.TextField Value="ab" Invalid="true" />
+</StoryVariant>
+
+@code {
+    private string _texto = "";
+    private string _secreto = "";
+}

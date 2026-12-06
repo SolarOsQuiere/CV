@@ -1,0 +1,15 @@
+@attribute [Story(StoryLevel.Molecules, "LanguageSwitch", Component = typeof(SD.LanguageSwitch),
+    Description = "Control segmentado ES | EN. Es presentacional: no cambia la cultura, solo avisa con OnChange. La web lo conecta con la cultura en CultureSelector.")]
+
+<StoryVariant Title="Interactivo" Description="Aquí OnChange solo cambia el valor activo." Code="@Code">
+    <SD.LanguageSwitch Languages="Sample.Languages" Current="@_actual" OnChange="@(c => _actual = c)" />
+    <p style="margin-top:0.75rem">Idioma activo: <strong>@_actual</strong></p>
+</StoryVariant>
+
+@code {
+    private string _actual = "es";
+
+    private const string Code = """
+        <SD.LanguageSwitch Languages="idiomas" Current="@idiomaActual" OnChange="Cambiar" />
+        """;
+}

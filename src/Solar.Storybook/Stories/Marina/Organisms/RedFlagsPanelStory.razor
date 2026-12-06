@@ -1,0 +1,6 @@
+@attribute [Story(StoryLevel.Organisms, "RedFlagsPanel", Component = typeof(RedFlagsPanel),
+    Description = "Buscaminas de red flags. Guarda la partida en localStorage del navegador. Pantalla completa: se ve dentro de un marco.")]
+
+<StoryVariant Title="Panel" Frame="true" Height="700px" Code="@("<RedFlagsPanel OnCerrar=\"CerrarRedFlags\" />")">
+    <RedFlagsPanel OnCerrar="@(() => { })" />
+</StoryVariant>

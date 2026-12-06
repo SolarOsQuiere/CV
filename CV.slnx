@@ -7,6 +7,16 @@
     <File Path="ToDo.txt" />
   </Folder>
   <Folder Name="/src/">
-    <Project Path="src/CV/CV.csproj" />
+    <Project Path="src/Solar.Web/Solar.Web.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/">
+    <Project Path="src/Modules/CV/CV.csproj" />
+    <Project Path="src/Modules/Marina/Marina.csproj" />
+    <Project Path="src/Modules/PasswordManager/PasswordManager.csproj" />
+    <Project Path="src/Modules/BlazorDocs/BlazorDocs.csproj" />
+  </Folder>
+  <Folder Name="/src/DesignSystem/">
+    <Project Path="src/SD/SD.csproj" />
+    <Project Path="src/Solar.Storybook/Solar.Storybook.csproj" />
   </Folder>
 </Solution>

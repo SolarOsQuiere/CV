@@ -1,0 +1,10 @@
+.bd-subtitle {
+    margin: 2rem 0 .75rem;
+}
+
+.bd-demos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-bottom: 1rem;
+}

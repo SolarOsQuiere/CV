@@ -1,0 +1,21 @@
+@namespace SD
+@* Campo numerico entero con minimo y maximo. Se enlaza con @bind-Value (int?); vacio o no numerico = null. *@
+<input class="sd-input @(Invalid ? "is-invalid" : "") @CssClass" id="@Id" type="@(Masked ? "password" : "number")" inputmode="numeric"
+       min="@Min" max="@Max" step="1" autocomplete="off" aria-invalid="@(Invalid ? "true" : null)"
+       value="@Value" @onchange="Cambiar" />
+
+@code {
+    [Parameter] public int? Value { get; set; }
+    [Parameter] public EventCallback<int?> ValueChanged { get; set; }
+    [Parameter] public int? Min { get; set; }
+    [Parameter] public int? Max { get; set; }
+    [Parameter] public string? Id { get; set; }
+    [Parameter] public bool Invalid { get; set; }
+
+    /// <summary>Oculta el numero (se pinta como password, que ya no admite flechas ni rango).</summary>
+    [Parameter] public bool Masked { get; set; }
+    [Parameter] public string? CssClass { get; set; }
+
+    private Task Cambiar(ChangeEventArgs e)
+        => ValueChanged.InvokeAsync(int.TryParse(e.Value?.ToString(), out var n) ? n : null);
+}

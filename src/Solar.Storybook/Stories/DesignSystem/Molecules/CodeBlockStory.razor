@@ -1,0 +1,16 @@
+@attribute [Story(StoryLevel.Molecules, "CodeBlock", Component = typeof(SD.CodeBlock),
+    Description = "Bloque de código con rótulo opcional (lenguaje o nombre de fichero). El texto se muestra tal cual, sin resaltado.")]
+
+<StoryVariant Title="Con rótulo" Code="@CodeUso">
+    <SD.CodeBlock Caption="Program.cs" Code="builder.Services.AddSolarBlazorDocsBrowser();" />
+</StoryVariant>
+
+<StoryVariant Title="Sin rótulo">
+    <SD.CodeBlock Code="dotnet add package SolarBlazorDocs.Browser" />
+</StoryVariant>
+
+@code {
+    private const string CodeUso = """
+        <SD.CodeBlock Caption="Program.cs" Code="builder.Services.AddSolarBlazorDocsBrowser();" />
+        """;
+}

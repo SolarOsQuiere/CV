@@ -1,0 +1,23 @@
+<Project>
+
+	<!--
+		Regla de dependencias (ver README.md de esta carpeta):
+		  - SD no referencia a ningun contexto.
+		  - Un contexto (CV, Marina, ...) solo puede referenciar a SD, nunca a otro contexto.
+		Si se rompe, la compilacion falla. Para anadir un contexto nuevo basta con listarlo en ContextProjects.
+	-->
+	<PropertyGroup>
+		<ContextProjects>CV;Marina;PasswordManager;BlazorDocs</ContextProjects>
+	</PropertyGroup>
+
+	<Target Name="CheckContextDependencies" BeforeTargets="BeforeBuild;ResolveProjectReferences">
+		<ItemGroup>
+			<_ContextList Include="$(ContextProjects)" />
+			<_RefName Include="@(ProjectReference->'%(Filename)')" />
+			<_ForbiddenRef Include="@(_RefName)" Condition="('$(MSBuildProjectName)' == 'SD' Or '@(_ContextList)' != '' And $([System.String]::Copy(';$(ContextProjects);').Contains(';$(MSBuildProjectName);'))) And $([System.String]::Copy(';$(ContextProjects);').Contains(';%(Identity);'))" />
+		</ItemGroup>
+		<Error Condition="'@(_ForbiddenRef)' != ''"
+		       Text="Dependencia prohibida: $(MSBuildProjectName) no puede referenciar a @(_ForbiddenRef, ', '). Los contextos solo dependen de SD y el Design System no depende de ningun contexto." />
+	</Target>
+
+</Project>

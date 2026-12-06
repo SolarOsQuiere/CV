@@ -1,0 +1,29 @@
+@attribute [Story(StoryLevel.Templates, "SectionTemplate", Component = typeof(SD.SectionTemplate),
+    Description = "Esqueleto de una sección del CV: contenedor con id (ancla del menú), título opcional y un hueco de contenido. Las secciones Educación, Cursos, Experiencia, Tecnologías y Sobre mí lo rellenan con organismos y datos reales.")]
+
+<StoryVariant Title="Con rejilla de tarjetas" Description="Los recuadros discontinuos marcan dónde irían las tarjetas." Code="@CodeUso">
+    <SD.SectionTemplate Id="educacion" Title="Educación">
+        <div class="cv-grid">
+            <div class="sb-placeholder">Tarjeta</div>
+            <div class="sb-placeholder">Tarjeta</div>
+            <div class="sb-placeholder">Tarjeta</div>
+            <div class="sb-placeholder">Tarjeta</div>
+        </div>
+    </SD.SectionTemplate>
+</StoryVariant>
+
+<StoryVariant Title="Sin título">
+    <SD.SectionTemplate Id="libre">
+        <div class="sb-placeholder">Contenido libre</div>
+    </SD.SectionTemplate>
+</StoryVariant>
+
+@code {
+    private const string CodeUso = """
+        <SD.SectionTemplate Id="@SectionIds.Educacion" Title="@L["nav_educacion"]">
+            <div class="cv-grid">
+                @foreach (var e in estudios) { <SD.ListItemCard … /> }
+            </div>
+        </SD.SectionTemplate>
+        """;
+}

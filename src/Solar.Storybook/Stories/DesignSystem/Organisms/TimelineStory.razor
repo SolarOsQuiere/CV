@@ -1,0 +1,24 @@
+@attribute [Story(StoryLevel.Organisms, "Timeline", Component = typeof(SD.Timeline),
+    Description = "Línea de tiempo vertical: dibuja el carril y reserva el sitio de los puntos; el contenido son TimelineItem.")]
+
+<StoryVariant Title="Experiencia" Code="@CodeUso">
+    <SD.Timeline>
+        <SD.TimelineItem Current="true" SrcImagen="@Sample.LogoHiberus" AltImagen="Hiberus"
+                      Tiempo="may. 2022 - actualidad" Titulo="Programador web" Subtitulo="Arquitectura técnica" Description="@Texto" />
+        <SD.TimelineItem SrcImagen="@Sample.LogoHiberus" AltImagen="Hiberus"
+                      Tiempo="dic. 2021 - mar. 2022 · 4 meses" Titulo="Prácticas" Subtitulo="Desarrollo" Description="@Texto" />
+        <SD.TimelineItem SrcImagen="@Sample.LogoGnoss" AltImagen="Gnoss"
+                      Tiempo="sept. 2021 - dic. 2021 · 4 meses" Titulo="Prácticas" Subtitulo="Prácticas" Description="@Texto" />
+    </SD.Timeline>
+</StoryVariant>
+
+@code {
+    private static readonly RenderFragment Texto = b => b.AddMarkupContent(0, $"<p>{Sample.Lorem}</p>");
+
+    private const string CodeUso = """
+        <SD.Timeline>
+            <SD.TimelineItem Current="true" SrcImagen="…" Tiempo="…" Titulo="…" Description="@texto" />
+            <SD.TimelineItem … />
+        </SD.Timeline>
+        """;
+}

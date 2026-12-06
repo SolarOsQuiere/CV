@@ -1,0 +1,35 @@
+@namespace SD
+@* Tarjeta de proyecto: icono, descripcion, etiquetas, paquetes y acciones. *@
+<article class="cv-card project-card">
+    <CardHeading Icon="@Icon" Title="@Title" Large="true" />
+
+    <p class="project-desc">@Description</p>
+
+    @if (Tags.Any())
+    {
+        <ChipList Items="Tags" Spacing="ChipListSpacing.Tags" />
+    }
+
+    @if (Packages.Any())
+    {
+        <ul class="project-pkgs">
+            @foreach (var pkg in Packages)
+            {
+                <li>@pkg</li>
+            }
+        </ul>
+    }
+
+    <div class="project-actions">@Actions</div>
+</article>
+
+@code {
+    [Parameter, EditorRequired] public string Icon { get; set; } = "";
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter] public string Description { get; set; } = "";
+    [Parameter] public IEnumerable<string> Tags { get; set; } = [];
+    [Parameter] public IEnumerable<string> Packages { get; set; } = [];
+
+    /// <summary>Botones (CvButton).</summary>
+    [Parameter] public RenderFragment? Actions { get; set; }
+}

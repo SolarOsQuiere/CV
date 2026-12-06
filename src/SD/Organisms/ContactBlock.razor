@@ -1,0 +1,16 @@
+@namespace SD
+@* Bloque de contacto: etiqueta y lista de ContactChip. *@
+<div class="hero-contact">
+    <p class="hero-contact-label">@Label</p>
+    <ul class="hero-contact-list">
+        @foreach (var link in Links)
+        {
+            <li><ContactChip Href="@link.Href" Icon="@link.Icon" Label="@link.Label" AriaLabel="@link.AriaLabel" External="@link.External" /></li>
+        }
+    </ul>
+</div>
+
+@code {
+    [Parameter] public string Label { get; set; } = "";
+    [Parameter, EditorRequired] public IEnumerable<ContactLink> Links { get; set; } = [];
+}

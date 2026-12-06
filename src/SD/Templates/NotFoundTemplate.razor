@@ -1,0 +1,19 @@
+@namespace SD
+@* Plantilla de la pagina 404: codigo, titulo, texto y accion de vuelta. *@
+<section class="resume-section not-found">
+    <div class="resume-section-content">
+        <p class="not-found-code">@Code</p>
+        <h1>@Heading</h1>
+        <p class="not-found-text">@Text</p>
+        @Action
+    </div>
+</section>
+
+@code {
+    [Parameter] public string Code { get; set; } = "404";
+    [Parameter, EditorRequired] public string Heading { get; set; } = "";
+    [Parameter] public string Text { get; set; } = "";
+
+    /// <summary>Boton de vuelta (CvButton).</summary>
+    [Parameter] public RenderFragment? Action { get; set; }
+}

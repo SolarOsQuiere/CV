@@ -1,0 +1,36 @@
+﻿@using CV.Shared.Services
+
+<SD.SectionTemplate Id="@SectionIds.Experiencia" Title="@Common["nav_experiencia"]">
+        <SD.Timeline>
+
+            <SD.TimelineItem SrcImagen="@AssetPaths.Logos.Hiberus"
+                          AltImagen="Hiberus Tecnología"
+                          Current="true"
+                          Description=@($"<p>{L["gadGatViviendaDescripcion1"]}<p>{L["gadGatViviendaDescripcion2"]}<br>{L["gadGatViviendaDescripcion3"]}</p>".ToRenderFragment())
+                          Tiempo=@($"may. 2022 - {L["tl_actual"]} · {TotalYearsMonthsFormatted(PeriodosExperiencia.InicioActual, DateTime.Now)}")
+                          Subtitulo=@L["programadorWebJuniorHiberusSubTitulo"]
+                          Titulo=@L["programadorWebJuniorHiberusTitulo"] />
+
+            <SD.TimelineItem SrcImagen="@AssetPaths.Logos.Hiberus"
+                          AltImagen="Hiberus Tecnología"
+                          Description=@($"<p>{L["contratoPracticasHiberus1Descripcion"]}</p>".ToRenderFragment())
+                          Tiempo=@($"dic. 2021 - mar. 2022 · 4 {Common["meses"]}")
+                          Subtitulo=@L["contratoPracticasHiberus1Subitulo"]
+                          Titulo=@L["contratoPracticasHiberus1Titulo"] />
+
+            <SD.TimelineItem SrcImagen="@AssetPaths.Logos.Gnoss"
+                          AltImagen="Gnoss Tecnología"
+                          Description=@($"{L["contratoPracticasGnossDescripcion"]}".ToRenderFragment())
+                          Tiempo=@($"sept. 2021 - dic. 2021 · 4 {Common["meses"]}")
+                          Subtitulo=@L["contratoPracticasGnossSubitulo"]
+                          Titulo=@L["contratoPracticasGnossSubitulo"] />
+
+            <SD.TimelineItem SrcImagen="@AssetPaths.Logos.Hiberus"
+                          AltImagen="Hiberus Tecnología"
+                          Description=@($"{L["contratoPracticasHiberus2Descripcion"]}".ToRenderFragment())
+                          Tiempo=@($"jul. 2021 - sept. 2021 · 3 {Common["meses"]}")
+                          Subtitulo=@L["contratoPracticasHiberus2Subitulo"]
+                          Titulo=@L["contratoPracticasHiberus21Titulo"] />
+
+        </SD.Timeline>
+</SD.SectionTemplate>

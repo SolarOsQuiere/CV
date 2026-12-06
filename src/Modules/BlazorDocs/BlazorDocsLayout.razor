@@ -1,0 +1,53 @@
+@inherits LayoutComponentBase
+@implements IDisposable
+@inject NavigationManager Nav
+@inject SiteSectionCatalog Catalogo
+
+@* Layout de la seccion: cabecera del Design System (marca + menu + selector de secciones) y el contenido de la pagina. *@
+<SD.PageTemplate>
+    <Header>
+        <SD.SiteHeader BrandName="SolarBlazorDocs" BrandIcon="fas fa-file-pdf" BrandTarget="@BlazorDocsRoutes.MenuHome"
+                       Items="Entradas" OnNavigate="Ir" MenuLabel="Menú">
+            <Tools>
+                <SD.SectionSwitcher Sections="Catalogo.Sections" Current="SolarBlazorDocs" />
+            </Tools>
+        </SD.SiteHeader>
+    </Header>
+    <ChildContent>
+        @Body
+    </ChildContent>
+</SD.PageTemplate>
+
+@code {
+    protected override void OnInitialized() => Nav.LocationChanged += AlCambiarRuta;
+
+    public void Dispose() => Nav.LocationChanged -= AlCambiarRuta;
+
+    private void AlCambiarRuta(object? sender, LocationChangedEventArgs e) => InvokeAsync(StateHasChanged);
+
+    private string Activa
+    {
+        get
+        {
+            var path = new Uri(Nav.Uri).AbsolutePath;
+            if (path.EndsWith("/Factura", StringComparison.OrdinalIgnoreCase)) return BlazorDocsRoutes.MenuInvoice;
+            if (path.EndsWith("/Certificado", StringComparison.OrdinalIgnoreCase)) return BlazorDocsRoutes.MenuCertificate;
+            return BlazorDocsRoutes.MenuHome;
+        }
+    }
+
+    private IReadOnlyList<NavEntry> Entradas =>
+    [
+        new("Inicio", BlazorDocsRoutes.MenuHome, Activa == BlazorDocsRoutes.MenuHome),
+        new("Factura", BlazorDocsRoutes.MenuInvoice, Activa == BlazorDocsRoutes.MenuInvoice),
+        new("Certificado", BlazorDocsRoutes.MenuCertificate, Activa == BlazorDocsRoutes.MenuCertificate)
+    ];
+
+    // Rutas relativas al base href.
+    private void Ir(string destino) => Nav.NavigateTo(destino switch
+    {
+        BlazorDocsRoutes.MenuInvoice => "BlazorDocs/Factura",
+        BlazorDocsRoutes.MenuCertificate => "BlazorDocs/Certificado",
+        _ => "BlazorDocs"
+    });
+}

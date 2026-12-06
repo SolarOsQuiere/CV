@@ -1,0 +1,19 @@
+@namespace SD
+@* Selector de secciones publicas de la web: enlaces entre secciones, con la actual marcada. Presentacional: la lista le llega por parametro. *@
+<nav class="sd-sections" aria-label="@AriaLabel">
+    @foreach (var s in Sections)
+    {
+        <a class="sd-section-link @(s.Name == Current ? "active" : "")" href="@s.Href" title="@s.Name"
+           aria-current="@(s.Name == Current ? "page" : null)">
+            <Icon Class="@s.Icon" /><span class="sd-section-name">@s.Name</span>
+        </a>
+    }
+</nav>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<SiteSection> Sections { get; set; } = [];
+
+    /// <summary>Nombre de la seccion en la que estamos.</summary>
+    [Parameter] public string? Current { get; set; }
+    [Parameter] public string AriaLabel { get; set; } = "Secciones";
+}

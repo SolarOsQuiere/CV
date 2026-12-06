@@ -1,0 +1,39 @@
+<div class="subsection">
+    <h3 class="subsection-title">@Common["nav_proyectos"]</h3>
+    <p class="subsection-intro">@L["proyectosIntro"]</p>
+
+    <div class="cv-grid">
+
+        <!-- SolarBlazorDocs (paquete NuGet) -->
+        <SD.ProjectCard Icon="fas fa-file-pdf"
+                     Title="SolarBlazorDocs"
+                     Description="@L["solarBlazorDocsDesc"]"
+                     Tags='new[] { "Blazor", ".NET 11", "NuGet", "PDF", "Excel", "WebAssembly" }'
+                     Packages='new[] { "SolarBlazorDocs.Abstractions", "SolarBlazorDocs.Pdf · SolarBlazorDocs.Excel", "SolarBlazorDocs.Browser" }'>
+            <Actions>
+                <SD.CvButton Href="BlazorDocs" Variant="ButtonVariant.Primary">
+                    <SD.Icon Class="fas fa-play" />&nbsp;Demo
+                </SD.CvButton>
+                <SD.CvButton Href="@ExternalLinks.Projects.SolarBlazorDocsNuGet" External="true">
+                    <SD.Icon Class="fas fa-cube" />&nbsp;NuGet
+                </SD.CvButton>
+            </Actions>
+        </SD.ProjectCard>
+
+        <!-- PasswordManager -->
+        <SD.ProjectCard Icon="fas fa-key"
+                     Title="PasswordManager"
+                     Description="@L["passwordManagerDesc"]"
+                     Tags='new[] { "Blazor WebAssembly", ".NET", "GitHub Pages" }'>
+            <Actions>
+                <SD.CvButton Href="PasswordManager" Variant="ButtonVariant.Primary">
+                    <SD.Icon Class="fas fa-play" />&nbsp;Demo
+                </SD.CvButton>
+                <SD.CvButton Href="@ExternalLinks.Projects.PasswordManagerRepo" External="true">
+                    <SD.Icon Class="fab fa-github" />&nbsp;GitHub
+                </SD.CvButton>
+            </Actions>
+        </SD.ProjectCard>
+
+    </div>
+</div>

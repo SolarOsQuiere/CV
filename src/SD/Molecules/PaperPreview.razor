@@ -1,0 +1,13 @@
+@namespace SD
+@* Vista previa de un documento: una hoja A4 (vertical u horizontal) con sombra, sobre fondo gris. Se adapta al ancho disponible. *@
+<div class="sd-paper-stage">
+    <div class="sd-paper @(Landscape ? "sd-paper-landscape" : "")">
+        @ChildContent
+    </div>
+</div>
+
+@code {
+    /// <summary>Hoja apaisada (297 x 210) en lugar de vertical (210 x 297).</summary>
+    [Parameter] public bool Landscape { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

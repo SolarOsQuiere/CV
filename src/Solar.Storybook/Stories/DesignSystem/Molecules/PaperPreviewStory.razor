@@ -1,0 +1,24 @@
+@attribute [Story(StoryLevel.Molecules, "PaperPreview", Component = typeof(SD.PaperPreview),
+    Description = "Vista previa de un documento: una hoja A4 (vertical u horizontal) con sombra sobre fondo gris. Se adapta al ancho disponible.")]
+
+<StoryVariant Title="Vertical" Code="@CodeUso">
+    <SD.PaperPreview>
+        <h3>Documento de ejemplo</h3>
+        <p>El contenido se pinta sobre la hoja.</p>
+    </SD.PaperPreview>
+</StoryVariant>
+
+<StoryVariant Title="Apaisada">
+    <SD.PaperPreview Landscape="true">
+        <h3>Documento apaisado</h3>
+        <p>Hoja de 297 x 210.</p>
+    </SD.PaperPreview>
+</StoryVariant>
+
+@code {
+    private const string CodeUso = """
+        <SD.PaperPreview Landscape="false">
+            <h3>Documento de ejemplo</h3>
+        </SD.PaperPreview>
+        """;
+}

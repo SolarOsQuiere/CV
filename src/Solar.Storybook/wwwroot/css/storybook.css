@@ -1,0 +1,265 @@
+/* Estilos del Storybook (menu, barra de herramientas, lienzo). Prefijo sb- para no chocar con los de la web.
+   Los componentes se ven con el CSS real de SD; esto solo envuelve. */
+
+/* La web reserva sitio para su cabecera fija; aqui no */
+body { padding: 0; background: #fff; }
+
+.sb-loading, .sb-empty { padding: 2rem; font-family: system-ui, sans-serif; }
+
+/* ======================================================================= */
+/* Shell                                                                   */
+/* ======================================================================= */
+.sb-shell, .sb-shell *:not(i):not(code):not(pre) { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.sb-shell code, .sb-shell pre { font-family: var(--cv-font-mono); }
+
+.sb-shell {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    height: 100vh;
+    color: #1f2933;
+    font-size: 14px;
+}
+
+.sb-shell h1, .sb-shell h2, .sb-shell h3 {
+    margin: 0;
+    font-weight: 700;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+/* ---------- Menu lateral ---------- */
+.sb-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+    overflow-y: auto;
+    border-right: 1px solid #e3e8ee;
+    background: #f7f9fb;
+}
+
+.sb-brand { display: flex; align-items: center; gap: 0.7rem; color: inherit; text-decoration: none; }
+.sb-brand:hover { color: inherit; }
+.sb-brand strong { display: block; font-size: 15px; }
+.sb-brand small { color: #697586; font-size: 12px; }
+
+.sb-brand-mark {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: var(--cv-accent);
+    color: #fff;
+}
+
+.sb-search {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #d7dde4;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 13px;
+}
+
+.sb-search:focus { outline: 2px solid rgba(16, 134, 197, 0.35); border-color: var(--cv-accent); }
+
+.sb-nav { display: flex; flex-direction: column; gap: 0.75rem; }
+
+.sb-group summary {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.25rem 0.5rem;
+    list-style: none;
+    color: #697586;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.sb-group summary::-webkit-details-marker { display: none; }
+
+.sb-group-count {
+    min-width: 20px; padding: 0 6px;
+    border-radius: 999px;
+    background: #e3e8ee;
+    color: #475467;
+    font-size: 11px;
+    text-align: center;
+}
+
+.sb-group ul { margin: 0.25rem 0 0; padding: 0; list-style: none; }
+
+.sb-group li a {
+    display: block;
+    padding: 0.35rem 0.75rem;
+    border-radius: 8px;
+    color: #344054;
+    text-decoration: none;
+}
+
+.sb-group li a:hover { background: #e9eef3; color: #101828; }
+.sb-group li a.active { background: rgba(16, 134, 197, 0.14); color: var(--cv-accent-dark); font-weight: 700; }
+
+/* ---------- Zona principal ---------- */
+.sb-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+
+.sb-toolbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid #e3e8ee;
+    background: #fff;
+}
+
+.sb-crumbs { display: flex; align-items: center; gap: 0.6rem; }
+.sb-tools { display: flex; align-items: center; gap: 0.6rem; }
+
+.sb-seg { display: inline-flex; padding: 2px; border: 1px solid #d7dde4; border-radius: 8px; background: #f7f9fb; }
+
+.sb-seg button {
+    padding: 0.3rem 0.65rem;
+    border: 0; border-radius: 6px;
+    background: transparent;
+    color: #475467;
+    font-size: 12px; font-weight: 600;
+}
+
+.sb-seg button:hover { color: #101828; }
+.sb-seg button.active { background: #fff; color: var(--cv-accent-dark); box-shadow: 0 1px 2px rgba(16, 24, 40, 0.15); }
+
+.sb-link {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px;
+    border: 1px solid #d7dde4; border-radius: 8px;
+    color: #475467; text-decoration: none;
+}
+
+.sb-link:hover { color: var(--cv-accent-dark); border-color: var(--cv-accent); }
+
+.sb-badge {
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+}
+
+.sb-badge-atoms, .sb-level-atoms .sb-level-name { background: #e6f4ea; color: #1e6b3a; }
+.sb-badge-molecules, .sb-level-molecules .sb-level-name { background: #e5f0fb; color: #12589a; }
+.sb-badge-organisms, .sb-level-organisms .sb-level-name { background: #f1e9fb; color: #6a3aa2; }
+.sb-badge-templates, .sb-level-templates .sb-level-name { background: #fdf0dc; color: #9a5b00; }
+
+.sb-stage-wrap {
+    flex: 1 1 auto;
+    display: flex; justify-content: center;
+    min-height: 0;
+    padding: 1rem;
+    background:
+        linear-gradient(45deg, #eef1f4 25%, transparent 25%, transparent 75%, #eef1f4 75%) 0 0 / 20px 20px,
+        linear-gradient(45deg, #eef1f4 25%, transparent 25%, transparent 75%, #eef1f4 75%) 10px 10px / 20px 20px,
+        #f7f9fb;
+}
+
+.sb-iframe {
+    max-width: 100%; height: 100%;
+    border: 1px solid #d7dde4; border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 6px 24px rgba(16, 24, 40, 0.08);
+    transition: width 0.2s ease;
+}
+
+/* ---------- Documentacion bajo el lienzo ---------- */
+.sb-docs {
+    flex: 0 0 auto;
+    max-height: 32vh; overflow-y: auto;
+    padding: 0.75rem 1rem 1rem;
+    border-top: 1px solid #e3e8ee;
+    background: #fff;
+}
+
+.sb-docs-text { margin: 0 0 0.5rem; color: #344054; line-height: 1.5; }
+.sb-docs-source { margin: 0 0 0.6rem; color: #697586; font-size: 12px; }
+
+.sb-api { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.sb-api th { padding: 0.3rem 0.6rem; border-bottom: 1px solid #e3e8ee; color: #697586; font-size: 11px; text-align: left; text-transform: uppercase; letter-spacing: 0.06em; }
+.sb-api td { padding: 0.3rem 0.6rem; border-bottom: 1px solid #f0f2f5; vertical-align: top; }
+.sb-api code { color: #1f2933; font-size: 12px; }
+.sb-req { margin-left: 2px; color: #c4320a; font-weight: 800; }
+
+/* ---------- Portada ---------- */
+.sb-welcome { grid-column: 2; padding: 2.5rem; overflow-y: auto; max-width: 62rem; }
+.sb-shell:has(.sb-welcome) .sb-main { overflow-y: auto; }
+.sb-welcome h1 { font-size: 28px; margin-bottom: 0.5rem; }
+.sb-lead { margin: 0 0 1.75rem; color: #475467; font-size: 16px; line-height: 1.55; }
+
+.sb-levels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 0 0 1.5rem; padding: 0; list-style: none; }
+@media (max-width: 900px) { .sb-levels { grid-template-columns: 1fr; } }
+
+.sb-level { padding: 1.1rem 1.25rem; border: 1px solid #e3e8ee; border-radius: 12px; background: #fff; }
+.sb-level p { margin: 0.5rem 0 0; color: #475467; line-height: 1.5; }
+.sb-level-head { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.sb-level-name { padding: 0.15rem 0.7rem; border-radius: 999px; font-size: 13px; font-weight: 800; }
+.sb-level-tag { color: #697586; font-size: 13px; }
+.sb-level-rule { font-size: 13px; }
+.sb-level-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.sb-level-links a { padding: 0.15rem 0.6rem; border: 1px solid #d7dde4; border-radius: 999px; color: #344054; font-size: 12px; text-decoration: none; }
+.sb-level-links a:hover { border-color: var(--cv-accent); color: var(--cv-accent-dark); }
+.sb-level-folder { color: #697586; font-size: 12px; }
+.sb-note { color: #697586; }
+
+/* ======================================================================= */
+/* Lienzo (dentro del iframe)                                              */
+/* ======================================================================= */
+/* overflow-x: el fondo de la portada (.hero::before) se sale del contenedor a proposito; la web lo recorta con el carrusel */
+.sb-canvas { min-height: 100vh; padding: 1.25rem; overflow-x: hidden; }
+.sb-bg-light { background: #fff; }
+.sb-bg-gray { background: #eef1f4; }
+.sb-bg-dark { background: #1f2933; }
+.sb-bg-dark .sb-variant-head, .sb-bg-dark .sb-variant-desc { color: #cbd2d9; }
+
+.sb-variant { margin: 0 0 1.75rem; }
+.sb-variant-head { display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.5rem; font-family: system-ui, sans-serif; }
+.sb-variant-title { color: #1f2933; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.sb-variant-desc { color: #697586; font-size: 12.5px; }
+
+.sb-variant-stage { position: relative; padding: 0.25rem 0; }
+
+/* Marco para lo que usa position: fixed: el transform lo convierte en "pantalla" propia */
+.sb-variant-frame {
+    transform: translateZ(0);
+    overflow: hidden;
+    padding: 0;
+    border: 1px dashed #c3cbd4;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.sb-variant-code { margin-top: 0.5rem; font-family: system-ui, sans-serif; font-size: 12px; }
+.sb-variant-code summary { color: #697586; cursor: pointer; }
+.sb-variant-code pre { margin: 0.4rem 0 0; padding: 0.8rem 1rem; overflow-x: auto; border-radius: 8px; background: #1f2933; color: #e4e7eb; font-size: 12px; line-height: 1.5; }
+.sb-variant-code code { color: inherit; font-size: inherit; }
+
+/* Rejilla de ejemplo para las plantillas */
+.sb-placeholder {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 90px;
+    border: 1px dashed #9fb3c8; border-radius: 12px;
+    background: rgba(16, 134, 197, 0.05);
+    color: #52667a; font: 600 13px system-ui, sans-serif;
+}
+
+/* ---- Contextos (bounded contexts) ---- */
+.sb-context { margin-bottom: 0.5rem; }
+.sb-context > summary {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.4rem 0.5rem; list-style: none; cursor: pointer;
+    border-bottom: 2px solid #d7dde4;
+    color: #101828; font-size: 13px; font-weight: 800;
+}
+.sb-context > summary::-webkit-details-marker { display: none; }
+.sb-context > .sb-group { margin-top: 0.5rem; margin-left: 0.25rem; }
+.sb-badge-context { background: #101828; color: #fff; }
+
+.sb-contexts { display: flex; flex-direction: column; gap: 1.5rem; margin: 0 0 1.5rem; padding: 0; list-style: none; }
+.sb-context-card { padding: 1.1rem 1.25rem; border: 1px solid #d7dde4; border-radius: 14px; background: #f8fafc; }
+.sb-context-card h2 { margin: 0; font-size: 1.15rem; }
+.sb-context-card h2 small { margin-left: 0.5rem; color: #697586; font-size: 13px; font-weight: 600; }
+.sb-context-card > p { margin: 0.4rem 0 1rem; color: #475467; }
+.sb-context-card .sb-levels { margin: 0; }

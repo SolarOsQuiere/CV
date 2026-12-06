@@ -1,0 +1,32 @@
+@namespace SD
+@* Cabecera fija: marca, navegacion y herramientas (p. ej. selector de idioma). Presentacional: la navegacion la resuelve quien la usa. *@
+<header class="site-header no-print">
+    <div class="site-header-inner">
+        <a class="site-brand" href="#@BrandTarget" @onclick="() => Navegar(BrandTarget)" @onclick:preventDefault>
+            @if (!string.IsNullOrWhiteSpace(BrandPhoto))
+            {
+                <img class="site-brand-photo" src="@BrandPhoto" alt="" />
+            }
+            else if (!string.IsNullOrWhiteSpace(BrandIcon))
+            {
+                <span class="site-brand-icon"><Icon Class="@BrandIcon" /></span>
+            }
+            <span class="site-brand-name">@BrandName</span>
+        </a>
+
+        <button type="button" class="site-toggle" aria-label="@MenuLabel" aria-expanded="@_abierto" @onclick="() => _abierto = !_abierto">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="site-nav @(_abierto ? "is-open" : "")">
+            @foreach (var item in Items)
+            {
+                var actual = item;
+                <a href="#@actual.Target" class="site-link @(actual.IsActive ? "active" : "")"
+                   @onclick="() => Navegar(actual.Target)" @onclick:preventDefault>@actual.Text</a>
+            }
+        </nav>
+
+        <div class="site-tools">@Tools</div>
+    </div>
+</header>

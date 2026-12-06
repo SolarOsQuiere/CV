@@ -1,0 +1,13 @@
+/* Tecnologias agrupadas por categoria. */
+
+.tech-group { padding: 1.25rem 1.4rem; }
+.tech-wide { grid-column: 1 / -1; }
+
+.tech-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}

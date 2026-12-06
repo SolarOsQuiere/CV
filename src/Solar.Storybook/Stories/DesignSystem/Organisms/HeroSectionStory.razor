@@ -1,0 +1,36 @@
+@attribute [Story(StoryLevel.Organisms, "HeroSection", Component = typeof(SD.HeroSection),
+    Description = "Portada: saludo, nombre, presentación, stack (ChipList), datos clave, acciones, contacto (ContactBlock) y foto. Si no se pasa Actions no se pinta esa zona, como en el documento imprimible.")]
+
+<StoryVariant Title="Con acciones" Description="Reduce el ancho a Móvil: la foto pasa arriba.">
+    <SD.HeroSection Greeting="Hola, soy" FirstName="Héctor" LastName="Solar Ruiz" Eyebrow="Software Engineer · Desarrollo de producto"
+                 Lead="Ingeniero de software y arquitecto de soluciones .NET."
+                 Paragraphs="@(new[] { Sample.Lorem, Sample.Lorem })"
+                 Footnote="Graduado en Ingeniería Informática."
+                 Stack="@(new[] { "C#", ".NET", "Blazor", "SQL", "Docker" })"
+                 Stats="@Datos" Actions="@Acciones"
+                 ContactLabel="Contacto" ContactLinks="@Contacto"
+                 PhotoSrc="@Sample.Profile" PhotoAlt="Héctor Solar Ruiz" />
+</StoryVariant>
+
+<StoryVariant Title="Sin acciones (documento imprimible)">
+    <SD.HeroSection FirstName="Héctor" LastName="Solar Ruiz" Eyebrow="Software Engineer" Lead="@Sample.Lorem"
+                 Stats="@Datos" PhotoSrc="@Sample.Profile" PhotoAlt="Héctor Solar Ruiz" />
+</StoryVariant>
+
+@code {
+    private static readonly HeroStat[] Datos = [new("5 años", "Experiencia"), new("ES · EN", "Idiomas"), new(".NET", "Stack")];
+
+    private static readonly ContactLink[] Contacto =
+    [
+        new("mailto:hola@example.com", "far fa-envelope", "Correo", "hola@example.com"),
+        new("https://github.com", "fab fa-github", "GitHub", External: true)
+    ];
+
+    private static readonly RenderFragment Acciones = builder =>
+    {
+        builder.OpenComponent<SD.CvButton>(0);
+        builder.AddComponentParameter(1, nameof(CvButton.Variant), ButtonVariant.Primary);
+        builder.AddComponentParameter(2, nameof(CvButton.ChildContent), (RenderFragment)(b => b.AddContent(0, "📄 PDF")));
+        builder.CloseComponent();
+    };
+}

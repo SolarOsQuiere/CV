@@ -1,0 +1,70 @@
+@* Barra de acciones de una demo: idioma y orientacion del documento + imprimir / vista previa.
+   Es presentacional: las acciones las ejecuta la pagina (OnPrint / OnPreview) y la barra muestra si estan en curso y su error. *@
+<div class="bd-toolbar">
+    <SD.FormField Label="Idioma del documento" For="bd-lang">
+        <SD.SelectField Id="bd-lang" Options="DocTexts.Languages" Value="@Culture" ValueChanged="CultureChanged" />
+    </SD.FormField>
+
+    <SD.FormField Label="Orientación" For="bd-orient">
+        <SD.SelectField Id="bd-orient" Options="Orientaciones" Value="@OrientacionActual"
+                        ValueChanged="CambiarOrientacion" />
+    </SD.FormField>
+
+    <div class="bd-actions">
+        <SD.CvButton Variant="ButtonVariant.Primary" Disabled="@_busy" OnClick="Imprimir">
+            <SD.Icon Class="fas fa-print" /> Imprimir / Guardar PDF
+        </SD.CvButton>
+        <SD.CvButton Disabled="@_busy" OnClick="Previsualizar">
+            <SD.Icon Class="far fa-eye" /> Vista previa
+        </SD.CvButton>
+    </div>
+</div>
+
+@if (_error is not null)
+{
+    <div class="sd-field-error" role="alert">@_error</div>
+}
+
+@code {
+    [Parameter] public string Culture { get; set; } = "es-ES";
+    [Parameter] public EventCallback<string> CultureChanged { get; set; }
+    [Parameter] public bool Landscape { get; set; }
+    [Parameter] public EventCallback<bool> LandscapeChanged { get; set; }
+    [Parameter, EditorRequired] public Func<Task> OnPrint { get; set; } = () => Task.CompletedTask;
+    [Parameter, EditorRequired] public Func<Task> OnPreview { get; set; } = () => Task.CompletedTask;
+
+    private bool _busy;
+    private string? _error;
+
+    private static readonly IReadOnlyList<SelectOption> Orientaciones =
+    [
+        new("portrait", "Vertical"),
+        new("landscape", "Apaisado")
+    ];
+
+    private string OrientacionActual => Landscape ? "landscape" : "portrait";
+
+    private Task CambiarOrientacion(string v) => LandscapeChanged.InvokeAsync(v == "landscape");
+
+    private Task Imprimir() => Ejecutar(OnPrint);
+
+    private Task Previsualizar() => Ejecutar(OnPreview);
+
+    private async Task Ejecutar(Func<Task> accion)
+    {
+        _busy = true;
+        _error = null;
+        try
+        {
+            await accion();
+        }
+        catch (Exception ex)
+        {
+            _error = $"No se pudo generar el documento: {ex.Message}";
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+}

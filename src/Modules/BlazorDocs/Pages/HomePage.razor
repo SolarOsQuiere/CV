@@ -1,0 +1,57 @@
+@attribute [Route(BlazorDocsRoutes.Home)]
+@layout BlazorDocsLayout
+
+<PageTitle>SolarBlazorDocs</PageTitle>
+
+<SD.SectionTemplate Id="@BlazorDocsRoutes.MenuHome" Title="Del componente Razor al PDF">
+    <p>
+        SolarBlazorDocs es una librería .NET 11 para generar documentos (facturas, certificados, informes) a partir de componentes
+        Razor. Escribes el documento como un componente más, con su modelo y sus estilos, y la librería lo convierte a HTML listo
+        para imprimir o guardar como PDF.
+    </p>
+
+    <div class="cv-grid">
+        <SD.InfoCard Icon="fas fa-puzzle-piece" Title="Razor como plantilla">
+            <p>El documento es un componente Blazor normal: bucles, condiciones, parámetros y estilos propios.</p>
+        </SD.InfoCard>
+        <SD.InfoCard Icon="fas fa-language" Title="Varios idiomas">
+            <p>El mismo documento se genera en el idioma y con el formato de fechas e importes que elijas.</p>
+        </SD.InfoCard>
+        <SD.InfoCard Icon="fas fa-file-pdf" Title="Imprimir o guardar PDF">
+            <p>En el navegador, la librería renderiza el componente y abre el diálogo de impresión, donde puedes guardarlo como PDF.</p>
+        </SD.InfoCard>
+        <SD.InfoCard Icon="fas fa-server" Title="Motores de servidor">
+            <p>Los motores PDF (Chromium) y Excel necesitan un servidor: no forman parte de esta demo, que corre solo en el navegador.</p>
+        </SD.InfoCard>
+    </div>
+
+    <h3 class="bd-subtitle">Prueba la librería</h3>
+    <div class="bd-demos">
+        <SD.CvButton Variant="ButtonVariant.Primary" Href="BlazorDocs/Factura"><SD.Icon Class="fas fa-file-invoice" /> Demo de factura</SD.CvButton>
+        <SD.CvButton Href="BlazorDocs/Certificado"><SD.Icon Class="fas fa-certificate" /> Demo de certificado</SD.CvButton>
+    </div>
+
+    <h3 class="bd-subtitle">Cómo se usa</h3>
+    <SD.CodeBlock Caption="Instalación" Code="@Install" />
+    <SD.CodeBlock Caption="Program.cs" Code="@Registro" />
+    <SD.CodeBlock Caption="Uso" Code="@Uso" />
+</SD.SectionTemplate>
+
+@code {
+    private const string Install = """
+        dotnet add package SolarBlazorDocs.Abstractions
+        dotnet add package SolarBlazorDocs.Browser
+        """;
+
+    private const string Registro = """
+        builder.Services.AddSolarBlazorDocsBrowser();
+        """;
+
+    private const string Uso = """
+        @inject IBrowserDocumentPrinter Printer
+
+        await Printer.PrintComponentAsync<InvoiceDocument>(
+            new Dictionary<string, object?> { ["Model"] = model },
+            culture: "es-ES");
+        """;
+}

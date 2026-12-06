@@ -1,0 +1,41 @@
+@* Una variante de una story: titulo, descripcion, escenario con el componente y, opcional, su codigo. *@
+<section class="sb-variant">
+    <header class="sb-variant-head">
+        <span class="sb-variant-title">@Title</span>
+        @if (!string.IsNullOrWhiteSpace(Description))
+        {
+            <span class="sb-variant-desc">@Description</span>
+        }
+    </header>
+
+    <div class="sb-variant-stage @(Frame ? "sb-variant-frame" : "")" style="@(Height is null ? null : $"height:{Height}")">
+        @ChildContent
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Code))
+    {
+        <details class="sb-variant-code">
+            <summary>Ver código</summary>
+            <pre><code>@Code.Trim()</code></pre>
+        </details>
+    }
+</section>
+
+@code {
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter] public string? Description { get; set; }
+
+    /// <summary>Uso del componente, en texto, para copiar a una pagina.</summary>
+    [Parameter] public string? Code { get; set; }
+
+    /// <summary>
+    /// Encierra el componente en un marco con alto fijo. Imprescindible para lo que usa position: fixed
+    /// (cabecera): el marco hace de "pantalla" en vez de pegarlo al borde de la ventana.
+    /// </summary>
+    [Parameter] public bool Frame { get; set; }
+
+    /// <summary>Alto del escenario (solo con Frame), p. ej. "220px".</summary>
+    [Parameter] public string? Height { get; set; }
+
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

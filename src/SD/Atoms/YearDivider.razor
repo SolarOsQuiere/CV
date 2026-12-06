@@ -1,0 +1,7 @@
+@namespace SD
+@* Separador con el ano, para agrupar listados (cursos). *@
+<div class="course-year"><span>@Year</span></div>
+
+@code {
+    [Parameter, EditorRequired] public string Year { get; set; } = "";
+}

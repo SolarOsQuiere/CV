@@ -1,0 +1,18 @@
+@attribute [Story(StoryLevel.Molecules, "SectionSwitcher", Component = typeof(SD.SectionSwitcher),
+    Description = "Enlaces entre las secciones públicas de la web (CV, PasswordManager…), con la actual marcada. Presentacional: la lista llega por parámetro; el host la registra una vez con AddSiteSections y cada sección la lee de SiteSectionCatalog. Las secciones ocultas (Marina) no se incluyen.")]
+
+<StoryVariant Title="Sección CV activa" Code="@("<SD.SectionSwitcher Sections=\"Catalogo.Sections\" Current=\"CV\" />")">
+    <SD.SectionSwitcher Sections="_secciones" Current="CV" />
+</StoryVariant>
+
+<StoryVariant Title="Sección PasswordManager activa">
+    <SD.SectionSwitcher Sections="_secciones" Current="PasswordManager" />
+</StoryVariant>
+
+@code {
+    private static readonly IReadOnlyList<SiteSection> _secciones =
+    [
+        new("CV", "#", "far fa-id-card"),
+        new("PasswordManager", "#", "fas fa-key")
+    ];
+}

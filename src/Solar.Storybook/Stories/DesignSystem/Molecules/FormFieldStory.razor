@@ -1,0 +1,24 @@
+@attribute [Story(StoryLevel.Molecules, "FormField", Component = typeof(SD.FormField),
+    Description = "Campo de formulario: etiqueta (con globo de ayuda opcional), el control en ChildContent, una pista y el mensaje de error.")]
+
+<StoryVariant Title="Con ayuda y pista" Height="220px" Code="@CodeUso">
+    <SD.FormField Label="Clave privada" For="ff-1" Help="Tu secreto personal. No lo compartas." Hint="Se usa como tu secreto.">
+        <SD.TextField Id="ff-1" @bind-Value="_a" Placeholder="Clave privada" />
+    </SD.FormField>
+</StoryVariant>
+
+<StoryVariant Title="Con error">
+    <SD.FormField Label="Longitud" For="ff-2" Error="La longitud debe estar entre 15 y 128 caracteres.">
+        <SD.NumberField Id="ff-2" Value="3" Invalid="true" Min="15" Max="128" />
+    </SD.FormField>
+</StoryVariant>
+
+@code {
+    private string _a = "";
+
+    private const string CodeUso = """
+        <SD.FormField Label="Clave privada" For="privada" Help="..." Hint="..." Error="@error">
+            <SD.TextField Id="privada" @bind-Value="valor" />
+        </SD.FormField>
+        """;
+}

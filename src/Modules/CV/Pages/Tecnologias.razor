@@ -1,0 +1,12 @@
+<SD.SectionTemplate Id="@SectionIds.Tecnologias" Title="@Common["nav_tecnologias"]">
+    <div class="cv-grid">
+        @foreach (var cat in _categorias)
+        {
+            <SD.TechGroupCard Icon="@($"fas {cat.Icono}")" Title="@cat.Titulo" Items="cat.Items" />
+        }
+
+        <SD.TechGroupCard Icon="fas fa-tasks" Title="@L["metodologias"]" Wide="true">
+            <SD.ChipList Items="_metodologias" Spacing="ChipListSpacing.Flush" />
+        </SD.TechGroupCard>
+    </div>
+</SD.SectionTemplate>

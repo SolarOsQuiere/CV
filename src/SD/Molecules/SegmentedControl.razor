@@ -1,0 +1,23 @@
+@namespace SD
+@* Selector de una opcion entre pocas (pestanas tipo "pildora"). Presentacional: OnSelect devuelve el id elegido. *@
+<div class="sd-segmented" role="group" aria-label="@AriaLabel">
+    @foreach (var opcion in Options)
+    {
+        var o = opcion;
+        <button type="button" class="sd-segment @(o.Id == Selected ? "active" : "")" aria-pressed="@(o.Id == Selected ? "true" : "false")"
+                @onclick="() => OnSelect.InvokeAsync(o.Id)">
+            <span class="sd-segment-title">@o.Title</span>
+            @if (!string.IsNullOrWhiteSpace(o.Subtitle))
+            {
+                <small>@o.Subtitle</small>
+            }
+        </button>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<SegmentOption> Options { get; set; } = [];
+    [Parameter] public string? Selected { get; set; }
+    [Parameter] public string? AriaLabel { get; set; }
+    [Parameter] public EventCallback<string> OnSelect { get; set; }
+}

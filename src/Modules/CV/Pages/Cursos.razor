@@ -1,0 +1,15 @@
+<SD.SectionTemplate Id="@SectionIds.Cursos" Title="@L["cursosCertificaciones"]">
+    @foreach (var grupo in _cursos.GroupBy(c => c.Anio))
+    {
+        <SD.YearDivider Year="@grupo.Key.ToString()" />
+
+        <div class="cv-grid">
+            @foreach (var c in grupo)
+            {
+                <SD.CourseCard Logo="@c.Logo" LogoAlt="@c.Alt" Fecha="@c.Fecha" Titulo="@c.Titulo"
+                            Subtitle="@c.Subtitulo" Credential="@c.Credencial" CredentialLabel="@L["idCredencial"]"
+                            DescriptionHtml="@c.Descripcion" VerifyUrl="@c.Url" VerifyLabel="@L["cursos_verificar"]" />
+            }
+        </div>
+    }
+</SD.SectionTemplate>

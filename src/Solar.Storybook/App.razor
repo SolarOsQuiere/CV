@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Solar · Storybook</title>
+    <base href="/" />
+
+    <!-- CSS de la libreria de componentes: fuentes, iconos y sistema de diseno (el mismo fichero que carga la web) -->
+    <link href="@Assets["_content/SD/css/design-system.css"]" rel="stylesheet" />
+
+    <!-- CSS propio del Storybook -->
+    <link href="@Assets["css/storybook.css"]" rel="stylesheet" />
+
+    <!-- CSS aislado (*.razor.css) de los componentes de la libreria y de este proyecto -->
+    <link href="@Assets["Solar.Storybook.styles.css"]" rel="stylesheet" />
+    <HeadOutlet @rendermode="InteractiveServer" />
+</head>
+
+<body>
+    <Routes @rendermode="InteractiveServer" />
+
+    <div id="blazor-error-ui" style="display:none">
+        Error no controlado.
+        <a href="" class="reload">Recargar</a>
+    </div>
+
+    <script src="@Assets["_framework/blazor.web.js"]"></script>
+</body>
+
+</html>

@@ -1,0 +1,22 @@
+@attribute [Story(StoryLevel.Organisms, "ProjectCard", Component = typeof(SD.ProjectCard),
+    Description = "Tarjeta de proyecto: CardHeading, descripción, ChipList de etiquetas, lista de paquetes y botones (hueco Actions, con CvButton).")]
+
+<StoryVariant Title="Completa">
+    <div class="cv-grid">
+        <SD.ProjectCard Icon="fas fa-file-pdf" Title="SolarBlazorDocs" Description="@Sample.Lorem"
+                     Tags="@(new[] { "Blazor", ".NET 10", "NuGet", "PDF" })"
+                     Packages="@(new[] { "SolarBlazorDocs.Abstractions", "SolarBlazorDocs.Browser" })">
+            <Actions>
+                <SD.CvButton Href="https://www.nuget.org" Variant="ButtonVariant.Primary" External="true"><SD.Icon Class="fas fa-cube" />&nbsp;NuGet</SD.CvButton>
+            </Actions>
+        </SD.ProjectCard>
+
+        <SD.ProjectCard Icon="fas fa-key" Title="PasswordManager" Description="@Sample.Lorem"
+                     Tags="@(new[] { "Blazor WebAssembly", ".NET" })">
+            <Actions>
+                <SD.CvButton Href="https://github.com" Variant="ButtonVariant.Primary" External="true"><SD.Icon Class="fas fa-external-link-alt" />&nbsp;Demo</SD.CvButton>
+                <SD.CvButton Href="https://github.com" External="true"><SD.Icon Class="fab fa-github" />&nbsp;GitHub</SD.CvButton>
+            </Actions>
+        </SD.ProjectCard>
+    </div>
+</StoryVariant>

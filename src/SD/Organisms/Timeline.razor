@@ -1,0 +1,7 @@
+@namespace SD
+@* Linea de tiempo vertical; el contenido son TimelineItem. *@
+<div class="timeline">@ChildContent</div>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

@@ -1,0 +1,10 @@
+﻿@attribute [Route(AppRoutes.NotFound)]
+@layout CvLayout
+
+@* Pagina 404. Usa el mismo layout que el resto (cabecera incluida) para que el sitio siga siendo navegable. *@
+
+<SD.NotFoundTemplate Heading="@Common["notfound_title"]" Text="@Common["notfound_text"]">
+    <Action>
+        <SD.CvButton Href="@Nav.BaseUri" Variant="ButtonVariant.Primary">@Common["notfound_back"]</SD.CvButton>
+    </Action>
+</SD.NotFoundTemplate>

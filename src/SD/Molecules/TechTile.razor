@@ -1,0 +1,15 @@
+@namespace SD
+@* Baldosa de una tecnologia: iconos y nombre, enlazada a su web. *@
+<a class="tech-tile" href="@Item.Url" target="_blank" rel="noopener noreferrer" title="@Item.Name">
+    <span class="tech-ico" aria-hidden="true">
+        @foreach (var icono in Item.Icons)
+        {
+            <Icon Class="@icono" />
+        }
+    </span>
+    <span>@Item.Name</span>
+</a>
+
+@code {
+    [Parameter, EditorRequired] public TechItem Item { get; set; } = default!;
+}

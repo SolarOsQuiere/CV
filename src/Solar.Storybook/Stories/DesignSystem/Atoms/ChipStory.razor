@@ -1,0 +1,10 @@
+@attribute [Story(StoryLevel.Atoms, "Chip", Component = typeof(SD.Chip),
+    Description = "Etiqueta pequeña (tecnología, metodología). Para agrupar varias usa la molécula ChipList.")]
+
+<StoryVariant Title="Chip" Code="@("<SD.Chip Text=\"Blazor\" />")">
+    <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+        <SD.Chip Text="C#" />
+        <SD.Chip Text=".NET" />
+        <SD.Chip Text="Blazor WebAssembly" />
+    </div>
+</StoryVariant>

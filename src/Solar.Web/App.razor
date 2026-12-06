@@ -1,0 +1,19 @@
+@* Cada seccion (contexto: CV, Marina, ...) aporta sus propias paginas y su layout:
+   se montan anadiendo su ensamblado en _secciones. El host solo ensambla. *@
+<Router AppAssembly="@typeof(App).Assembly"
+        AdditionalAssemblies="_secciones"
+        NotFoundPage="typeof(CV.Pages.NotFound)">
+    <Found Context="routeData">
+        <RouteView RouteData="@routeData" />
+    </Found>
+</Router>
+
+@code {
+    private static readonly System.Reflection.Assembly[] _secciones =
+    [
+        typeof(CV.Pages.Home).Assembly,
+        typeof(Marina.MarinaPage).Assembly,
+        typeof(PasswordManager.PasswordManagerRoutes).Assembly,
+        typeof(BlazorDocs.BlazorDocsRoutes).Assembly
+    ];
+}

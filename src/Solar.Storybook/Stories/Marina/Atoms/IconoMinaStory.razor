@@ -1,0 +1,10 @@
+@attribute [Story(StoryLevel.Atoms, "IconoMina", Component = typeof(IconoMina),
+    Description = "Mina del buscaminas en SVG. Hereda el tamaño de su contenedor y acepta atributos HTML sueltos.")]
+
+<StoryVariant Title="Tamaños" Code="@("<IconoMina width=\"48\" height=\"48\" />")">
+    <div style="display:flex;gap:1.5rem;align-items:end">
+        <IconoMina width="24" height="24" />
+        <IconoMina width="48" height="48" />
+        <IconoMina width="96" height="96" />
+    </div>
+</StoryVariant>

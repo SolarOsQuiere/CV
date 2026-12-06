@@ -1,7 +1,7 @@
 name: PublishApp
 
 env:
-  PUBLISH_DIR: src/CV/bin/Release/net11.0/publish/wwwroot
+  PUBLISH_DIR: src/Solar.Web/bin/Release/net11.0/publish/wwwroot
 
 on:
   push:
@@ -28,8 +28,9 @@ jobs:
         with:
           dotnet-version: 11.0.x
 
+      # Solo se publica la web. Solar.Storybook es una herramienta de desarrollo y no se despliega.
       - name: Publish app
-        run: dotnet publish -c Release
+        run: dotnet publish src/Solar.Web/Solar.Web.csproj -c Release
 
       - name: Create 404.html from index.html
         run: |

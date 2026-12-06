@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+	<!--
+		Contexto "Marina": pagina oculta con cuenta atras, vitrina de logros, planes, red flags y Scrabble.
+		Es autonomo: lleva su codigo, su layout, su CSS y sus assets (_content/Marina/...).
+		Solo puede depender del sistema de diseno compartido (SD); nunca de otro contexto.
+		La web lo monta anadiendo la referencia y el ensamblado en el Router (ver CV/App.razor).
+	-->
+	<PropertyGroup>
+		<TargetFramework>net11.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<RootNamespace>Marina</RootNamespace>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<SupportedPlatform Include="browser" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="11.0.0" />
+		<ProjectReference Include="..\..\SD\SD.csproj" />
+	</ItemGroup>
+
+</Project>

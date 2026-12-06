@@ -1,0 +1,75 @@
+@attribute [Route(BlazorDocsRoutes.Invoice)]
+@layout BlazorDocsLayout
+@inject IBrowserDocumentPrinter Printer
+
+<PageTitle>SolarBlazorDocs · Factura</PageTitle>
+
+<SD.SectionTemplate Id="@BlazorDocsRoutes.MenuInvoice" Title="Demo: factura">
+    <p>
+        Edita los datos y mira cómo cambia la hoja al instante. Después imprime o guarda el PDF: el documento se genera en tu
+        navegador a partir del mismo componente Razor que ves aquí.
+    </p>
+
+    <DocToolbar @bind-Culture="_culture" @bind-Landscape="_landscape" OnPrint="Imprimir" OnPreview="Previsualizar" />
+
+    <div class="cv-grid">
+        <SD.FormField Label="Número de factura" For="bd-number">
+            <SD.TextField Id="bd-number" @bind-Value="_model.Number" />
+        </SD.FormField>
+        <SD.FormField Label="Cliente" For="bd-customer">
+            <SD.TextField Id="bd-customer" @bind-Value="_model.CustomerName" />
+        </SD.FormField>
+        <SD.FormField Label="Dirección" For="bd-address">
+            <SD.TextField Id="bd-address" @bind-Value="_model.CustomerAddress" />
+        </SD.FormField>
+    </div>
+
+    <h3 class="bd-subtitle">Líneas</h3>
+    @for (var i = 0; i < _model.Lines.Count; i++)
+    {
+        var line = _model.Lines[i];
+        <div class="cv-grid bd-line">
+            <SD.FormField Label="Descripción">
+                <SD.TextField @bind-Value="line.Description" />
+            </SD.FormField>
+            <SD.FormField Label="Cantidad">
+                <SD.NumberField Min="1" Max="999" Value="line.Quantity" ValueChanged="v => line.Quantity = v ?? 0" />
+            </SD.FormField>
+            <SD.FormField Label="Precio (€)">
+                <SD.NumberField Min="0" Max="99999" Value="(int)line.UnitPrice" ValueChanged="v => line.UnitPrice = v ?? 0" />
+            </SD.FormField>
+        </div>
+    }
+    <div class="bd-line-actions">
+        <SD.CvButton OnClick="AddLine"><SD.Icon Class="fas fa-plus" /> Añadir línea</SD.CvButton>
+        <SD.CvButton OnClick="RemoveLine" Disabled="@(_model.Lines.Count == 0)"><SD.Icon Class="fas fa-minus" /> Quitar última</SD.CvButton>
+    </div>
+
+    <SD.PaperPreview Landscape="_landscape">
+        <InvoiceContent Model="_model" Culture="@_culture" />
+    </SD.PaperPreview>
+</SD.SectionTemplate>
+
+@code {
+    private readonly InvoiceModel _model = InvoiceModel.Sample();
+    private string _culture = "es-ES";
+    private bool _landscape;
+
+    private void AddLine() => _model.Lines.Add(new InvoiceLine { Description = "Nueva línea", Quantity = 1, UnitPrice = 50m });
+
+    private void RemoveLine()
+    {
+        if (_model.Lines.Count > 0) _model.Lines.RemoveAt(_model.Lines.Count - 1);
+    }
+
+    private Dictionary<string, object?> Parametros() => new()
+    {
+        [nameof(InvoiceDocument.Model)] = _model,
+        [nameof(InvoiceDocument.Culture)] = _culture,
+        [nameof(InvoiceDocument.Orientation)] = _landscape ? PageOrientation.Landscape : PageOrientation.Portrait
+    };
+
+    private Task Imprimir() => Printer.PrintComponentAsync<InvoiceDocument>(Parametros(), _culture);
+
+    private Task Previsualizar() => Printer.PreviewComponentAsync(typeof(InvoiceDocument), Parametros(), _culture);
+}

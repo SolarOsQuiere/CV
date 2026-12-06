@@ -1,0 +1,7 @@
+@namespace SD
+@* Etiqueta pequena (tecnologia, metodologia...). *@
+<span class="chip">@Text</span>
+
+@code {
+    [Parameter, EditorRequired] public string Text { get; set; } = "";
+}

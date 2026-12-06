@@ -1,0 +1,9 @@
+.pm-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.pm-toolbar ::deep .sd-segmented { flex: 1; min-width: 16rem; }

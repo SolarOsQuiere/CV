@@ -1,0 +1,37 @@
+@namespace SD
+@* Curso o certificacion: ListItemCard compacta con subtitulo, credencial, descripcion y enlace de verificacion. *@
+<ListItemCard Compact="true" Logo="@Logo" LogoAlt="@LogoAlt" Fecha="@Fecha" Titulo="@Titulo">
+    @if (!string.IsNullOrWhiteSpace(Subtitle))
+    {
+        <p class="course-sub">@Subtitle</p>
+    }
+    @if (!string.IsNullOrWhiteSpace(Credential))
+    {
+        <p class="course-cred">@CredentialLabel <code>@Credential</code></p>
+    }
+    @if (!string.IsNullOrWhiteSpace(DescriptionHtml))
+    {
+        <div class="course-desc">@((MarkupString)DescriptionHtml)</div>
+    }
+    @if (!string.IsNullOrWhiteSpace(VerifyUrl))
+    {
+        <a class="course-link" href="@VerifyUrl" target="_blank" rel="noopener noreferrer">
+            @VerifyLabel <Icon Class="fas fa-external-link-alt" />
+        </a>
+    }
+</ListItemCard>
+
+@code {
+    [Parameter, EditorRequired] public string Logo { get; set; } = "";
+    [Parameter] public string LogoAlt { get; set; } = "";
+    [Parameter] public string Fecha { get; set; } = "";
+    [Parameter, EditorRequired] public string Titulo { get; set; } = "";
+    [Parameter] public string? Subtitle { get; set; }
+    [Parameter] public string? Credential { get; set; }
+    [Parameter] public string CredentialLabel { get; set; } = "ID:";
+
+    /// <summary>HTML propio de la web (recursos); no usar con datos de usuario.</summary>
+    [Parameter] public string? DescriptionHtml { get; set; }
+    [Parameter] public string? VerifyUrl { get; set; }
+    [Parameter] public string VerifyLabel { get; set; } = "Verify";
+}

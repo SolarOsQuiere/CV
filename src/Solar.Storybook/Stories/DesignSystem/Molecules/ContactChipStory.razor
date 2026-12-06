@@ -1,0 +1,14 @@
+@attribute [Story(StoryLevel.Molecules, "ContactChip", Component = typeof(SD.ContactChip),
+    Description = "Enlace de contacto con icono. Con Label es una píldora con texto; sin Label es circular y solo lleva el icono (redes sociales).")]
+
+<StoryVariant Title="Con texto" Code="@("<SD.ContactChip Href=\"mailto:a@b.c\" Icon=\"far fa-envelope\" Label=\"a@b.c\" />")">
+    <SD.ContactChip Href="mailto:hola@example.com" Icon="far fa-envelope" Label="hola@example.com" />
+</StoryVariant>
+
+<StoryVariant Title="Solo icono" Description="AriaLabel es obligatorio de facto: es el único texto accesible.">
+    <div style="display:flex;gap:0.6rem">
+        <SD.ContactChip Href="https://www.linkedin.com" Icon="fab fa-linkedin-in" AriaLabel="LinkedIn" External="true" />
+        <SD.ContactChip Href="https://github.com" Icon="fab fa-github" AriaLabel="GitHub" External="true" />
+        <SD.ContactChip Href="https://stackoverflow.com" Icon="fab fa-stack-overflow" AriaLabel="Stack Overflow" External="true" />
+    </div>
+</StoryVariant>

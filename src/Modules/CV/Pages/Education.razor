@@ -1,0 +1,10 @@
+﻿<SD.SectionTemplate Id="@SectionIds.Educacion" Title="@Common["nav_educacion"]">
+    <div class="cv-grid">
+        @foreach (var e in _estudios)
+        {
+            <SD.ListItemCard Logo="@e.Logo" LogoAlt="@e.Titulo" Fecha="@e.Fecha" Titulo="@e.Titulo" Featured="@e.Destacado">
+                <p>@e.Descripcion</p>
+            </SD.ListItemCard>
+        }
+    </div>
+</SD.SectionTemplate>

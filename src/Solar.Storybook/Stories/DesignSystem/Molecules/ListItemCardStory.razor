@@ -1,0 +1,37 @@
+@attribute [Story(StoryLevel.Molecules, "ListItemCard", Component = typeof(SD.ListItemCard),
+    Description = "Elemento de un listado con logo, fecha y título; el contenido va como hijo. Se usa en Educación (y, a través de CourseCard, en Cursos).")]
+
+<StoryVariant Title="Normal" Code="@CodeNormal">
+    <SD.ListItemCard Logo="@Sample.LogoUniversidad" LogoAlt="Universidad" Fecha="sept. 2017 - jul. 2022" Titulo="Universidad de La Rioja">
+        <p>@Sample.Lorem</p>
+    </SD.ListItemCard>
+</StoryVariant>
+
+<StoryVariant Title="Featured" Description="Ocupa todo el ancho de la rejilla y se resalta.">
+    <div class="cv-grid">
+        <SD.ListItemCard Featured="true" Logo="@Sample.LogoUniversidad" LogoAlt="Universidad" Fecha="sept. 2017 - jul. 2022" Titulo="Universidad de La Rioja">
+            <p>@Sample.Lorem</p>
+        </SD.ListItemCard>
+        <SD.ListItemCard Logo="@Sample.LogoHiberus" LogoAlt="Hiberus" Fecha="2022" Titulo="Otro estudio">
+            <p>@Sample.Lorem</p>
+        </SD.ListItemCard>
+        <SD.ListItemCard Logo="@Sample.LogoGnoss" LogoAlt="Gnoss" Fecha="2021" Titulo="Otro más">
+            <p>@Sample.Lorem</p>
+        </SD.ListItemCard>
+    </div>
+</StoryVariant>
+
+<StoryVariant Title="Compact" Description="Versión más densa, para listados largos.">
+    <SD.ListItemCard Compact="true" Logo="@Sample.LogoDocker" LogoAlt="Docker" Fecha="dic. 2025" Titulo="Docker para desarrolladores">
+        <p>@Sample.Lorem</p>
+    </SD.ListItemCard>
+</StoryVariant>
+
+@code {
+    private const string CodeNormal = """
+        <SD.ListItemCard Logo="@AssetPaths.Logos.Universidad" LogoAlt="Universidad"
+                      Fecha="sept. 2017 - jul. 2022" Titulo="Universidad de La Rioja">
+            <p>Descripción…</p>
+        </SD.ListItemCard>
+        """;
+}

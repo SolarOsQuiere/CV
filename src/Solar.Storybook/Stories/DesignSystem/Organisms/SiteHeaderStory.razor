@@ -1,0 +1,29 @@
+@attribute [Story(StoryLevel.Organisms, "SiteHeader", Component = typeof(SD.SiteHeader),
+    Description = "Cabecera fija: marca, navegación y herramientas (aquí un LanguageSwitch en el hueco Tools). Presentacional: OnNavigate devuelve el id de la sección y la página decide qué hacer. Reduce el ancho a Móvil para ver el menú desplegable.")]
+
+<StoryVariant Title="Interactivo" Description="Pulsa una opción: aquí OnNavigate solo cambia la entrada activa." Frame="true" Height="320px" Code="@CodeUso">
+    <SD.SiteHeader BrandName="Héctor Solar Ruiz" BrandPhoto="@Sample.Profile" BrandTarget="inicio"
+                Items="Entradas" OnNavigate="Ir">
+        <Tools>
+            <SD.LanguageSwitch Languages="Sample.Languages" Current="@_idioma" OnChange="@(c => _idioma = c)" />
+        </Tools>
+    </SD.SiteHeader>
+    <div style="padding:5rem 1.5rem 1rem;color:var(--cv-muted)">Sección activa: <strong>@_activa</strong></div>
+</StoryVariant>
+
+@code {
+    private string _activa = "inicio";
+    private string _idioma = "es";
+
+    private IReadOnlyList<NavEntry> Entradas =>
+        Sample.Menu.Select(m => m with { IsActive = m.Target == _activa }).ToList();
+
+    private void Ir(string destino) => _activa = destino;
+
+    private const string CodeUso = """
+        <SD.SiteHeader BrandName="Héctor Solar Ruiz" BrandPhoto="@AssetPaths.Profile" BrandTarget="inicio"
+                    Items="entradas" OnNavigate="Ir">
+            <Tools><CultureSelector /></Tools>
+        </SD.SiteHeader>
+        """;
+}

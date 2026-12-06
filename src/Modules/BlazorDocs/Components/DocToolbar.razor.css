@@ -1,0 +1,18 @@
+.bd-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1rem 1.5rem;
+    margin: 1.5rem 0 1rem;
+}
+
+.bd-toolbar ::deep .sd-field {
+    min-width: 12rem;
+}
+
+.bd-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-left: auto;
+}

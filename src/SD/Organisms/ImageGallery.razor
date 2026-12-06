@@ -1,0 +1,24 @@
+@namespace SD
+@* Galeria de fotos con visor a pantalla completa. *@
+<div class="gallery">
+    @foreach (var img in Images)
+    {
+        <div class="gallery-item" @onclick="() => _seleccionada = img">
+            <img src="@img" alt="@Alt" loading="lazy" decoding="async" />
+        </div>
+    }
+</div>
+
+@if (!string.IsNullOrEmpty(_seleccionada))
+{
+    <div class="lightbox" @onclick="() => _seleccionada = null">
+        <img src="@_seleccionada" alt="@Alt" />
+    </div>
+}
+
+@code {
+    private string? _seleccionada;
+
+    [Parameter, EditorRequired] public IReadOnlyList<string> Images { get; set; } = [];
+    [Parameter] public string Alt { get; set; } = "";
+}

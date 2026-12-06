@@ -1,0 +1,9 @@
+@namespace SD
+@* Plantilla de pagina: cabecera fija + cuerpo. *@
+@Header
+<main>@ChildContent</main>
+
+@code {
+    [Parameter] public RenderFragment? Header { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

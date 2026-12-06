@@ -1,0 +1,17 @@
+@attribute [Story(StoryLevel.Atoms, "NumberField", Component = typeof(SD.NumberField),
+    Description = "Campo numérico entero con mínimo y máximo. Se enlaza con @bind-Value (int?): vacío o no numérico es null. La validación del rango es de quien lo usa.")]
+
+<StoryVariant Title="Con rango" Code="@("<SD.NumberField @bind-Value=\"longitud\" Min=\"15\" Max=\"128\" />")">
+    <SD.NumberField @bind-Value="_valor" Min="15" Max="128" />
+    <p style="margin-top:.5rem">Valor: <code>@(_valor?.ToString() ?? "null")</code></p>
+</StoryVariant>
+
+<StoryVariant Title="Oculto (Masked)">
+    <SD.NumberField Value="8" Masked="true" />
+</StoryVariant>
+
+<StoryVariant Title="Con error">
+    <SD.NumberField Value="3" Invalid="true" Min="4" Max="16" />
+</StoryVariant>
+
+@code { private int? _valor = 20; }

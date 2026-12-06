@@ -1,0 +1,35 @@
+@namespace SD
+@* Campo de formulario: etiqueta (con ayuda opcional), el control (ChildContent), una pista y el mensaje de error. *@
+<div class="sd-field">
+    <div class="sd-field-label-row">
+        <label class="sd-field-label" for="@For">@Label</label>
+        @if (!string.IsNullOrWhiteSpace(Help))
+        {
+            <span class="sd-help" tabindex="0" aria-label="@Help">?<span class="sd-help-tip" role="tooltip">@Help</span></span>
+        }
+    </div>
+
+    @ChildContent
+
+    @if (!string.IsNullOrWhiteSpace(Hint))
+    {
+        <div class="sd-field-hint">@Hint</div>
+    }
+    @if (!string.IsNullOrWhiteSpace(Error))
+    {
+        <div class="sd-field-error" role="alert">@Error</div>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+
+    /// <summary>Id del control al que apunta la etiqueta.</summary>
+    [Parameter] public string? For { get; set; }
+
+    /// <summary>Texto del globo "?" junto a la etiqueta.</summary>
+    [Parameter] public string? Help { get; set; }
+    [Parameter] public string? Hint { get; set; }
+    [Parameter] public string? Error { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

@@ -1,0 +1,18 @@
+@attribute [Story(StoryLevel.Molecules, "ChipList", Component = typeof(SD.ChipList),
+    Description = "Lista de Chip. El parámetro Spacing ajusta los márgenes según dónde se use (portada, dentro de una tarjeta, o sin margen).")]
+
+<StoryVariant Title="Default (portada)" Code="@("<SD.ChipList Items=\"stack\" AriaLabel=\"Stack\" />")">
+    <SD.ChipList Items="_stack" AriaLabel="Stack" />
+</StoryVariant>
+
+<StoryVariant Title="Tags (dentro de una tarjeta)" Description="Solo margen inferior.">
+    <SD.ChipList Items="_stack" Spacing="ChipListSpacing.Tags" />
+</StoryVariant>
+
+<StoryVariant Title="Flush" Description="Sin márgenes.">
+    <SD.ChipList Items="_stack" Spacing="ChipListSpacing.Flush" />
+</StoryVariant>
+
+@code {
+    private static readonly string[] _stack = ["C#", ".NET", "Blazor", "SQL", "Docker", "Jenkins", "SonarQube"];
+}
