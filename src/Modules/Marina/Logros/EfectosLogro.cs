@@ -39,8 +39,10 @@ public enum EfectoLogro
     Obras,
     /// <summary>Acero para barcos: entrenar para la competicion. Pesas, musculo, anclas y sudor, con gritos de gimnasio.</summary>
     Entreno,
-    /// <summary>Visita a Logrono: copas de vino, uvas y pinchos subiendo, con brindis riojanos.</summary>
-    Rioja
+    /// <summary>Marina en La Rioja: copas de vino, uvas y pinchos subiendo, con brindis riojanos.</summary>
+    Rioja,
+    /// <summary>El reencuentro: lluvia de corazones, fuegos artificiales, trenes y abrazos, con frases de "por fin juntos".</summary>
+    Reencuentro
 }
 
 /// <summary>Como se mueve una particula (cada movimiento es una animacion CSS distinta).</summary>
@@ -235,7 +237,7 @@ public static class EfectosLogro
                     X: Entre(4, 58), Y: Entre(10, 82), Dx: 0, Altura: 0, Giro: Entre(-10, 10),
                     Duracion: Entre(1.8, 2.4), Retraso: 0.2 + i * 0.45, Tamano: Entre(2.6, 4.4), Color: Uno(["#c9d6df", "#ffffff", "#9fd3ff"])))),
 
-            // Visita a Logrono: vino y pinchos. Copas y uvas suben, y salen brindis y pistas de La Rioja.
+            // Marina en La Rioja: vino y pinchos. Copas y uvas suben, y salen brindis y pistas de La Rioja.
             EfectoLogro.Rioja => Mezclar(
                 Crear(22, _ => new Particula(Uno(["🍷", "🍇", "🥂", "🍾", "🧀", "🥖"]), Movimiento.Subir,
                     X: Entre(2, 96), Y: 0, Dx: Entre(-9, 9), Altura: 0, Giro: 0,
@@ -246,6 +248,25 @@ public static class EfectosLogro
                 Crear(8, _ => new Particula(Uno(["🍷", "🍇"]), Movimiento.Salto,
                     X: Entre(6, 92), Y: 0, Dx: Entre(10, 28) * Signo(), Altura: Entre(34, 70), Giro: Entre(180, 520) * Signo(),
                     Duracion: Entre(2.2, 3), Retraso: Entre(0, 1.4), Tamano: Entre(2.4, 4)))),
+
+            // Por fin nos vemos: el efecto mas grande. Corazones que suben, fuegos artificiales que estallan, confeti de colores,
+            // abrazos que saltan y las frases del reencuentro.
+            EfectoLogro.Reencuentro => Mezclar(
+                Crear(34, _ => new Particula(Uno(["💛", "🧡", "❤️", "💖", "💗", "💞", "💕"]), Movimiento.Subir,
+                    X: Entre(2, 96), Y: 0, Dx: Entre(-10, 10), Altura: 0, Giro: 0,
+                    Duracion: Entre(2.8, 4.4), Retraso: Entre(0, 2.2), Tamano: Entre(2, 5))),
+                Crear(12, i => new Particula(Uno(["🎆", "🎇", "✨", "🎉"]), Movimiento.Pop,
+                    X: Entre(4, 92), Y: Entre(6, 60), Dx: 0, Altura: 0, Giro: Entre(-20, 20),
+                    Duracion: Entre(1.4, 2.2), Retraso: 0.2 + i * 0.28, Tamano: Entre(4, 8))),
+                Crear(10, _ => new Particula(Uno(["🤗", "🫂", "😍", "🥹", "🚆"]), Movimiento.Salto,
+                    X: Entre(6, 92), Y: 0, Dx: Entre(10, 30) * Signo(), Altura: Entre(36, 76), Giro: Entre(180, 540) * Signo(),
+                    Duracion: Entre(2.2, 3.2), Retraso: Entre(0.2, 1.8), Tamano: Entre(2.6, 4.6))),
+                Crear(7, i => new Particula(Uno(["¡Por fin!", "Juntos", "6 de diciembre", "¡Ya estás aquí!", "Cuánto te echaba de menos", "Un abrazo enorme", "Por fin nos vemos"]), Movimiento.Pop,
+                    X: Entre(4, 56), Y: Entre(10, 84), Dx: 0, Altura: 0, Giro: Entre(-8, 8),
+                    Duracion: Entre(2, 2.7), Retraso: 0.3 + i * 0.5, Tamano: Entre(3, 5), Color: Uno(["#ffffff", "#ffd1e3", "#ffe27a", "#ff8aa0"]))),
+                Crear(40, _ => new Particula(string.Empty, Movimiento.Caer,
+                    X: Entre(0, 99), Y: 0, Dx: Entre(-8, 8), Altura: 0, Giro: Entre(360, 1000) * Signo(),
+                    Duracion: Entre(2.4, 3.8), Retraso: Entre(0.5, 2.4), Tamano: Entre(0.7, 1.2), Color: Uno(ColoresConfeti)))),
 
             _ => Crear(54, _ => new Particula(
                 string.Empty, Movimiento.Caer,

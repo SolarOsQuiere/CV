@@ -74,7 +74,7 @@ public partial class LogrosPanel : IDisposable
     // Logros "nuevos" que ya se han pulsado (dejan de mostrar la insignia NEW)
     private readonly HashSet<int> _vistos = [];
 
-    private bool EsNuevo(int indice) => (Logros[indice].Nuevo || Logros[indice].Programado) && !_vistos.Contains(indice);
+    private bool EsNuevo(int indice) => (Logros[indice].Nuevo ?? Logros[indice].Programado) && !_vistos.Contains(indice);
 
     private int Total => Logros.Count;
     private int Desbloqueados => Logros.Count(l => l.EstaDesbloqueado(Ahora));

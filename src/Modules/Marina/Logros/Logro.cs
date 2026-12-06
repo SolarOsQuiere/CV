@@ -14,7 +14,7 @@ namespace Marina.Logros;
 /// <param name="Porcentaje">
 /// % de jugadores que tienen el logro. Si no se pone, se genera uno aleatorio acorde a la rareza cada vez que se abre la vitrina.
 /// </param>
-/// <param name="Nuevo">Muestra una insignia "NEW" sobre el logro hasta que se pulsa (para destacar el que se acaba de conseguir). Los logros programados por fecha (<c>Desbloqueo</c> sin <c>Conseguido</c>) la muestran solos al desbloquearse.</param>
+/// <param name="Nuevo">Muestra una insignia "NEW" sobre el logro hasta que se pulsa (para destacar el que se acaba de conseguir). Si no se pone, los logros programados por fecha (<c>Desbloqueo</c> sin <c>Conseguido</c>) la muestran solos al desbloquearse; con <c>Nuevo: false</c> no la llevan nunca.</param>
 /// <param name="Comentario">Texto que sustituye a la linea del % de jugadores (p. ej. "Solo tu hermana y tu tenéis este logro").</param>
 /// <param name="Efecto">Animacion a pantalla completa que se lanza al pulsar el logro ya desbloqueado.</param>
 /// <param name="Imagen">
@@ -32,7 +32,7 @@ public record Logro(
     EfectoLogro Efecto = EfectoLogro.Confeti,
     Rareza Rareza = Rareza.Comun,
     double? Porcentaje = null,
-    bool Nuevo = false,
+    bool? Nuevo = null,
     string? Comentario = null,
     string? Imagen = null)
 {

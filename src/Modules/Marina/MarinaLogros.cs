@@ -9,7 +9,7 @@ namespace Marina;
 ///   <item>Para darlo por conseguido, pon <c>Conseguido: true</c>; si quieres que se vea la fecha, anade tambien <c>Desbloqueo</c>.</item>
 ///   <item>Si le pones solo <c>Desbloqueo</c> con una fecha futura, se desbloquea solo cuando llegue (y sale un aviso y, al desbloquearse, la insignia NEW hasta que se pulsa). Asi estan Sobrevivir a Oporto (6 de diciembre), Por fin nos vemos (6 de diciembre, a la hora de la cita) y Héctor en Galicia (7 de diciembre): empiezan a las 00:00 de su dia, hora de la peninsula.</item>
 ///   <item>Los iconos son clases de Font Awesome 5 gratuito (<c>fa-heart</c>, <c>fa-star</c>, <c>fa-music</c>...).</item>
-///   <item>Con <c>Nuevo: true</c> sale una insignia NEW hasta que se pulsa el logro; con <c>Rareza:</c> lo cambias de categoria (Comun, Raro, Epico, Legendario, o Frikada y Hyrox, que son categorias aparte); con <c>Efecto:</c> eliges la animacion que sale al pulsar el logro: Verduras, Palabras, Sueno, Tiempo, Corazones, Estrellas, Notas, Flashes, Titanes, JuegosDeMesa, Consola, Elogio, Millon o Confeti (por defecto).</item>
+///   <item>Con <c>Nuevo: true</c> sale una insignia NEW hasta que se pulsa el logro; con <c>Rareza:</c> lo cambias de categoria (Comun, Raro, Epico, Legendario, o Frikada y Hyrox, que son categorias aparte); con <c>Efecto:</c> eliges la animacion que sale al pulsar el logro: Verduras, Palabras, Sueno, Tiempo, Corazones, Estrellas, Notas, Flashes, Titanes, JuegosDeMesa, Consola, Elogio, Millon, Enfado, Adulta, Obras, Entreno, Rioja, Reencuentro o Confeti (por defecto).</item>
 /// </list>
 /// </summary>
 internal static class MarinaLogros
@@ -20,7 +20,7 @@ internal static class MarinaLogros
             Conseguido: true, Desbloqueo: new(2026, 11, 24, 12, 0, 0, TimeSpan.FromHours(1)), Efecto: EfectoLogro.Verduras),
 
         new("Cocinero enfadado", "Increpar en el Overcooked.", "fa-angry",
-            Conseguido: true, Efecto: EfectoLogro.Enfado, Nuevo: true),
+            Conseguido: true, Efecto: EfectoLogro.Enfado),
 
         new("Subdelegada de inglés", "Subdelegada de la clase de inglés.", "fa-chalkboard-teacher",
             Conseguido: true, Efecto: EfectoLogro.Palabras, Rareza: Rareza.Raro,
@@ -38,13 +38,13 @@ internal static class MarinaLogros
             Imagen: "_content/Marina/logros/acero-para-barcos.webp"),
 
         new("Primera cosa positiva", "Hacer un cumplido.", "fa-smile-beam",
-            Conseguido: true, Efecto: EfectoLogro.Elogio, Rareza: Rareza.Raro, Nuevo: true,
+            Conseguido: true, Efecto: EfectoLogro.Elogio, Rareza: Rareza.Raro,
             Imagen: "_content/Marina/logros/primera-cosa-positiva.webp"),
 
         new("Dormirse en una conversación", "Quedarse dormida mientras hablábamos.", "fa-bed",
             Conseguido: true, Desbloqueo: new(2026, 11, 25, 12, 0, 0, TimeSpan.FromHours(1)), Efecto: EfectoLogro.Sueno),
 
-        new("Sobrevivir a Oporto", "Sobrevivir a Oporto.", "fa-wine-bottle",
+        new("Sobrevivir a Oporto", "Sobrevivir a Oporto.", "fa-car-crash",
             Desbloqueo: new(2026, 12, 6, 0, 0, 0, TimeSpan.FromHours(1)), Pista: "Sobrevivir a Oporto."),
 
         new("500.000 segundos", "Medio millón de segundos ya. Qué raro, con lo despacio que pasa el tiempo.", "fa-hourglass-half",
@@ -57,15 +57,15 @@ internal static class MarinaLogros
             Conseguido: true, Efecto: EfectoLogro.Consola),
 
         new("Adulta funcional", "Cumplir con tus obligaciones de adulta.", "fa-user-check",
-            Conseguido: true, Efecto: EfectoLogro.Adulta, Nuevo: true,
+            Conseguido: true, Efecto: EfectoLogro.Adulta,
             Imagen: "_content/Marina/logros/adulta-funcional.webp"),
 
         new("Albañil", "Empezaste a gestionar cosas del piso.", "fa-hard-hat",
-            Conseguido: true, Efecto: EfectoLogro.Obras, Nuevo: true,
+            Conseguido: true, Efecto: EfectoLogro.Obras,
             Imagen: "_content/Marina/logros/albanil.webp"),
 
-        new("Visita a Logroño", "Visitar Logroño.", "fa-map-marker-alt",
-            Conseguido: true, Efecto: EfectoLogro.Rioja, Nuevo: true,
+        new("Marina en La Rioja", "Visitar Logroño.", "fa-map-marker-alt",
+            Conseguido: true, Efecto: EfectoLogro.Rioja, Rareza: Rareza.Raro, Nuevo: true,
             Imagen: "_content/Marina/logros/visita-logrono.webp"),
 
         new("AOT", "Ver Attack on Titan.", "fa-tv",
@@ -82,10 +82,15 @@ internal static class MarinaLogros
             Efecto: EfectoLogro.Titanes, Rareza: Rareza.Frikada, Pista: "Terminar Attack on Titan."),
 
         new("Empieza la cuenta atrás", "Alguien se ha puesto a contar los días.", "fa-hourglass-start",
-            Desbloqueo: MarinaConfig.Inicio, Efecto: EfectoLogro.Tiempo),
+            Desbloqueo: MarinaConfig.Inicio, Efecto: EfectoLogro.Tiempo, Nuevo: false),
 
         new("Por fin nos vemos", "Llegó el 6 de diciembre.", "fa-calendar-check",
-            Desbloqueo: MarinaConfig.Objetivo, Efecto: EfectoLogro.Corazones, Rareza: Rareza.Legendario,
-            Pista: "Se desbloquea cuando termine la cuenta atrás.")
+            Desbloqueo: MarinaConfig.Objetivo, Efecto: EfectoLogro.Reencuentro, Rareza: Rareza.Legendario,
+            Imagen: "_content/Marina/logros/juntos.jpg", Pista: "Se desbloquea cuando termine la cuenta atrás."),
+
+        // Programado: se desbloquea solo el 7 de diciembre a las 00:00 (hora de la peninsula) y sale con la insignia NEW.
+        new("Un mes", "Un mes de conocernos.", "fa-heart",
+            Desbloqueo: new(2026, 12, 7, 0, 0, 0, TimeSpan.FromHours(1)), Efecto: EfectoLogro.Corazones, Rareza: Rareza.Epico,
+            Imagen: "_content/Marina/logros/mes.jpg", Pista: "Un mes después de conocernos.")
     ];
 }
