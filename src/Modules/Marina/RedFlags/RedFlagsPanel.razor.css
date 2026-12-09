@@ -541,3 +541,5 @@
     .is-perdido .tablero, .destello { animation: none; }
     .lluvia { display: none; }
 }
+
+.rejugar-caja { display: flex; justify-content: center; margin-top: 1.3rem; }

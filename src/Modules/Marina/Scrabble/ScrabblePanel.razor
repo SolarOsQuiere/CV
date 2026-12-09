@@ -1,4 +1,4 @@
-@* Scrabble para dos, sin servidor: uno crea la sala (su navegador lleva la partida), el otro entra con el codigo.
+<SD.CvButton Disabled="@(!EsMiTurno || _estado.FichasEnBolsa < Reglas.TamanoAtril)" OnClick="EmpezarCambio" Title="Cambiar fichas (hacen falta al menos 7 en la bolsa)">Cambiar</SD.CvButton><SD.CvButton Variant="ButtonVariant.Primary" Disabled="@(!EsMiTurno || _pendientes.Count == 0)" OnClick="JugarAsync">Jugar</SD.CvButton><SD.CvButton Variant="ButtonVariant.Primary" Disabled="@(!EsMiTurno || _cambio.Count == 0)" OnClick="ConfirmarCambio">Cambiar @_cambio.Count</SD.CvButton>@* Scrabble para dos, sin servidor: uno crea la sala (su navegador lleva la partida), el otro entra con el codigo.
    Tablero, atril y chat en tiempo real. La red esta en ScrabbleSesion.cs / Red/ / Marina/wwwroot/scrabble-mqtt.js. *@
 <div class="overlay" role="dialog" aria-modal="true" aria-label="Scrabble"
      tabindex="-1" @ref="_panel" @onclick="OnCerrar" @onkeydown="Teclado">
@@ -19,21 +19,19 @@
                 </p>
             </div>
 
-            <button type="button" class="close" aria-label="Volver" @onclick="OnCerrar">
-                <i class="fas fa-arrow-left" aria-hidden="true"></i>
-                <span>Volver</span>
-            </button>
+            <SD.CvButton Title="Volver" OnClick="Cerrar">
+                <SD.Icon Class="fas fa-arrow-left" />&nbsp;Volver
+            </SD.CvButton>
         </header>
 
         @if (_estado is null)
         {
             @* ---------- Entrada: crear sala o entrar con un codigo ---------- *@
             <section class="lobby">
-                <label class="campo">
-                    <span>Tu nombre</span>
-                    <input type="text" maxlength="20" autocomplete="off" @ref="_campoNombre" @bind="_nombre" @bind:event="oninput"
-                           @onkeydown="TeclaNombre" placeholder="Cómo te ven en la sala" />
-                </label>
+                <SD.FormField Label="Tu nombre" For="scrabble-nombre">
+                    <SD.TextField @ref="_campoNombre" Id="scrabble-nombre" MaxLength="20" @bind-Value="_nombre"
+                                  OnKeyDown="TeclaNombre" Placeholder="Cómo te ven en la sala" />
+                </SD.FormField>
 
                 @if (Invitado)
                 {
@@ -44,14 +42,14 @@
                     <div class="opcion">
                         <h3>Crear sala</h3>
                         <p>Se genera un código que le pasas a la otra persona.</p>
-                        <button type="button" class="btn btn-principal" disabled="@_conectando" @onclick="CrearSala">Crear sala</button>
+                        <SD.CvButton Variant="ButtonVariant.Primary" Disabled="_conectando" OnClick="CrearSala">Crear sala</SD.CvButton>
                     </div>
 
                     <div class="opcion">
                         <h3>Entrar con código</h3>
-                        <input type="text" maxlength="12" autocomplete="off" class="input-codigo" @bind="_codigo" @bind:event="oninput"
-                               placeholder="CÓDIGO" @onkeydown="TeclaCodigo" />
-                        <button type="button" class="btn @(Invitado ? "btn-principal" : "")" disabled="@_conectando" @onclick="EntrarSala">Entrar</button>
+                        <SD.TextField CssClass="input-codigo" MaxLength="12" AriaLabel="Código de la sala" @bind-Value="_codigo"
+                                      Placeholder="CÓDIGO" OnKeyDown="TeclaCodigo" />
+                        <SD.CvButton Variant="@(Invitado ? ButtonVariant.Primary : ButtonVariant.Default)" Disabled="_conectando" OnClick="EntrarSala">Entrar</SD.CvButton>
                     </div>
                 </div>
 
@@ -95,8 +93,8 @@
                     @if (_sesion.EsAnfitrion && _estado.Jugadores.Count < 2)
                     {
                         <div class="invitacion">
-                            <input type="text" readonly aria-label="Enlace de invitación" value="@EnlaceInvitacion" @onfocus="CopiarEnlaceAsync" />
-                            <button type="button" class="btn btn-principal" @onclick="CopiarEnlaceAsync">@(_enlaceCopiado ? "¡Copiado!" : "Copiar enlace")</button>
+                            <SD.TextField ReadOnly="true" AriaLabel="Enlace de invitación" Value="@EnlaceInvitacion" OnFocus="CopiarEnlaceAsync" />
+                            <SD.CvButton Variant="ButtonVariant.Primary" OnClick="CopiarEnlaceAsync">@(_enlaceCopiado ? "¡Copiado!" : "Copiar enlace")</SD.CvButton>
                         </div>
                     }
 
@@ -152,16 +150,16 @@
                             <div class="acciones">
                                 @if (_modoCambio)
                                 {
-                                    <button type="button" class="btn btn-principal" disabled="@(!EsMiTurno || _cambio.Count == 0)" @onclick="ConfirmarCambio">Cambiar @_cambio.Count</button>
-                                    <button type="button" class="btn" @onclick="CancelarCambio">Cancelar</button>
+                                    <SD.CvButton Variant="ButtonVariant.Primary" Disabled="@(!EsMiTurno || _cambio.Count == 0)" OnClick="ConfirmarCambio">Cambiar @_cambio.Count</SD.CvButton>
+                                    <SD.CvButton OnClick="CancelarCambio">Cancelar</SD.CvButton>
                                 }
                                 else
                                 {
-                                    <button type="button" class="btn btn-principal" disabled="@(!EsMiTurno || _pendientes.Count == 0)" @onclick="JugarAsync">Jugar</button>
-                                    <button type="button" class="btn" disabled="@(_pendientes.Count == 0)" @onclick="Recoger">Recoger</button>
-                                    <button type="button" class="btn" disabled="@(!EsMiTurno || _estado.FichasEnBolsa < Reglas.TamanoAtril)" @onclick="EmpezarCambio"
-                                            title="Cambiar fichas (hacen falta al menos 7 en la bolsa)">Cambiar</button>
-                                    <button type="button" class="btn" disabled="@(!EsMiTurno)" @onclick="PasarAsync">Pasar</button>
+                                    <SD.CvButton Variant="ButtonVariant.Primary" Disabled="@(!EsMiTurno || _pendientes.Count == 0)" OnClick="JugarAsync">Jugar</SD.CvButton>
+                                    <SD.CvButton Disabled="@(_pendientes.Count == 0)" OnClick="Recoger">Recoger</SD.CvButton>
+                                    <SD.CvButton Disabled="@(!EsMiTurno || _estado.FichasEnBolsa < Reglas.TamanoAtril)" OnClick="EmpezarCambio"
+                                                 Title="Cambiar fichas (hacen falta al menos 7 en la bolsa)">Cambiar</SD.CvButton>
+                                    <SD.CvButton Disabled="@(!EsMiTurno)" OnClick="PasarAsync">Pasar</SD.CvButton>
                                 }
                             </div>
                         }
@@ -174,7 +172,7 @@
 
                     @if (_estado.Fase == FasePartida.Terminada)
                     {
-                        <button type="button" class="btn btn-principal nueva" @onclick="NuevaPartidaAsync">Nueva partida</button>
+                        <SD.CvButton Variant="ButtonVariant.Primary" OnClick="NuevaPartidaAsync">Nueva partida</SD.CvButton>
                     }
 
                     <p class="nota">Bolsa: @_estado.FichasEnBolsa fichas. Las palabras no se validan con diccionario: confiad el uno en el otro.</p>
@@ -198,9 +196,8 @@
                         }
                     </ul>
                     <form class="chat-form" @onsubmit="EnviarChatAsync">
-                        <input type="text" maxlength="300" autocomplete="off" placeholder="Escribe un mensaje" aria-label="Mensaje"
-                               @bind="_textoChat" @bind:event="oninput" />
-                        <button type="submit" class="btn btn-principal" aria-label="Enviar"><i class="fas fa-paper-plane" aria-hidden="true"></i></button>
+                        <SD.TextField MaxLength="300" Placeholder="Escribe un mensaje" AriaLabel="Mensaje" @bind-Value="_textoChat" />
+                        <SD.CvButton Variant="ButtonVariant.Primary" Title="Enviar" OnClick="EnviarChatAsync"><SD.Icon Class="fas fa-paper-plane" /></SD.CvButton>
                     </form>
                 </aside>
             </div>

@@ -52,6 +52,16 @@ public partial class PlanesPanel : IDisposable
     /// <summary>Cambia de vista. La bolsa conserva su estado (lo que queda y lo sacado) al volver.</summary>
     private void CambiarVista(Vista vista) => _vista = vista;
 
+    private static readonly IReadOnlyList<SD.SegmentOption> _opcionesVista =
+    [
+        new(nameof(Vista.Bolsa), "Bolsa al azar"),
+        new(nameof(Vista.Lista), "Lista")
+    ];
+
+    private void ElegirVista(string id) => CambiarVista(Enum.Parse<Vista>(id));
+
+    private Task Cerrar() => OnCerrar.InvokeAsync();
+
     private bool Ocupado => _fase is Fase.Agitando or Fase.Saliendo;
 
     private bool Vacia => _bolsa.Count == 0;

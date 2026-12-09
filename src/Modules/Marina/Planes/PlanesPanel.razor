@@ -1,6 +1,6 @@
 @* Planes pendientes: una bolsa de tela de la que se saca un papelito al azar, como una galleta de la suerte china.
    La bolsa cae al entrar, se agita al pulsarla, sale una galleta, se parte en dos y despliega el plan. *@
-<div class="overlay" role="dialog" aria-modal="true" aria-label="Planes pendientes"
+<div class="overlay sd-theme-dark" role="dialog" aria-modal="true" aria-label="Planes pendientes"
      tabindex="-1" @ref="_panel" @onclick="OnCerrar" @onkeydown="Teclado">
 
     @* Farolillos que cuelgan y se mecen al fondo *@
@@ -27,22 +27,14 @@
                 </p>
             </div>
 
-            <button type="button" class="close" aria-label="Volver" @onclick="OnCerrar">
-                <i class="fas fa-arrow-left" aria-hidden="true"></i>
-                <span>Volver</span>
-            </button>
+            <SD.CvButton Title="Volver" OnClick="Cerrar">
+                <SD.Icon Class="fas fa-arrow-left" />&nbsp;Volver
+            </SD.CvButton>
         </header>
 
         @* Dos vistas: la bolsa (al azar, con galleta) y la lista con todos los planes *@
-        <div class="vistas" role="tablist" aria-label="Vista de los planes">
-            <button type="button" role="tab" class="vista @(_vista == Vista.Bolsa ? "is-activa" : "")" aria-selected="@(_vista == Vista.Bolsa ? "true" : "false")"
-                    @onclick="() => CambiarVista(Vista.Bolsa)">
-                <i class="fas fa-gift" aria-hidden="true"></i> Bolsa al azar
-            </button>
-            <button type="button" role="tab" class="vista @(_vista == Vista.Lista ? "is-activa" : "")" aria-selected="@(_vista == Vista.Lista ? "true" : "false")"
-                    @onclick="() => CambiarVista(Vista.Lista)">
-                <i class="fas fa-list-ul" aria-hidden="true"></i> Lista
-            </button>
+        <div class="vistas">
+            <SD.SegmentedControl Options="_opcionesVista" Selected="@_vista.ToString()" AriaLabel="Vista de los planes" OnSelect="ElegirVista" />
         </div>
 
         @if (_vista == Vista.Bolsa)
@@ -87,7 +79,7 @@
                                 <p class="papel-texto">@plan.Descripcion</p>
                                 @if (plan.Categoria is { } categoria)
                                 {
-                                    <span class="papel-categoria">@categoria</span>
+                                    <SD.Chip Text="@categoria" />
                                 }
                             </article>
                         }
@@ -134,15 +126,15 @@
         <div class="acciones">
             @if (Vacia)
             {
-                <button type="button" class="btn btn-principal" @onclick="Rellenar">
-                    <i class="fas fa-redo" aria-hidden="true"></i> Volver a llenar la bolsa
-                </button>
+                <SD.CvButton Variant="ButtonVariant.Primary" OnClick="Rellenar">
+                    <SD.Icon Class="fas fa-redo" />&nbsp;Volver a llenar la bolsa
+                </SD.CvButton>
             }
             else if (_fase == Fase.Abierta)
             {
-                <button type="button" class="btn btn-principal" @onclick="SacarAsync" disabled="@Ocupado">
-                    <i class="fas fa-hand-sparkles" aria-hidden="true"></i> Sacar otro plan
-                </button>
+                <SD.CvButton Variant="ButtonVariant.Primary" OnClick="SacarAsync" Disabled="Ocupado">
+                    <SD.Icon Class="fas fa-hand-sparkles" />&nbsp;Sacar otro plan
+                </SD.CvButton>
             }
         </div>
 
@@ -187,7 +179,7 @@
                                     <p class="plan-texto">@p.Descripcion</p>
                                     @if (p.Categoria is { } categoria)
                                     {
-                                        <span class="plan-categoria">@categoria</span>
+                                        <SD.Chip Text="@categoria" />
                                     }
                                 </div>
                             </li>
@@ -209,7 +201,7 @@
                                     <p class="plan-texto">@p.Descripcion</p>
                                     @if (p.Categoria is { } categoria)
                                     {
-                                        <span class="plan-categoria">@categoria</span>
+                                        <SD.Chip Text="@categoria" />
                                     }
                                 </div>
                             </li>

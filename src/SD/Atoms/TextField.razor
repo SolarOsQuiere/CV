@@ -1,8 +1,8 @@
 @namespace SD
 @* Campo de texto de una linea. Se enlaza con @bind-Value (se actualiza al escribir). Con Type="password" oculta lo escrito. *@
-<input class="sd-input @(Invalid ? "is-invalid" : "") @CssClass" id="@Id" type="@Type" placeholder="@Placeholder"
-       readonly="@ReadOnly" autocomplete="off" spellcheck="false" aria-invalid="@(Invalid ? "true" : null)"
-       value="@Value" @oninput="Cambiar" />
+<input @ref="Input" class="sd-input @(Invalid ? "is-invalid" : "") @CssClass" id="@Id" type="@Type" placeholder="@Placeholder"
+       readonly="@ReadOnly" autocomplete="off" spellcheck="false" aria-invalid="@(Invalid ? "true" : null)" aria-label="@AriaLabel"
+       maxlength="@MaxLength" value="@Value" @oninput="Cambiar" @onkeydown="OnKeyDown" @onfocus="OnFocus" />
 
 @code {
     [Parameter] public string Value { get; set; } = "";
@@ -17,6 +17,21 @@
     /// <summary>Pinta el borde de error (el mensaje lo pone FormField).</summary>
     [Parameter] public bool Invalid { get; set; }
     [Parameter] public string? CssClass { get; set; }
+
+    /// <summary>Etiqueta accesible cuando el campo no tiene una etiqueta visible (FormField).</summary>
+    [Parameter] public string? AriaLabel { get; set; }
+
+    /// <summary>Numero maximo de caracteres (sin limite si no se indica).</summary>
+    [Parameter] public int? MaxLength { get; set; }
+
+    /// <summary>Se lanza al pulsar una tecla (por ejemplo, Intro para enviar).</summary>
+    [Parameter] public EventCallback<KeyboardEventArgs> OnKeyDown { get; set; }
+
+    /// <summary>Se lanza al recibir el foco (por ejemplo, para copiar el texto de un campo de solo lectura).</summary>
+    [Parameter] public EventCallback<FocusEventArgs> OnFocus { get; set; }
+
+    /// <summary>Elemento &lt;input&gt;, para poder darle el foco desde fuera (<c>campo.Input.FocusAsync()</c>).</summary>
+    public ElementReference Input { get; private set; }
 
     private Task Cambiar(ChangeEventArgs e) => ValueChanged.InvokeAsync(e.Value?.ToString() ?? "");
 }
