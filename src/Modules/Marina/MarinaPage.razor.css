@@ -527,7 +527,7 @@
 
 .flags-btn:hover { transform: translateY(-2px); border-color: #ff5a5f; background: rgba(229, 37, 42, 0.22); }
 .flags-btn:focus-visible { outline: 2px solid #ff5a5f; outline-offset: 3px; }
-.flags-btn ::deep .flags-icono { width: 1.6rem; height: 1.6rem; flex-shrink: 0; }
+.marina-acciones ::deep .flags-icono { width: 1.6rem; height: 1.6rem; flex-shrink: 0; }
 
 .flags-count {
     padding: 0.05rem 0.55rem;
