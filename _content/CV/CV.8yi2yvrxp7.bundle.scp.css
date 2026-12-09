@@ -1,0 +1,141 @@
+/* _content/CV/Pages/Home.razor.rz.scp.css */
+/* Carrusel horizontal que contiene todas las secciones (solo en la web, no en el PDF). */
+
+.cv-carousel[b-01f1m489jm] {
+    position: fixed;
+    top: var(--cv-header-h);
+    left: 0; right: 0; bottom: 0;
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+}
+
+.cv-carousel[b-01f1m489jm]::-webkit-scrollbar { display: none; }
+
+/* Las secciones las pintan otros componentes: ::deep llega hasta ellas */
+.cv-carousel[b-01f1m489jm] >  section.resume-section {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    margin: 0;
+    padding: 2.5rem 1.5rem 3.5rem;
+    display: flex;
+    overflow-y: auto;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    border-top: 0;
+}
+
+.cv-carousel[b-01f1m489jm] >  section.resume-section .resume-section-content {
+    width: 100%;
+    max-width: 62rem;
+    margin: auto;
+}
+
+.cv-carousel[b-01f1m489jm] >  section.hero::before { inset: 0; }
+
+/* ---------- Flechas laterales ---------- */
+.carousel-arrow[b-01f1m489jm] {
+    position: fixed;
+    top: 50%;
+    z-index: 1040;
+    width: 46px; height: 46px;
+    margin-top: calc(var(--cv-header-h) / 2 - 23px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--cv-line);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--cv-ink);
+    box-shadow: 0 6px 18px rgba(31, 41, 51, 0.14);
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.carousel-arrow:hover[b-01f1m489jm] { background: var(--cv-accent); border-color: var(--cv-accent); color: #fff; }
+.carousel-prev[b-01f1m489jm] { left: 14px; }
+.carousel-next[b-01f1m489jm] { right: 14px; }
+.carousel-prev:hover[b-01f1m489jm] { transform: translateX(-2px); }
+.carousel-next:hover[b-01f1m489jm] { transform: translateX(2px); }
+
+/* ---------- Indicador de posicion ---------- */
+.carousel-dots[b-01f1m489jm] {
+    position: fixed;
+    left: 50%;
+    bottom: 12px;
+    z-index: 1040;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--cv-line);
+}
+
+.carousel-dots button[b-01f1m489jm] {
+    width: 9px; height: 9px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--cv-line);
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.carousel-dots button.active[b-01f1m489jm] { background: var(--cv-accent); transform: scale(1.35); }
+
+@media (max-width: 767.98px) {
+    .carousel-arrow[b-01f1m489jm] { display: none; }
+    .cv-carousel[b-01f1m489jm] >  section.resume-section { padding: 1.5rem 1rem 3.5rem; }
+}
+
+@media print {
+    .carousel-arrow[b-01f1m489jm], .carousel-dots[b-01f1m489jm] { display: none !important; }
+}
+/* _content/CV/Pages/SobreMi.razor.rz.scp.css */
+/* Sobre mi: parte personal (la galeria vive en SD). */
+
+.about-closing[b-mksr28noxz] { margin-bottom: 1.5rem; }
+/* _content/CV/Shared/Components/PrintCvButton.razor.rz.scp.css */
+/* Boton flotante para imprimir / guardar como PDF (aspecto por defecto; la portada le pasa otras clases). */
+
+.cv-print-fab[b-s2yf43twu7] {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 1080;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 999px;
+    background: #1086c5;
+    color: #fff;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.cv-print-fab:hover[b-s2yf43twu7] {
+    background: #0b6da0;
+    transform: translateY(-2px);
+}
+
+.cv-print-fab:disabled[b-s2yf43twu7] {
+    opacity: 0.7;
+    cursor: default;
+}
+
+@media print {
+    .cv-print-fab[b-s2yf43twu7] { display: none !important; }
+}
