@@ -13,7 +13,7 @@ public sealed record ContextInfo(string Key, string Name, string Project, string
             "Design System oficial de toda la web: tokens, tipografías, iconos y todos los componentes compartidos (incluidos los del currículum). No sabe nada de ningún contexto."),
 
         new("marina", "Marina", "Marina", "Página de Marina",
-            "Mini-aplicación independiente (planes, logros, red flags, scrabble). Se construye sobre el Design System.")
+            "Mini-aplicación independiente (portada, planes, logros). Se construye sobre el Design System.")
     ];
 
     public static ContextInfo ForProject(string? assemblyName)

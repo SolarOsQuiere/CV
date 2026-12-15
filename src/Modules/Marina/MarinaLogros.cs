@@ -7,7 +7,7 @@ namespace Marina;
 /// <list type="number">
 ///   <item>Para anadir uno, agrega un <see cref="Logro"/> a la lista.</item>
 ///   <item>Para darlo por conseguido, pon <c>Conseguido: true</c>; si quieres que se vea la fecha, anade tambien <c>Desbloqueo</c>.</item>
-///   <item>Si le pones solo <c>Desbloqueo</c> con una fecha futura, se desbloquea solo cuando llegue (y sale un aviso y, al desbloquearse, la insignia NEW hasta que se pulsa). Asi estan Sobrevivir a Oporto (6 de diciembre), Por fin nos vemos (6 de diciembre, a la hora de la cita) y Héctor en Galicia (7 de diciembre): empiezan a las 00:00 de su dia, hora de la peninsula.</item>
+///   <item>Si le pones solo <c>Desbloqueo</c> con una fecha futura, se desbloquea solo cuando llegue (y sale un aviso y, al desbloquearse, la insignia NEW hasta que se pulsa). Asi estan Sobrevivir a Oporto (6 de diciembre), ¿Una segunda vez? (6 de diciembre, a la hora de la cita) y Héctor en Galicia (7 de diciembre): empiezan a las 00:00 de su dia, hora de la peninsula.</item>
 ///   <item>Los iconos son clases de Font Awesome 5 gratuito (<c>fa-heart</c>, <c>fa-star</c>, <c>fa-music</c>...).</item>
 ///   <item>Con <c>Nuevo: true</c> sale una insignia NEW hasta que se pulsa el logro; con <c>Rareza:</c> lo cambias de categoria (Comun, Raro, Epico, Legendario, o Frikada y Hyrox, que son categorias aparte); con <c>Efecto:</c> eliges la animacion que sale al pulsar el logro: Verduras, Palabras, Sueno, Tiempo, Corazones, Estrellas, Notas, Flashes, Titanes, JuegosDeMesa, Consola, Elogio, Millon, Enfado, Adulta, Obras, Entreno, Rioja, Reencuentro o Confeti (por defecto).</item>
 /// </list>
@@ -28,10 +28,12 @@ internal static class MarinaLogros
 
         new("Héctor en Galicia", "¿Cómo llegué aquí?", "fa-map-marked-alt",
             Desbloqueo: new(2026, 12, 7, 0, 0, 0, TimeSpan.FromHours(1)),
-            Efecto: EfectoLogro.Estrellas, Rareza: Rareza.Raro, Pista: "¿Cómo llegué aquí?"),
+            Efecto: EfectoLogro.Estrellas, Rareza: Rareza.Raro, Pista: "¿Cómo llegué aquí?",
+            Imagen: "_content/Marina/logros/hector-en-galicia.webp"),
 
         new("Hyrox", "Ver a Marina en Hyrox.", "fa-dumbbell",
-            Efecto: EfectoLogro.Flashes, Rareza: Rareza.Hyrox, Pista: "Ver a Marina en Hyrox."),
+            Conseguido: true, Efecto: EfectoLogro.Flashes, Rareza: Rareza.Hyrox, Nuevo: true,
+            Imagen: "_content/Marina/logros/hyrox.webp"),
 
         new("Acero para barcos", "Entrenar duro para la competición.", "fa-anchor",
             Conseguido: true, Efecto: EfectoLogro.Entreno, Rareza: Rareza.Hyrox, Nuevo: true,
@@ -45,13 +47,16 @@ internal static class MarinaLogros
             Conseguido: true, Desbloqueo: new(2026, 11, 25, 12, 0, 0, TimeSpan.FromHours(1)), Efecto: EfectoLogro.Sueno),
 
         new("Sobrevivir a Oporto", "Sobrevivir a Oporto.", "fa-car-crash",
-            Desbloqueo: new(2026, 12, 6, 0, 0, 0, TimeSpan.FromHours(1)), Pista: "Sobrevivir a Oporto."),
+            Desbloqueo: new(2026, 12, 6, 0, 0, 0, TimeSpan.FromHours(1)), Pista: "Sobrevivir a Oporto.",
+            Imagen: "_content/Marina/logros/sobrevivir-a-oporto.webp"),
 
-        new("500.000 segundos", "Medio millón de segundos ya. Qué raro, con lo despacio que pasa el tiempo.", "fa-hourglass-half",
-            Conseguido: true, Efecto: EfectoLogro.Tiempo),
+        new("Paseo por el mar", "Caminar junto al agua, sin prisa y sin mirar el reloj.", "fa-umbrella-beach",
+            Conseguido: true, Efecto: EfectoLogro.Estrellas, Nuevo: true,
+            Imagen: "_content/Marina/logros/paseo-por-el-mar.webp"),
 
-        new("1.000.000 de segundos", "Atravesaste el millón como si nada.", "fa-stopwatch",
-            Conseguido: true, Efecto: EfectoLogro.Millon),
+        new("Reformas a lo bestia", "Tirar de martillo y gafas de protección para dejar el piso a punto.", "fa-hammer",
+            Conseguido: true, Efecto: EfectoLogro.Obras, Nuevo: true,
+            Imagen: "_content/Marina/logros/reformas-a-lo-bestia.webp"),
 
         new("Técnico de sistemas", "Programa y ejecuta tu primera función de PowerShell.", "fa-skull-crossbones",
             Conseguido: true, Efecto: EfectoLogro.Consola),
@@ -81,16 +86,23 @@ internal static class MarinaLogros
         new("Terminar AOT", "Terminar Attack on Titan.", "fa-flag-checkered",
             Efecto: EfectoLogro.Titanes, Rareza: Rareza.Frikada, Pista: "Terminar Attack on Titan."),
 
-        new("Empieza la cuenta atrás", "Alguien se ha puesto a contar los días.", "fa-hourglass-start",
-            Desbloqueo: MarinaConfig.Inicio, Efecto: EfectoLogro.Tiempo, Nuevo: false),
-
-        new("Por fin nos vemos", "Llegó el 6 de diciembre.", "fa-calendar-check",
-            Desbloqueo: MarinaConfig.Objetivo, Efecto: EfectoLogro.Reencuentro, Rareza: Rareza.Legendario,
-            Imagen: "_content/Marina/logros/juntos.jpg", Pista: "Se desbloquea cuando termine la cuenta atrás."),
+        new("¿Una segunda vez?", "Llegó el 6 de diciembre.", "fa-calendar-check",
+            Desbloqueo: new DateTimeOffset(2026, 12, 6, 23, 0, 0, TimeSpan.FromHours(1)), Efecto: EfectoLogro.Reencuentro, Rareza: Rareza.Legendario,
+            Imagen: "_content/Marina/logros/juntos.jpg", Pista: "Volver a vernos."),
 
         // Programado: se desbloquea solo el 7 de diciembre a las 00:00 (hora de la peninsula) y sale con la insignia NEW.
         new("Un mes", "Un mes de conocernos.", "fa-heart",
             Desbloqueo: new(2026, 12, 7, 0, 0, 0, TimeSpan.FromHours(1)), Efecto: EfectoLogro.Corazones, Rareza: Rareza.Epico,
-            Imagen: "_content/Marina/logros/mes.jpg", Pista: "Un mes después de conocernos.")
+            Imagen: "_content/Marina/logros/mes.jpg", Pista: "Un mes después de conocernos."),
+
+        // Bloqueados: sin Conseguido ni Desbloqueo, se quedan con candado hasta que se pongan a mano.
+        new("Imán de A Coruña", "Conseguir el imán de A Coruña para la nevera.", "fa-magnet",
+            Efecto: EfectoLogro.Estrellas, Rareza: Rareza.Frikada, Pista: "Conseguir un imán de A Coruña."),
+
+        new("Espíritu navideño", "Marina hizo o dijo algo muy navideño.", "fa-tree",
+            Efecto: EfectoLogro.Estrellas, Rareza: Rareza.Raro, Pista: "Que Marina diga o haga algo navideño."),
+
+        new("Tercera vez", "¿Habrá una tercera?", "fa-redo",
+            Efecto: EfectoLogro.Reencuentro, Rareza: Rareza.Legendario, Pista: "¿Habrá una tercera?")
     ];
 }

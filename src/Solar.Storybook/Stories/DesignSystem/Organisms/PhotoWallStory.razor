@@ -1,0 +1,11 @@
+@attribute [Story(StoryLevel.Organisms, "PhotoWall", Component = typeof(SD.PhotoWall),
+    Description = "Muro de fotos animado: entrada escalonada, flotación suave y visor con flechas. Ordena por fecha; la fecha se puede indicar o inferir del nombre del fichero (PhotoItem.FromFileName).")]
+
+<StoryVariant Title="Muro" Code="@("<SD.PhotoWall Items=\"fotos\" />")">
+    <SD.PhotoWall Items="_fotos" />
+</StoryVariant>
+
+@code {
+    private static readonly IReadOnlyList<SD.PhotoItem> _fotos =
+        [.. Sample.Gallery.Select((src, i) => new SD.PhotoItem(src, $"Foto {i + 1}", new DateOnly(2026, 1 + i, 10)))];
+}

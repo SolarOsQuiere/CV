@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Razor">
 
 	<!--
-		Contexto "Marina": pagina oculta con cuenta atras, vitrina de logros, planes, red flags y Scrabble.
+		Contexto "Marina": pagina oculta con galeria de fotos, vitrina de logros y planes.
 		Es autonomo: lleva su codigo, su layout, su CSS y sus assets (_content/Marina/...).
 		Solo puede depender del sistema de diseno compartido (SD); nunca de otro contexto.
 		La web lo monta anadiendo la referencia y el ensamblado en el Router (ver CV/App.razor).

@@ -11,13 +11,12 @@ src/
 │                         compartidos (genéricos y los del currículum: hero, timeline, tarjetas de curso/proyecto, tecnologías…)
 ├── Modules/              Todas las secciones (contextos), una carpeta por proyecto
 │   ├── CV/               Sección CV: páginas, menú, textos (.resx), documento imprimible y carrusel
-│   ├── Marina/           Sección Marina: página oculta (planes, logros, red flags, scrabble)
 │   ├── PasswordManager/  Sección PasswordManager: calculador de claves y PINs deterministas (en /PasswordManager)
 │   └── BlazorDocs/       Sección SolarBlazorDocs: demo de la librería Razor → PDF (factura y certificado, en /BlazorDocs)
 └── Solar.Storybook/      Banco de pruebas visual del Design System y de las secciones
 ```
 
-Los proyectos de sección se llaman solo por su nombre (`CV`, `Marina`, …); lo común lleva el prefijo `Solar.`.
+Los proyectos de sección se llaman solo por su nombre (`CV`, `PasswordManager`, …); lo común lleva el prefijo `Solar.`.
 
 ## Reglas (la primera se comprueba al compilar)
 
@@ -29,7 +28,7 @@ Los proyectos de sección se llaman solo por su nombre (`CV`, `Marina`, …); lo
    contienen páginas, datos, textos y lógica propia. Son presentacionales: sin servicios, sin localización, sin rutas; todo por parámetros y
    `EventCallback`.
 4. **Assets**: los del Design System, en su `wwwroot` (`_content/SD/…`, rutas en `Assets/AssetPaths.cs`); los de una sección, en
-   el suyo (`_content/Marina/…`, `_content/CV/…`).
+   el suyo (`_content/CV/…`, `_content/PasswordManager/…`).
 5. **Atomic Design** en el Design System: `Atoms/ Molecules/ Organisms/ Templates/`; un nivel solo usa niveles iguales o inferiores.
 6. **Los componentes del Design System se usan con el prefijo `SD.`**: `<SD.Chip />`, `<SD.CvButton />`… Todos viven en el espacio de nombres `SD`
    (las carpetas son solo orden): cada `.razor` de `SD/` lleva `@namespace SD` en su primera línea. Los tipos (`NavEntry`, `ButtonVariant`…) se
@@ -39,12 +38,12 @@ Los proyectos de sección se llaman solo por su nombre (`CV`, `Marina`, …); lo
 
 Las secciones **públicas** (hoy CV, PasswordManager y SolarBlazorDocs) se enlazan entre sí con `SD.SectionSwitcher`, en la cabecera de cada una. La lista se registra
 una sola vez en el host (`Solar.Web/Program.cs`, `AddSiteSections(...)`) y cada sección la lee de `SiteSectionCatalog`, así que las secciones no
-dependen unas de otras. Las **ocultas** (Marina) no se registran y por tanto no aparecen ni se enlazan. Al añadir una sección pública, regístrala
+dependen unas de otras. Al añadir una sección pública, regístrala
 ahí y pon el `SD.SectionSwitcher` en su cabecera.
 
 ## Cómo añadir una sección nueva (p. ej. `Foo`)
 
-1. Crea una Razor Class Library `src/Modules/Foo` (copia `Modules/Marina/Marina.csproj`): referencia solo a `SD` (`..\..\SD\SD.csproj`). Declara su layout con `@layout`.
+1. Crea una Razor Class Library `src/Modules/Foo` (copia `Modules/PasswordManager/PasswordManager.csproj`): referencia solo a `SD` (`..\..\SD\SD.csproj`). Declara su layout con `@layout`.
 2. Añade `Foo` a `ContextProjects` en `src/Directory.Build.targets` y al `CV.slnx`.
 3. Referéncialo en `src/Solar.Web/Solar.Web.csproj` y añade su ensamblado a `_secciones` en `src/Solar.Web/App.razor`. Si necesita servicios,
    crea un `AddFoo()` (como `AddCvSection()`) y llámalo en `Program.cs`.
@@ -57,4 +56,4 @@ El módulo BlazorDocs y el CV usan `SolarBlazorDocs.Browser` / `.Abstractions` 1
 `local-packages/` y el `nuget.config` de la raíz los añade como origen. Cuando se publique la 11.0.0, se pueden borrar esa carpeta y el origen `local`.
 La demo corre solo en el navegador (motor `Browser`); los motores PDF (Chromium) y Excel son de servidor y no forman parte de la web.
 
-Ver también `Solar.Storybook/README.md`, `Modules/Marina/LEEME.md`, `Modules/PasswordManager/LEEME.md` y `Modules/BlazorDocs/LEEME.md`.
+Ver también `Solar.Storybook/README.md`, `Modules/PasswordManager/LEEME.md` y `Modules/BlazorDocs/LEEME.md`.

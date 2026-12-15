@@ -8,8 +8,8 @@ public partial class PlanesPanel : IDisposable
 {
     private enum Fase { Esperando, Agitando, Saliendo, Abierta }
 
-    /// <summary>Las dos vistas: la bolsa al azar (con la galleta) y la lista con todos los planes.</summary>
-    private enum Vista { Bolsa, Lista }
+    /// <summary>Las dos vistas: la vitrina con todos los planes (puertas, peanas y fotos) y la bolsa al azar (con la galleta).</summary>
+    private enum Vista { Vitrina, Bolsa }
 
     /// <summary>Lo que dura la caida de la bolsa al entrar.</summary>
     private const int EntradaMs = 1300;
@@ -42,7 +42,58 @@ public partial class PlanesPanel : IDisposable
     /// <summary>Cuenta de tiradas: como clave del elemento, reinicia la animacion de la galleta en cada una.</summary>
     private int _tirada;
 
-    private Vista _vista = Vista.Bolsa;
+    private Vista _vista = Vista.Vitrina;
+
+    // ---- Vitrina ----
+    private bool _vitrinaAbierta;
+    private Plan? _seleccionado;
+    private bool _fichaAbierta;
+    private bool _fotoAbierta;
+
+    /// <summary>Objetos que caben en cada balda.</summary>
+    private const int PorBalda = 3;
+
+    /// <summary>Grupos de la vitrina: pendientes y hechos, cada uno troceado en baldas.</summary>
+    private static IEnumerable<(string Titulo, bool Hecho, IReadOnlyList<IReadOnlyList<Plan>> Baldas)> Grupos()
+    {
+        foreach (var (titulo, hecho) in new[] { ("Pendientes", false), ("Hechos", true) })
+        {
+            var planes = MarinaPlanes.Todos.Where(p => p.Hecho == hecho).ToList();
+            if (planes.Count > 0)
+            {
+                yield return (titulo, hecho, [.. planes.Chunk(PorBalda).Select(c => (IReadOnlyList<Plan>)c)]);
+            }
+        }
+    }
+
+    private static string Etiqueta(Plan plan) => plan.Hecho ? $"{plan.Titulo} (hecho)" : plan.Titulo;
+
+    private void AbrirVitrina() => _vitrinaAbierta = true;
+
+    private void Elegir(Plan plan)
+    {
+        _seleccionado = plan;
+        _fichaAbierta = true;
+        _fotoAbierta = false;
+    }
+
+    private void CerrarFicha() => _fichaAbierta = false;
+
+    private void AbrirFoto() => _fotoAbierta = true;
+
+    private void CerrarFoto() => _fotoAbierta = false;
+
+    private void MoverSeleccion(int paso)
+    {
+        var todos = MarinaPlanes.Todos;
+        var actual = _seleccionado is null ? 0 : todos.ToList().IndexOf(_seleccionado);
+        _seleccionado = todos[(actual + paso + todos.Count) % todos.Count];
+        _fotoAbierta = false;
+    }
+
+    private void Anterior() => MoverSeleccion(-1);
+
+    private void Siguiente() => MoverSeleccion(+1);
 
     /// <summary>Planes que aun no se han hecho, en el orden de <see cref="MarinaPlanes"/>.</summary>
     private static IReadOnlyList<Plan> Pendientes => [.. MarinaPlanes.Todos.Where(p => !p.Hecho)];
@@ -54,8 +105,8 @@ public partial class PlanesPanel : IDisposable
 
     private static readonly IReadOnlyList<SD.SegmentOption> _opcionesVista =
     [
-        new(nameof(Vista.Bolsa), "Bolsa al azar"),
-        new(nameof(Vista.Lista), "Lista")
+        new(nameof(Vista.Vitrina), "Vitrina"),
+        new(nameof(Vista.Bolsa), "Bolsa al azar")
     ];
 
     private void ElegirVista(string id) => CambiarVista(Enum.Parse<Vista>(id));
@@ -165,7 +216,28 @@ public partial class PlanesPanel : IDisposable
         _fase = Fase.Abierta;
     }
 
-    private Task Teclado(KeyboardEventArgs e) => e.Key == "Escape" ? OnCerrar.InvokeAsync() : Task.CompletedTask;
+    /// <summary>Escape cierra primero la foto, luego la ficha y por ultimo el panel.</summary>
+    private Task Teclado(KeyboardEventArgs e)
+    {
+        if (e.Key != "Escape")
+        {
+            return Task.CompletedTask;
+        }
+
+        if (_fotoAbierta)
+        {
+            _fotoAbierta = false;
+            return Task.CompletedTask;
+        }
+
+        if (_fichaAbierta)
+        {
+            _fichaAbierta = false;
+            return Task.CompletedTask;
+        }
+
+        return OnCerrar.InvokeAsync();
+    }
 
     /// <summary>Posicion, tamano y tiempos de cada farolillo (reparto fijo, sin azar).</summary>
     private static string EstiloFarol(int i) =>

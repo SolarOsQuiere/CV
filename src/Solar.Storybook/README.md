@@ -25,15 +25,14 @@ El menú del Storybook sigue esa misma estructura: **Contexto → Nivel de Atomi
 
 ```
 Solar.Storybook/Stories/
-├── DesignSystem/{Atoms,Molecules,Organisms,Templates}/   ← todos los componentes de SD (la carpeta no se llama SD para no sombrear el espacio de nombres SD)
-└── Marina/{Atoms,Organisms}/                             ← componentes de Marina (proyecto Modules/Marina)
+└── DesignSystem/{Atoms,Molecules,Organisms,Templates}/   ← todos los componentes de SD (la carpeta no se llama SD para no sombrear el espacio de nombres SD)
 ```
 
 La sección de una story se deduce del ensamblado del componente indicado en `Component`; las carpetas de `Stories/` son solo orden.
 
 ## Cómo añadir una story
 
-1. Crea el componente en el nivel que corresponda de su proyecto (`SD` o un contexto como `Marina`).
+1. Crea el componente en el nivel que corresponda de su proyecto (`SD` o un contexto como `CV`).
 2. Crea `Stories/<Contexto>/<Nivel>/<Componente>Story.razor`:
 
 ```razor
@@ -59,7 +58,7 @@ No hay que registrarla en ningún sitio: se descubre sola por reflexión y apare
 
 ## Assets (CSS, fuentes, iconos e imágenes)
 
-El CSS, las fuentes y los iconos viven en `SD/wwwroot` (`_content/SD/`); las imágenes, en el `wwwroot` de su sección (`_content/SD/assets/`, `_content/Marina/`). La web y el Storybook los sirven igual. No hay copias:
+El CSS, las fuentes y los iconos viven en `SD/wwwroot` (`_content/SD/`); las imágenes, en el `wwwroot` de su sección (`_content/SD/assets/`). La web y el Storybook los sirven igual. No hay copias:
 
 ```
 SD/wwwroot/

@@ -1,0 +1,119 @@
+@namespace SD
+@* Muro de fotos animado con visor. Las fotos se ordenan por fecha (las que no la tienen, al final y en su orden).
+   Cada foto entra escalonada, flota con una inclinacion propia y se endereza al pasar el raton. Con visor: flechas, Esc y gestos de teclado. *@
+<div class="wall" role="list" aria-label="@AriaLabel">
+    @for (var i = 0; i < _ordenadas.Count; i++)
+    {
+        var indice = i;
+        var foto = _ordenadas[i];
+        <figure class="wall-item" role="listitem" style="@Estilo(indice)">
+            <button type="button" class="wall-btn" aria-label="@Etiqueta(foto, indice)"
+                    @onclick="() => Abrir(indice)">
+                <img src="@foto.Src" alt="@(foto.Caption ?? "")" loading="@(indice < 4 ? "eager" : "lazy")" decoding="async" />
+            </button>
+            @if (Pie(foto) is { } pie)
+            {
+                <figcaption class="wall-caption">@pie</figcaption>
+            }
+        </figure>
+    }
+</div>
+
+@if (_abierta is { } actual && actual < _ordenadas.Count)
+{
+    var foto = _ordenadas[actual];
+    <div class="wall-visor" role="dialog" aria-modal="true" aria-label="Visor de fotos" tabindex="-1" @ref="_visor"
+         @onclick="Cerrar" @onkeydown="Teclado">
+        <figure class="wall-visor-foto" @key="actual" @onclick:stopPropagation="true">
+            <img src="@foto.Src" alt="@(foto.Caption ?? "")" />
+            @if (Pie(foto) is { } pie)
+            {
+                <figcaption>@pie</figcaption>
+            }
+        </figure>
+        <button type="button" class="wall-nav wall-prev" aria-label="Foto anterior" @onclick="Anterior" @onclick:stopPropagation="true"><Icon Class="fas fa-chevron-left" /></button>
+        <button type="button" class="wall-nav wall-next" aria-label="Foto siguiente" @onclick="Siguiente" @onclick:stopPropagation="true"><Icon Class="fas fa-chevron-right" /></button>
+        <button type="button" class="wall-cerrar" aria-label="Cerrar" @onclick="Cerrar" @onclick:stopPropagation="true"><Icon Class="fas fa-times" /></button>
+        <span class="wall-contador">@(actual + 1) / @_ordenadas.Count</span>
+    </div>
+}
+
+@code {
+    private IReadOnlyList<PhotoItem> _ordenadas = [];
+    private int? _abierta;
+    private bool _enfocar;
+    private ElementReference _visor;
+
+    [Parameter, EditorRequired] public IReadOnlyList<PhotoItem> Items { get; set; } = [];
+    [Parameter] public string AriaLabel { get; set; } = "Galería de fotos";
+
+    /// <summary>Cultura para escribir la fecha del pie (por defecto, español).</summary>
+    [Parameter] public string Culture { get; set; } = "es-ES";
+
+    protected override void OnParametersSet() =>
+        _ordenadas = Items
+            .Select((foto, orden) => (foto, orden))
+            .OrderBy(x => x.foto.Date is null)
+            .ThenBy(x => x.foto.Date)
+            .ThenBy(x => x.orden)
+            .Select(x => x.foto)
+            .ToList();
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_enfocar)
+        {
+            _enfocar = false;
+            await _visor.FocusAsync();
+        }
+    }
+
+    /// <summary>Variables de cada foto: inclinacion, retraso de entrada y de flotacion (fijos, sin azar).</summary>
+    private static string Estilo(int i) =>
+        FormattableString.Invariant($"--i: {i}; --tilt: {((i * 37) % 7 - 3) * 0.9:0.#}deg; --float: {6 + (i * 5) % 5}s; --delay: {-(i * 1.3) % 6:0.#}s");
+
+    private string? Pie(PhotoItem foto)
+    {
+        var fecha = foto.Date?.ToString("d 'de' MMMM 'de' yyyy", System.Globalization.CultureInfo.GetCultureInfo(Culture));
+        return (foto.Caption, fecha) switch
+        {
+            ({ Length: > 0 } c, { } f) => $"{c} · {f}",
+            ({ Length: > 0 } c, null) => c,
+            (_, { } f) => f,
+            _ => null
+        };
+    }
+
+    private string Etiqueta(PhotoItem foto, int indice) =>
+        $"Ver foto {indice + 1} de {_ordenadas.Count}" + (Pie(foto) is { } pie ? $": {pie}" : "");
+
+    private void Abrir(int indice)
+    {
+        _abierta = indice;
+        _enfocar = true;
+    }
+
+    private void Cerrar() => _abierta = null;
+
+    private void Siguiente() => Mover(+1);
+
+    private void Anterior() => Mover(-1);
+
+    private void Mover(int paso)
+    {
+        if (_abierta is { } actual && _ordenadas.Count > 0)
+        {
+            _abierta = (actual + paso + _ordenadas.Count) % _ordenadas.Count;
+        }
+    }
+
+    private void Teclado(KeyboardEventArgs e)
+    {
+        switch (e.Key)
+        {
+            case "Escape": Cerrar(); break;
+            case "ArrowRight": Siguiente(); break;
+            case "ArrowLeft": Anterior(); break;
+        }
+    }
+}
