@@ -58,6 +58,10 @@ internal static class MarinaLogros
             Conseguido: true, Efecto: EfectoLogro.Obras, Nuevo: true,
             Imagen: "_content/Marina/logros/reformas-a-lo-bestia.webp"),
 
+        new("Taladro en mano", "Remangarse y ponerse manos a la obra con las herramientas.", "fa-tools",
+            Conseguido: true, Efecto: EfectoLogro.Obras, Nuevo: true,
+            Imagen: "_content/Marina/logros/taladro-en-mano.webp"),
+
         new("Técnico de sistemas", "Programa y ejecuta tu primera función de PowerShell.", "fa-skull-crossbones",
             Conseguido: true, Efecto: EfectoLogro.Consola),
 
