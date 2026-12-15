@@ -1,0 +1,36 @@
+/* Tokens de diseno: colores, tipografia y medidas compartidas por toda la web. */
+:root {
+    --cv-accent: #1086c5;
+    --cv-accent-dark: #0b6da0;
+    --cv-accent-alt: #20c9a6;
+    --cv-ink: #1f2933;
+    --cv-muted: #5f6b76;
+    --cv-line: #dde3e9;
+    --cv-surface: #fff;
+    --cv-header-h: 64px;
+
+    --cv-radius-card: 14px;
+    --cv-shadow-card: 0 10px 28px rgba(31, 41, 51, 0.1);
+
+    --cv-font-body: "Muli", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    --cv-font-heading: "Saira Extra Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --cv-font-mono: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+/* Tema oscuro por ambito: cualquier contenedor con .sd-theme-dark redefine los tokens (escenas oscuras como Marina).
+   Los componentes SD leen los tokens, asi que se adaptan sin tocar su CSS. */
+.sd-theme-dark {
+    --cv-accent: #ffd27a;
+    --cv-accent-dark: #f5c15d;
+    --cv-accent-alt: #7fd1ae;
+    --cv-ink: #f6ecdc;
+    --cv-muted: #d6c6b0;
+    --cv-line: rgba(255, 255, 255, 0.2);
+    --cv-surface: rgba(0, 0, 0, 0.3);
+    --cv-shadow-card: 0 10px 28px rgba(0, 0, 0, 0.35);
+    color: var(--cv-ink);
+}
+.sd-theme-dark .btn-cv-primary { color: #2b1a05; }
+.sd-theme-dark .btn-cv-primary:hover { color: #2b1a05; }
+.sd-theme-dark .chip { border-color: rgba(255, 210, 122, 0.4); background: rgba(255, 210, 122, 0.12); }
+.sd-theme-dark .sd-segment.active { background: rgba(255, 210, 122, 0.16); }

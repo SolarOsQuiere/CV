@@ -1,0 +1,18 @@
+/* Punto de entrada unico del sistema de diseno compartido (SD). La web (CV) y el Storybook enlazan solo este fichero:
+     <link rel="stylesheet" href="_content/SD/css/design-system.css" />
+   Para anadir una hoja nueva se importa aqui y no hay que tocar ningun index.html.
+   Orden: fuentes e iconos -> tokens -> base -> piezas compartidas. */
+
+/* Fuentes e iconos alojados en local (ver wwwroot/vendor y wwwroot/fonts) */
+@import url("fonts.css");
+@import url("../vendor/fontawesome/css/all.min.css");
+@import url("../vendor/devicon/devicon.min.css");
+
+/* Sistema de diseno */
+@import url("tokens.css");
+@import url("base.css");
+@import url("layout.css");
+@import url("buttons.css");
+@import url("cards.css");
+@import url("chips.css");
+@import url("forms.css");

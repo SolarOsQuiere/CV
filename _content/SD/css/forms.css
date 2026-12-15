@@ -1,0 +1,159 @@
+/* Formularios: campos, ayudas, resultado con copia y selector segmentado (TextField, NumberField, FormField,
+   ResultField, SegmentedControl, InfoCard). */
+
+.sd-input {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--cv-line);
+    border-radius: 10px;
+    background: var(--cv-surface);
+    color: var(--cv-ink);
+    font: inherit;
+    font-size: 1rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sd-input:focus { outline: none; border-color: var(--cv-accent); box-shadow: 0 0 0 3px rgba(16, 134, 197, 0.18); }
+.sd-input[readonly] { background: #f6f8fa; }
+.sd-input.is-invalid { border-color: #c0392b; box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12); }
+
+.sd-field + .sd-field { margin-top: 1.1rem; }
+
+.sd-field-label-row { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem; }
+.sd-field-label { margin: 0; color: var(--cv-ink); font-size: 0.95rem; font-weight: 800; }
+.sd-field-hint { margin-top: 0.3rem; color: var(--cv-muted); font-size: 0.85rem; }
+.sd-field-error { margin-top: 0.3rem; color: #c0392b; font-size: 0.85rem; font-weight: 700; }
+
+/* Globo de ayuda "?" */
+.sd-help {
+    position: relative;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: rgba(16, 134, 197, 0.12);
+    color: var(--cv-accent-dark);
+    font-size: 0.75rem; font-weight: 800;
+    cursor: help;
+}
+
+.sd-help-tip {
+    position: absolute; left: 50%; bottom: calc(100% + 8px); z-index: 5;
+    width: max-content; max-width: min(18rem, 70vw);
+    padding: 0.55rem 0.75rem;
+    border-radius: 10px;
+    background: var(--cv-ink); color: #fff;
+    font-size: 0.8rem; font-weight: 400; line-height: 1.4;
+    transform: translateX(-50%);
+    opacity: 0; visibility: hidden;
+    transition: opacity 0.15s ease;
+    pointer-events: none;
+}
+
+.sd-help:hover .sd-help-tip, .sd-help:focus .sd-help-tip { opacity: 1; visibility: visible; }
+
+/* Resultado + boton de copiar */
+.sd-result { display: flex; gap: 0.6rem; align-items: stretch; }
+.sd-result .sd-input { flex: 1; min-width: 0; font-family: var(--cv-font-mono); }
+.sd-result .btn-cv { flex-shrink: 0; }
+
+@media (max-width: 520px) {
+    .sd-result { flex-direction: column; }
+}
+
+/* Selector segmentado */
+.sd-segmented { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.5rem; }
+
+.sd-segment {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 0.1rem;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--cv-line);
+    border-radius: 12px;
+    background: var(--cv-surface);
+    color: var(--cv-ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.sd-segment:hover { border-color: var(--cv-accent); }
+.sd-segment.active { border-color: var(--cv-accent); background: rgba(16, 134, 197, 0.08); }
+.sd-segment-title { font-weight: 800; }
+.sd-segment small { color: var(--cv-muted); font-size: 0.8rem; }
+
+@media (max-width: 520px) {
+    .sd-segmented { grid-auto-flow: row; }
+}
+
+/* Tarjeta informativa */
+.sd-info-card { padding: 1.4rem; }
+.sd-info-card:hover { transform: none; }
+.sd-info-body { color: var(--cv-muted); }
+.sd-info-body p { margin: 0; }
+
+/* Icono de marca de la cabecera (cuando no hay foto) */
+.site-brand-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--cv-accent);
+    color: #fff;
+}
+
+/* Selector de secciones de la cabecera (SectionSwitcher) */
+.sd-sections { display: inline-flex; gap: 0.25rem; padding: 0.2rem; border: 1px solid var(--cv-line); border-radius: 999px; background: var(--cv-surface); }
+
+.sd-section-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    color: var(--cv-muted);
+    font-size: 0.85rem; font-weight: 800;
+    text-decoration: none;
+}
+
+.sd-section-link:hover { color: var(--cv-ink); text-decoration: none; }
+.sd-section-link.active { background: var(--cv-ink); color: #fff; }
+
+@media (max-width: 640px) {
+    .sd-section-name { display: none; }
+    .sd-section-link { padding: 0.35rem 0.6rem; }
+}
+
+/* Desplegable */
+.sd-select { appearance: auto; cursor: pointer; }
+
+/* Vista previa de documento (PaperPreview) */
+.sd-paper-stage { padding: 1.25rem; border-radius: var(--cv-radius-card); background: #eceff3; overflow-x: auto; }
+
+.sd-paper {
+    width: 210mm; max-width: 100%;
+    min-height: 120mm;
+    margin: 0 auto;
+    padding: 12mm;
+    background: #fff;
+    color: #222;
+    box-shadow: 0 6px 24px rgba(31, 41, 51, 0.18);
+}
+
+.sd-paper-landscape { width: 297mm; }
+
+@media (max-width: 900px) {
+    .sd-paper { padding: 6mm; font-size: 0.9rem; }
+}
+
+/* Bloque de codigo (CodeBlock) */
+.sd-code { margin: 1rem 0; border: 1px solid var(--cv-line); border-radius: 12px; overflow: hidden; background: #0f1720; }
+.sd-code figcaption { padding: 0.45rem 1rem; background: #1b2633; color: #9fb3c8; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; }
+.sd-code pre { margin: 0; padding: 1rem; overflow-x: auto; }
+.sd-code code { color: #e6edf3; font-family: var(--cv-font-mono); font-size: 0.85rem; line-height: 1.55; white-space: pre; }
+
+/* ---- Tabla de datos (sd-table): listados con cabecera, filas a rayas y zona de acciones ---- */
+.sd-table-wrap { overflow-x: auto; border: 1px solid var(--cv-border, #dde3e9); border-radius: .5rem; }
+.sd-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.sd-table th, .sd-table td { padding: .65rem .9rem; text-align: left; border-bottom: 1px solid var(--cv-border, #dde3e9); }
+.sd-table thead th { background: rgba(127, 127, 127, .08); font-weight: 700; white-space: nowrap; }
+.sd-table tbody tr:nth-child(even) { background: rgba(127, 127, 127, .04); }
+.sd-table tbody tr:hover { background: rgba(127, 127, 127, .1); }
+.sd-table tbody tr:last-child td { border-bottom: none; }
+.sd-table .sd-table-actions { display: flex; gap: .4rem; justify-content: flex-end; white-space: nowrap; }

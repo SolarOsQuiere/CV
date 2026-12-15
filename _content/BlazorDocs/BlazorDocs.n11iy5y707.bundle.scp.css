@@ -1,0 +1,41 @@
+/* _content/BlazorDocs/Components/DocToolbar.razor.rz.scp.css */
+.bd-toolbar[b-fjcsolin6c] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1rem 1.5rem;
+    margin: 1.5rem 0 1rem;
+}
+
+.bd-toolbar[b-fjcsolin6c]  .sd-field {
+    min-width: 12rem;
+}
+
+.bd-actions[b-fjcsolin6c] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-left: auto;
+}
+/* _content/BlazorDocs/Pages/HomePage.razor.rz.scp.css */
+.bd-subtitle[b-3ibao3se15] {
+    margin: 2rem 0 .75rem;
+}
+
+.bd-demos[b-3ibao3se15] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-bottom: 1rem;
+}
+/* _content/BlazorDocs/Pages/InvoicePage.razor.rz.scp.css */
+.bd-subtitle[b-mhcyf4jcv2] {
+    margin: 1.5rem 0 .5rem;
+}
+
+.bd-line-actions[b-mhcyf4jcv2] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin: .5rem 0 1.5rem;
+}
