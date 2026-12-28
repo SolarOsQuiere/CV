@@ -13,8 +13,9 @@
 	<ItemGroup>
 		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.0" />
 		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="11.0.0" PrivateAssets="all" />
-		<!-- Sistema de diseno compartido y contextos (ver src/README.md) -->
-		<ProjectReference Include="..\SD\SD.csproj" />
+		<!-- Design System (repositorio Solar.DesignSystem) -->
+		<PackageReference Include="Solar.DesignSystem" Version="11.0.0" />
+		<!-- Contextos (ver src/README.md) -->
 		<ProjectReference Include="..\Modules\CV\CV.csproj" />
 		<ProjectReference Include="..\Modules\Marina\Marina.csproj" />
 		<ProjectReference Include="..\Modules\PasswordManager\PasswordManager.csproj" />

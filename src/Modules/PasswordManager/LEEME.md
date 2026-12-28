@@ -9,6 +9,6 @@ el mismo resultado. Todo se calcula en el navegador; no se guarda ni se envía n
 - `Components/KeyGeneratorPanel.razor`: formulario (validación + cálculo) para clave y PIN; `Models/GeneratorKind.cs` guarda los límites y textos de cada uno.
 - `PasswordManagerLayout.razor`: cabecera con `SD.SiteHeader`. `Pages/`: generador y documentación.
 - Los campos, el selector y las tarjetas son del Design System: `SD.TextField`, `SD.NumberField`, `SD.FormField`, `SD.ResultField`,
-  `SD.SegmentedControl`, `SD.InfoCard` (se ven en el Storybook).
+  `SD.SegmentedControl`, `SD.InfoCard` (se ven en el Storybook del repositorio `Solar.DesignSystem`).
 - Para quitar la sección: borrar esta carpeta y su `ProjectReference` (`Solar.Web.csproj`), su ensamblado en `_secciones` (`App.razor`),
   `AddPasswordManagerSection()` (`Program.cs`), la entrada de `CV.slnx` y de `ContextProjects` (`Directory.Build.targets`).

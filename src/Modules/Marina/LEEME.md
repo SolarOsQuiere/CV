@@ -1,9 +1,9 @@
 # Contexto Marina (pagina oculta)
 
-`Marina` es un sección independiente (ver `../README.md`): una Razor Class Library que solo depende de `SD`.
+`Marina` es un sección independiente (ver `../README.md`): una Razor Class Library que solo depende del Design System (paquete `Solar.DesignSystem`).
 Todo lo de esta pagina esta en **este proyecto**; sus ficheros estaticos se sirven como `_content/Marina/...`. No hay ningun
 enlace a ella desde el resto de la web: solo se llega escribiendo `/CV/Marina`. El host (`src/Solar.Web`) la monta anadiendo su ensamblado
-al `Router` (`AdditionalAssemblies`, en `App.razor`). Sus componentes se ven en el Storybook, en el contexto **Marina**
+al `Router` (`AdditionalAssemblies`, en `App.razor`).
 
 ## Que hay aqui
 
@@ -52,6 +52,6 @@ quedan los ya sacados, que se pueden volver a leer. Todo es CSS y C#, sin JavaSc
 
 1. Borra la carpeta `src/Marina/`.
 2. Quita su `ProjectReference` de `src/Solar.Web/Solar.Web.csproj`, el ensamblado de `_secciones` en `src/Solar.Web/App.razor` y su entrada en `CV.slnx`.
-3. Quita `Marina` de `ContextProjects` en `src/Directory.Build.targets`, de `Solar.Storybook.csproj` y de `ContextInfo.All` (Storybook).
+3. Quita `Marina` de `ContextProjects` en `src/Directory.Build.targets`.
 
 Ninguna otra parte del codigo la referencia.

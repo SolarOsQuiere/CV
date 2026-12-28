@@ -13,17 +13,6 @@
         "--", "--pathbase=/CV"
       ],
       "port": 5290
-    },
-    {
-      "name": "solar-storybook",
-      "runtimeExecutable": "dotnet",
-      "runtimeArgs": [
-        "run",
-        "--project", "src/Solar.Storybook/Solar.Storybook.csproj",
-        "--no-launch-profile",
-        "--urls", "http://localhost:6006"
-      ],
-      "port": 6006
     }
   ]
 }

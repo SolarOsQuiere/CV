@@ -28,7 +28,6 @@ jobs:
         with:
           dotnet-version: 11.0.x
 
-      # Solo se publica la web. Solar.Storybook es una herramienta de desarrollo y no se despliega.
       - name: Publish app
         run: dotnet publish src/Solar.Web/Solar.Web.csproj -c Release
 

@@ -15,8 +15,4 @@
     <Project Path="src/Modules/PasswordManager/PasswordManager.csproj" />
     <Project Path="src/Modules/BlazorDocs/BlazorDocs.csproj" />
   </Folder>
-  <Folder Name="/src/DesignSystem/">
-    <Project Path="src/SD/SD.csproj" />
-    <Project Path="src/Solar.Storybook/Solar.Storybook.csproj" />
-  </Folder>
 </Solution>

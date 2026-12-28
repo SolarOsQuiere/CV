@@ -1,38 +1,38 @@
 # Arquitectura
 
-Un único frontal, **Solar.Web** (Blazor WebAssembly), que es la web personal. Se compone de **secciones**: cada una es un contexto
-funcionalmente independiente (estilo bounded context) en su propio proyecto, y todas se construyen sobre un **Design System oficial**
-común. El host solo ensambla. El segundo frontal, **Solar.Storybook**, es el banco de pruebas visual (no se despliega).
+La web personal es **Solar.Web** (Blazor WebAssembly). Se compone de **secciones**: cada una es un contexto funcionalmente
+independiente (estilo bounded context) en su propio proyecto, y todas se construyen sobre el **Design System** común, que se instala como
+paquete NuGet. El host solo ensambla.
 
 ```
 src/
 ├── Solar.Web/            Host: arranque, Router, index.html, splash y service worker. Solo ensambla las secciones. Es lo único que se despliega
-├── SD/                   Design System OFICIAL de toda la web: tokens, fuentes, iconos, CSS global y TODOS los componentes
-│                         compartidos (genéricos y los del currículum: hero, timeline, tarjetas de curso/proyecto, tecnologías…)
-├── Modules/              Todas las secciones (contextos), una carpeta por proyecto
-│   ├── CV/               Sección CV: páginas, menú, textos (.resx), documento imprimible y carrusel
-│   ├── PasswordManager/  Sección PasswordManager: calculador de claves y PINs deterministas (en /PasswordManager)
-│   └── BlazorDocs/       Sección SolarBlazorDocs: demo de la librería Razor → PDF (factura y certificado, en /BlazorDocs)
-└── Solar.Storybook/      Banco de pruebas visual del Design System y de las secciones
+└── Modules/              Todas las secciones (contextos), una carpeta por proyecto
+    ├── CV/               Sección CV: páginas, menú, textos (.resx), documento imprimible y carrusel
+    ├── PasswordManager/  Sección PasswordManager: calculador de claves y PINs deterministas (en /PasswordManager)
+    └── BlazorDocs/       Sección SolarBlazorDocs: demo de la librería Razor → PDF (factura y certificado, en /BlazorDocs)
 ```
 
 Los proyectos de sección se llaman solo por su nombre (`CV`, `PasswordManager`, …); lo común lleva el prefijo `Solar.`.
 
 ## Reglas (la primera se comprueba al compilar)
 
-1. **Dependencias**: una sección solo depende de `SD`; nunca de otra sección. El Design System no depende de ninguna sección.
+1. **Dependencias**: una sección solo depende del Design System; nunca de otra sección.
    Lo vigila `Directory.Build.targets` (`ContextProjects`): si se rompe, falla la compilación.
-2. **Estilo común**: todo el CSS global y las tipografías viven en `SD/wwwroot/css` (entrada única `design-system.css`, con los
-   tokens `--cv-*`). Las secciones usan los tokens y su CSS propio va en `.razor.css` (aislado). Ninguna sección define colores o fuentes sueltos.
-3. **Componentes visuales**: todo componente reutilizable (aunque hoy solo lo use una sección) es del Design System oficial; las secciones solo
-   contienen páginas, datos, textos y lógica propia. Son presentacionales: sin servicios, sin localización, sin rutas; todo por parámetros y
-   `EventCallback`.
-4. **Assets**: los del Design System, en su `wwwroot` (`_content/SD/…`, rutas en `Assets/AssetPaths.cs`); los de una sección, en
-   el suyo (`_content/CV/…`, `_content/PasswordManager/…`).
-5. **Atomic Design** en el Design System: `Atoms/ Molecules/ Organisms/ Templates/`; un nivel solo usa niveles iguales o inferiores.
-6. **Los componentes del Design System se usan con el prefijo `SD.`**: `<SD.Chip />`, `<SD.CvButton />`… Todos viven en el espacio de nombres `SD`
-   (las carpetas son solo orden): cada `.razor` de `SD/` lleva `@namespace SD` en su primera línea. Los tipos (`NavEntry`, `ButtonVariant`…) se
-   usan con `@using SD`. El Storybook los muestra como `SD.Chip`.
+2. **Estilo común**: el CSS global, las tipografías y los tokens `--cv-*` vienen en el paquete (`_content/SD/css/design-system.css`). Las secciones
+   usan los tokens y su CSS propio va en `.razor.css` (aislado). Ninguna sección define colores o fuentes sueltos.
+3. **Componentes visuales**: todo componente reutilizable (aunque hoy solo lo use una sección) va en el Design System; las secciones solo
+   contienen páginas, datos, textos y lógica propia.
+4. **Assets**: los de una sección, en su `wwwroot` (`_content/CV/…`, `_content/PasswordManager/…`). Las rutas de las imágenes del CV están en
+   `Modules/CV/Shared/Constants/AssetPaths.cs`.
+5. **Los componentes del Design System se usan con el prefijo `SD.`**: `<SD.Chip />`, `<SD.CvButton />`… Los tipos (`NavEntry`, `ButtonVariant`…)
+   se usan con `@using SD`.
+
+## Design System
+
+Vive en su propio repositorio, [Solar.DesignSystem](https://github.com/SolarOsQuiere/Solar.DesignSystem), con su Storybook, y se publica en
+nuget.org como `Solar.DesignSystem`. Para usar una versión nueva, cambia el número en los `.csproj` que lo referencian: el de `Solar.Web` y
+los de `Modules/`. Todos llevan la misma.
 
 ## Enlaces entre secciones públicas
 
@@ -43,12 +43,10 @@ ahí y pon el `SD.SectionSwitcher` en su cabecera.
 
 ## Cómo añadir una sección nueva (p. ej. `Foo`)
 
-1. Crea una Razor Class Library `src/Modules/Foo` (copia `Modules/PasswordManager/PasswordManager.csproj`): referencia solo a `SD` (`..\..\SD\SD.csproj`). Declara su layout con `@layout`.
+1. Crea una Razor Class Library `src/Modules/Foo` (copia `Modules/PasswordManager/PasswordManager.csproj`): referencia solo al paquete `Solar.DesignSystem`. Declara su layout con `@layout`.
 2. Añade `Foo` a `ContextProjects` en `src/Directory.Build.targets` y al `CV.slnx`.
 3. Referéncialo en `src/Solar.Web/Solar.Web.csproj` y añade su ensamblado a `_secciones` en `src/Solar.Web/App.razor`. Si necesita servicios,
    crea un `AddFoo()` (como `AddCvSection()`) y llámalo en `Program.cs`.
-4. Storybook: referéncialo en `Solar.Storybook.csproj`, añade un `ContextInfo` en `Infrastructure/ContextInfo.cs` y su `@using global::Foo.…` en
-   `_Imports.razor`. Las stories (`Stories/Foo/<Nivel>/XStory.razor`) se asignan a la sección solas, por el ensamblado de su `Component`.
 
 ## Paquetes locales (SolarBlazorDocs 11.0.0)
 
@@ -56,4 +54,4 @@ El módulo BlazorDocs y el CV usan `SolarBlazorDocs.Browser` / `.Abstractions` 1
 `local-packages/` y el `nuget.config` de la raíz los añade como origen. Cuando se publique la 11.0.0, se pueden borrar esa carpeta y el origen `local`.
 La demo corre solo en el navegador (motor `Browser`); los motores PDF (Chromium) y Excel son de servidor y no forman parte de la web.
 
-Ver también `Solar.Storybook/README.md`, `Modules/PasswordManager/LEEME.md` y `Modules/BlazorDocs/LEEME.md`.
+Ver también `Modules/PasswordManager/LEEME.md` y `Modules/BlazorDocs/LEEME.md`.

@@ -1,13 +1,12 @@
-namespace SD.Assets;
+namespace CV.Shared.Constants;
 
 /// <summary>
-/// Rutas (relativas al <c>base href</c>) de las imagenes de <c>SD/wwwroot/assets</c>.
-/// Las sirve la propia libreria, asi que la web y el Storybook comparten exactamente los mismos ficheros.
-/// Cada contexto lleva sus propias imagenes (Marina en Marina); en la web (<c>CV/wwwroot</c>) solo queda el favicon.
+/// Rutas (relativas al <c>base href</c>) de las imagenes de <c>Modules/CV/wwwroot/assets</c>.
+/// En el host (<c>Solar.Web/wwwroot</c>) solo queda el favicon.
 /// </summary>
 public static class AssetPaths
 {
-    private const string Root = "_content/SD/assets/";
+    private const string Root = "_content/CV/assets/";
     private const string Img = Root + "img/";
     private const string Icons = Root + "icons/";
     private const string CourseIcons = Icons + "cursos/";

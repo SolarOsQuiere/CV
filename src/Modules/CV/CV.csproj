@@ -22,7 +22,7 @@
 		<PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="11.0.0" />
 		<PackageReference Include="Microsoft.Extensions.Localization" Version="11.0.0" />
 		<PackageReference Include="SolarBlazorDocs.Browser" Version="11.0.0" />
-		<ProjectReference Include="..\..\SD\SD.csproj" />
+		<PackageReference Include="Solar.DesignSystem" Version="11.0.0" />
 	</ItemGroup>
 
 </Project>
