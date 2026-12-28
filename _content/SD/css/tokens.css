@@ -1,0 +1,113 @@
+/* Tokens de diseno: colores, tipografia y medidas compartidas por toda la web. Son el tema estandar.
+   La clase .sd-theme-base solo hace falta para volver a el dentro de otro tema o para elegirlo de forma explicita. */
+:root, .sd-theme-base {
+    --cv-accent: #1086c5;
+    --cv-accent-dark: #0b6da0;
+    --cv-accent-alt: #20c9a6;
+    --cv-ink: #1f2933;
+    --cv-muted: #5f6b76;
+    --cv-line: #dde3e9;
+    --cv-surface: #fff;
+    --cv-header-h: 64px;
+
+    /* Superficies y tintas que un tema puede redefinir */
+    --cv-header-bg: rgba(255, 255, 255, 0.88);
+    --cv-panel: #fff;                               /* panel opaco: menu desplegado en movil */
+    --cv-on-ink: #fff;                              /* texto sobre un fondo --cv-ink (boton primario, globo de ayuda) */
+    --cv-on-accent: #fff;                           /* texto sobre un fondo --cv-accent */
+    --cv-accent-soft: rgba(16, 134, 197, 0.08);     /* seleccion y chips */
+    --cv-accent-soft-strong: rgba(16, 134, 197, 0.14);
+    --cv-link-hover: #b34fc2;
+    --cv-readonly: #f6f8fa;
+    --cv-danger: #c0392b;
+    --cv-success: #1f7a4d;
+
+    /* Letras evaluadas de un juego de palabras (LetterTile, WordBoard, VirtualKeyboard) */
+    --cv-letter-correct: #1f7a4d;
+    --cv-letter-correct-ink: #fff;
+    --cv-letter-present: #8f6400;
+    --cv-letter-present-ink: #fff;
+    --cv-letter-absent: #5f6b76;
+    --cv-letter-absent-ink: #fff;
+    --cv-key: #e6ebf0;
+    --cv-key-hover: 0.93;                           /* brillo de una tecla bajo el raton: oscurece en claro, aclara en oscuro */
+
+    --cv-radius-card: 14px;
+    --cv-shadow-card: 0 10px 28px rgba(31, 41, 51, 0.1);
+
+    --cv-font-body: "Muli", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    --cv-font-heading: "Saira Extra Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --cv-font-mono: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.sd-theme-base { background: #fff; color: var(--cv-muted); color-scheme: light; }
+
+/* Tema oscuro por ambito: cualquier contenedor con .sd-theme-dark redefine los tokens (escenas oscuras).
+   Los componentes SD leen los tokens, asi que se adaptan sin tocar su CSS. */
+.sd-theme-dark {
+    --cv-accent: #ffd27a;
+    --cv-accent-dark: #f5c15d;
+    --cv-accent-alt: #7fd1ae;
+    --cv-ink: #f6ecdc;
+    --cv-muted: #d6c6b0;
+    --cv-line: rgba(255, 255, 255, 0.2);
+    --cv-surface: rgba(0, 0, 0, 0.3);
+    --cv-shadow-card: 0 10px 28px rgba(0, 0, 0, 0.35);
+    color: var(--cv-ink);
+}
+.sd-theme-dark .btn-cv-primary { color: #2b1a05; }
+.sd-theme-dark .btn-cv-primary:hover { color: #2b1a05; }
+.sd-theme-dark .chip { border-color: rgba(255, 210, 122, 0.4); background: rgba(255, 210, 122, 0.12); }
+.sd-theme-dark .sd-segment.active { background: rgba(255, 210, 122, 0.16); }
+
+/* Tema Prisma: facetas azul -> violeta -> magenta.
+   Se pone en <body> (pinta el fondo de toda la pagina) o en cualquier contenedor.
+   La gama es la de la imagen de referencia, algo mas profunda para que el texto blanco llegue a 4,5:1 en todas las facetas. */
+.sd-theme-prisma {
+    --sd-prisma-blue: #0f70b0;
+    --sd-prisma-sky: #3a6ac0;
+    --sd-prisma-violet: #6a4cc0;
+    --sd-prisma-purple: #8a42b2;
+    --sd-prisma-magenta: #a336b2;
+
+    --cv-accent: #daf4ff;
+    --cv-accent-dark: #effaff;
+    --cv-accent-alt: #ffc2f4;
+    --cv-ink: #fff;
+    --cv-muted: #f3eeff;
+    --cv-line: rgba(255, 255, 255, 0.34);
+    --cv-surface: rgba(34, 16, 84, 0.42);
+    --cv-shadow-card: 0 12px 32px rgba(34, 12, 74, 0.4);
+
+    --cv-header-bg: rgba(48, 26, 112, 0.74);
+    --cv-panel: #3b2283;
+    --cv-on-ink: #2a1458;
+    --cv-on-accent: #2a1458;
+    --cv-accent-soft: rgba(196, 236, 255, 0.18);
+    --cv-accent-soft-strong: rgba(196, 236, 255, 0.26);
+    --cv-link-hover: #fff;
+    --cv-readonly: rgba(34, 16, 84, 0.28);
+    --cv-danger: #ffd0d6;
+    --cv-success: #6bf5c0;
+
+    --cv-letter-correct: #6bf5c0;
+    --cv-letter-correct-ink: #06291d;
+    --cv-letter-present: #ffe14d;
+    --cv-letter-present-ink: #2b1f00;
+    --cv-letter-absent: #35245f;
+    --cv-letter-absent-ink: #ddd3f7;
+    --cv-key: rgba(34, 16, 84, 0.42);
+    --cv-key-hover: 1.12;
+
+    background:
+        linear-gradient(152deg, transparent 66%, color-mix(in srgb, var(--sd-prisma-violet) 60%, transparent) 66%),
+        linear-gradient(298deg, transparent 64%, color-mix(in srgb, var(--sd-prisma-violet) 45%, transparent) 64% 84%, transparent 84%),
+        linear-gradient(24deg, color-mix(in srgb, var(--sd-prisma-blue) 70%, transparent) 22%, transparent 22%),
+        linear-gradient(58deg, var(--sd-prisma-blue) 0%, var(--sd-prisma-sky) 50%, var(--sd-prisma-purple) 50%, var(--sd-prisma-magenta) 100%);
+    background-color: var(--sd-prisma-violet);
+    background-attachment: fixed;
+    color: var(--cv-muted);
+    color-scheme: dark;
+}
+.sd-theme-prisma .chip { border-color: rgba(196, 236, 255, 0.45); }
+.sd-theme-prisma .cv-icon { background: var(--cv-accent-soft-strong); }

@@ -1,0 +1,2074 @@
+/* _content/Marina/Logros/LogrosPanel.razor.rz.scp.css */
+/* Vitrina de logros: mueble de madera con puertas de cristal que se abren en 3D (solo CSS). */
+
+.overlay[b-u9gryr7lvp] {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(0.8rem, 3vh, 2.2rem) 1rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: radial-gradient(ellipse at 50% 12%, #2b1c0f 0%, #130d07 55%, #0a0705 100%);
+    outline: none;
+    color: #fff;
+    font-family: "Muli", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* La escena (cabecera + vitrina + ficha) se queda oculta durante el viaje y llega con un enfoque de camara */
+.escena[b-u9gryr7lvp] {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 60rem);
+}
+
+.escena.is-viajando[b-u9gryr7lvp] { opacity: 0; pointer-events: none; }
+
+/* Solo "backwards": al terminar no queda ningun transform activo (un transform, aunque sea la identidad,
+   haria que la ficha con position: fixed se colocara respecto a la escena y no a la pantalla) */
+.escena.is-lista[b-u9gryr7lvp] { animation: llegada-b-u9gryr7lvp 1.5s cubic-bezier(0.2, 0.85, 0.2, 1) backwards; }
+
+/* ---------- La sala ---------- */
+.sala[b-u9gryr7lvp] { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+
+/* Foco de luz que cae desde el techo sobre la vitrina */
+.sala-foco[b-u9gryr7lvp] {
+    position: absolute;
+    top: -8%;
+    left: 50%;
+    width: min(130vw, 1200px);
+    height: 120%;
+    transform: translateX(-50%);
+    background: conic-gradient(from 180deg at 50% 0%, transparent 152deg, rgba(255, 214, 150, 0.14) 172deg, rgba(255, 214, 150, 0.3) 180deg, rgba(255, 214, 150, 0.14) 188deg, transparent 208deg);
+    filter: blur(10px);
+    opacity: 0;
+    animation: foco-in-b-u9gryr7lvp 2s ease 0.6s forwards;
+}
+
+/* Suelo de madera en perspectiva */
+.sala-suelo[b-u9gryr7lvp] {
+    position: absolute;
+    left: -60%;
+    right: -60%;
+    bottom: -4%;
+    height: 48%;
+    transform: perspective(520px) rotateX(64deg);
+    transform-origin: 50% 0;
+    background-image:
+        linear-gradient(180deg, rgba(10, 7, 5, 0.9), rgba(70, 44, 20, 0.55)),
+        repeating-linear-gradient(90deg, rgba(255, 214, 150, 0.16) 0 2px, transparent 2px 110px),
+        repeating-linear-gradient(0deg, rgba(255, 214, 150, 0.1) 0 2px, transparent 2px 80px);
+}
+
+/* ---------- El viaje: salto en el tiempo ---------- */
+.viaje[b-u9gryr7lvp] {
+    position: fixed;
+    inset: 0;
+    z-index: 3100;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 50%, #2e1c09 0%, #0b0805 68%);
+    cursor: pointer;
+    animation: viaje-in-b-u9gryr7lvp 0.45s ease both;
+}
+
+.viaje.is-fin[b-u9gryr7lvp] { pointer-events: none; animation: viaje-out-b-u9gryr7lvp 0.9s ease forwards; }
+
+.viaje-fondo[b-u9gryr7lvp] {
+    position: absolute;
+    inset: -20%;
+    background: radial-gradient(circle, rgba(255, 179, 71, 0.5) 0%, rgba(255, 179, 71, 0.12) 30%, transparent 55%);
+    animation: fondo-pulso-b-u9gryr7lvp 1.1s ease-in-out infinite alternate;
+}
+
+/* Rayos que salen del centro a toda velocidad */
+.rayo[b-u9gryr7lvp] {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--l);
+    height: 2px;
+    border-radius: 2px;
+    transform-origin: 0 50%;
+    background: linear-gradient(90deg, transparent, rgba(255, 214, 150, 0.95), #fff);
+    opacity: 0;
+    animation: rayo-b-u9gryr7lvp 1.15s cubic-bezier(0.5, 0, 1, 0.6) var(--d) infinite;
+}
+
+/* Anillos que se expanden, como ondas del salto */
+.anillo[b-u9gryr7lvp] {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 22vmin;
+    height: 22vmin;
+    margin: -11vmin 0 0 -11vmin;
+    border: 2px solid rgba(255, 214, 150, 0.7);
+    border-radius: 50%;
+    opacity: 0;
+    animation: anillo-b-u9gryr7lvp 1.65s ease-out var(--d) infinite;
+}
+
+.viaje-centro[b-u9gryr7lvp] {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1rem;
+    text-align: center;
+    pointer-events: none;
+}
+
+.viaje-icono[b-u9gryr7lvp] {
+    color: #ffd27a;
+    font-size: clamp(2.8rem, 9vw, 4.4rem);
+    filter: drop-shadow(0 0 26px rgba(255, 179, 71, 0.95));
+    animation: maleta-b-u9gryr7lvp 1s ease-in-out infinite alternate;
+}
+
+.viaje-texto[b-u9gryr7lvp] {
+    margin: 0;
+    font-family: "Saira Extra Condensed", "Muli", sans-serif;
+    font-size: clamp(1.7rem, 5.4vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #fff;
+    text-shadow: 0 0 30px rgba(255, 190, 110, 0.8);
+    animation: texto-pulso-b-u9gryr7lvp 1.5s ease-in-out infinite;
+}
+
+.viaje-saltar[b-u9gryr7lvp] {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 1.4rem;
+    z-index: 2;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    text-align: center;
+}
+
+/* Destello justo antes de llegar */
+.viaje-flash[b-u9gryr7lvp] {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: radial-gradient(circle, #fff 0%, rgba(255, 214, 150, 0.9) 38%, transparent 76%);
+    opacity: 0;
+    animation: destello-b-u9gryr7lvp 0.7s ease-in 2.15s forwards;
+}
+
+/* ---------- Cabecera ---------- */
+.head[b-u9gryr7lvp] {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.head-title[b-u9gryr7lvp] {
+    margin: 0;
+    font-family: "Saira Extra Condensed", "Muli", sans-serif;
+    font-size: clamp(1.9rem, 4.6vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1;
+    text-transform: none;
+    color: #fff;
+}
+
+.head-title i[b-u9gryr7lvp] { margin-right: 0.35rem; color: #ffb347; font-size: 0.85em; }
+
+.head-count[b-u9gryr7lvp] { margin: 0.4rem 0 0; color: rgba(255, 255, 255, 0.78); }
+.head-count strong[b-u9gryr7lvp] { color: #ffc978; font-size: 1.15em; }
+
+.close[b-u9gryr7lvp] {
+    appearance: none;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    height: 44px;
+    padding: 0 1.1rem;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.close:hover[b-u9gryr7lvp] { background: rgba(255, 179, 71, 0.25); border-color: #ffb347; transform: translateX(-3px); }
+.close:focus-visible[b-u9gryr7lvp] { outline: 2px solid #ffb347; outline-offset: 3px; }
+
+/* ---------- Progreso ---------- */
+.progress[b-u9gryr7lvp] {
+    height: 7px;
+    margin: 1rem 0 1.4rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.progress-fill[b-u9gryr7lvp] {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #ffb347, #ff7e5f);
+    box-shadow: 0 0 14px rgba(255, 179, 71, 0.7);
+    transition: width 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+/* ---------- Vitrina ---------- */
+.vitrina[b-u9gryr7lvp] {
+    position: relative;
+    perspective: 1900px;
+}
+
+.marco[b-u9gryr7lvp] {
+    position: relative;
+    padding: 14px;
+    border-radius: 16px;
+    background-image:
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.1) 0 2px, transparent 2px 9px),
+        linear-gradient(135deg, #8d5c2b, #5b3916 48%, #7c5025);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55), inset 0 0 0 2px rgba(255, 214, 150, 0.14);
+    transform-style: preserve-3d;
+}
+
+.interior[b-u9gryr7lvp] {
+    position: relative;
+    min-height: 290px;
+    padding: 12px 8px 0;
+    overflow: hidden;
+    border-radius: 8px;
+    background: radial-gradient(ellipse at 50% 0%, #41301f, #170f09 72%);
+    box-shadow: inset 0 0 44px rgba(0, 0, 0, 0.85);
+}
+
+/* La luz interior se enciende al abrir */
+.luz[b-u9gryr7lvp] {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 58% at 50% -6%, rgba(255, 214, 150, 0.65), rgba(255, 214, 150, 0.14) 48%, transparent 76%);
+    mix-blend-mode: screen;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1.5s ease 0.5s;
+}
+
+.is-open .luz[b-u9gryr7lvp] { opacity: 1; }
+
+/* ---------- Baldas y objetos ---------- */
+.balda[b-u9gryr7lvp] { position: relative; padding: 4px 4px 0; }
+
+.objetos[b-u9gryr7lvp] {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    align-items: end;
+}
+
+.tabla[b-u9gryr7lvp] {
+    display: block;
+    height: 12px;
+    margin-top: 2px;
+    border-radius: 3px;
+    background: linear-gradient(#a8763c, #5b3a18);
+    box-shadow: 0 8px 14px rgba(0, 0, 0, 0.55);
+}
+
+.objeto[b-u9gryr7lvp] {
+    position: relative;
+    appearance: none;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.2rem 0.5rem;
+    border: 0;
+    background: none;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+    filter: brightness(0.32) saturate(0.5);
+    transition: filter 1.1s ease 0.6s, transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.is-open .objeto[b-u9gryr7lvp] { filter: none; }
+/* Solo los desbloqueados se mueven (al pasar el raton o elegirlos); los bloqueados se quedan quietos */
+.is-open .objeto.is-unlocked:hover[b-u9gryr7lvp] { transform: translateY(-4px); }
+.is-open .objeto.is-unlocked.is-selected[b-u9gryr7lvp] { transform: translateY(-7px) scale(1.1); }
+.objeto:focus-visible[b-u9gryr7lvp] { outline: 2px solid #ffb347; outline-offset: 2px; border-radius: 10px; }
+
+/* Los objetos aparecen uno a uno cuando se abre */
+.is-open .peana[b-u9gryr7lvp] { animation: objeto-in-b-u9gryr7lvp 0.75s cubic-bezier(0.2, 0.9, 0.3, 1) calc(1.1s + var(--i) * 120ms) both; }
+
+.peana[b-u9gryr7lvp] {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding-bottom: 12px;
+}
+
+.peana[b-u9gryr7lvp]::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 84%;
+    height: 11px;
+    transform: translateX(-50%);
+    border-radius: 6px;
+    background: linear-gradient(#d3ab5f, #7a5a22);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.6);
+}
+
+.medalla[b-u9gryr7lvp] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 1px dashed rgba(255, 255, 255, 0.28);
+    background: radial-gradient(circle at 30% 28%, #4a4a4a, #1b1b1b);
+    color: rgba(255, 255, 255, 0.42);
+    font-size: 1.7rem;
+    transition: box-shadow 0.3s ease;
+}
+
+.medalla-icono[b-u9gryr7lvp] { display: inline-flex; align-items: center; justify-content: center; }
+
+.is-unlocked .medalla[b-u9gryr7lvp] {
+    border: 0;
+    background: radial-gradient(circle at 30% 28%, var(--r-luz, #ffe7b0), var(--r-sombra, #e0902b));
+    color: var(--r-tinta, #5a3208);
+    box-shadow: 0 0 22px var(--r-brillo, rgba(255, 179, 71, 0.6));
+}
+
+.objeto.is-selected .medalla[b-u9gryr7lvp] { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35), 0 0 34px var(--r-brillo, rgba(255, 214, 150, 0.95)); }
+
+/* Placa de latón con el nombre */
+.placa[b-u9gryr7lvp] {
+    max-width: 100%;
+    padding: 0.18rem 0.6rem;
+    border-radius: 4px;
+    background: linear-gradient(var(--r-placa-a, #e8c476), var(--r-placa-b, #b8893a));
+    color: var(--r-placa-t, #3a2408);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-align: center;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.is-locked .placa[b-u9gryr7lvp] { background: linear-gradient(#777, #4a4a4a); color: #e6e6e6; }
+
+/* ---------- Puertas de cristal ---------- */
+.puertas[b-u9gryr7lvp] {
+    position: absolute;
+    inset: 14px;
+    transform-style: preserve-3d;
+    pointer-events: none;
+}
+
+.is-closed .puertas[b-u9gryr7lvp] { pointer-events: auto; cursor: pointer; }
+
+.puerta[b-u9gryr7lvp] {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    box-sizing: border-box;
+    overflow: hidden;
+    border: 8px solid #6b4220;
+    border-radius: 6px;
+    background:
+        linear-gradient(115deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.05) 32%, rgba(255, 255, 255, 0.15) 58%, rgba(255, 255, 255, 0.03) 100%),
+        rgba(150, 190, 210, 0.07);
+    box-shadow: inset 0 0 0 1px rgba(255, 214, 150, 0.28), 0 0 22px rgba(0, 0, 0, 0.4);
+    transition: transform 1.8s cubic-bezier(0.55, 0.05, 0.2, 1);
+}
+
+.puerta-izq[b-u9gryr7lvp] { left: 0; transform-origin: 0 50%; border-right-width: 4px; }
+.puerta-der[b-u9gryr7lvp] { right: 0; transform-origin: 100% 50%; border-left-width: 4px; }
+
+.is-open .puerta-izq[b-u9gryr7lvp] { transform: rotateY(-112deg); }
+.is-open .puerta-der[b-u9gryr7lvp] { transform: rotateY(112deg); }
+
+.tirador[b-u9gryr7lvp] {
+    position: absolute;
+    top: 50%;
+    width: 6px;
+    height: 64px;
+    margin-top: -32px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #f3d78f, #b8893a);
+    box-shadow: 0 0 8px rgba(255, 214, 150, 0.55);
+}
+
+.puerta-izq .tirador[b-u9gryr7lvp] { right: 10px; }
+.puerta-der .tirador[b-u9gryr7lvp] { left: 10px; }
+
+/* Reflejo que recorre el cristal mientras esta cerrada */
+.is-closed .puerta[b-u9gryr7lvp]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.3) 50%, transparent 62%);
+    transform: translateX(-130%);
+    animation: brillo-b-u9gryr7lvp 5.5s ease-in-out infinite;
+}
+
+/* Invitacion a abrir */
+.abrir[b-u9gryr7lvp] {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 4;
+    transform: translate(-50%, -50%);
+    border-radius: 999px;
+    box-shadow: 0 0 34px rgba(255, 179, 71, 0.4);
+    animation: latido-b-u9gryr7lvp 2.2s ease-in-out infinite;
+}
+
+.abrir[b-u9gryr7lvp]  .btn-cv { padding: 0.85rem 1.5rem; }
+
+.abrir i[b-u9gryr7lvp] { color: #ffb347; }
+.abrir:hover[b-u9gryr7lvp] { background: rgba(60, 36, 12, 0.9); }
+.abrir:focus-visible[b-u9gryr7lvp] { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* Patas del mueble */
+.pie[b-u9gryr7lvp] {
+    height: 16px;
+    margin: 0 30px;
+    border-radius: 0 0 10px 10px;
+    background: linear-gradient(#4d2f13, #2a180a);
+    box-shadow: 0 14px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Ficha de detalle ---------- */
+.ficha[b-u9gryr7lvp] {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    min-height: 120px;
+    margin-top: 1.2rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 18px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
+}
+
+.ficha-medalla[b-u9gryr7lvp] {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    border: 1px dashed rgba(255, 255, 255, 0.3);
+    background: radial-gradient(circle at 30% 28%, #4a4a4a, #1b1b1b);
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 2.2rem;
+}
+
+.ficha-medalla > span[b-u9gryr7lvp] { display: inline-flex; }
+.ficha-medalla.is-unlocked > span[b-u9gryr7lvp] { animation: ficha-pop-b-u9gryr7lvp 0.5s cubic-bezier(0.2, 1.3, 0.3, 1) both; }
+
+.ficha-medalla.is-unlocked[b-u9gryr7lvp] {
+    border: 0;
+    background: radial-gradient(circle at 30% 28%, var(--r-luz, #ffe7b0), var(--r-sombra, #e0902b));
+    color: var(--r-tinta, #5a3208);
+    box-shadow: 0 0 30px var(--r-brillo, rgba(255, 179, 71, 0.6));
+}
+
+.ficha-texto[b-u9gryr7lvp] { flex: 1; min-width: 0; }
+
+.ficha-estado[b-u9gryr7lvp] {
+    margin: 0;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.ficha-estado.is-unlocked[b-u9gryr7lvp] { color: #ffc978; }
+
+.ficha-titulo[b-u9gryr7lvp] {
+    margin: 0.15rem 0 0.25rem;
+    font-family: "Saira Extra Condensed", "Muli", sans-serif;
+    font-size: clamp(1.5rem, 3.4vw, 2rem);
+    font-weight: 700;
+    line-height: 1.05;
+    text-transform: none;
+    color: #fff;
+}
+
+.ficha-desc[b-u9gryr7lvp] { margin: 0; color: rgba(255, 255, 255, 0.84); }
+
+.ficha-fecha[b-u9gryr7lvp] {
+    margin: 0.55rem 0 0;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #ffc978;
+}
+
+/* ---------- Categorias (rareza) ---------- */
+/* Escala de color de menos a mas: plata -> azul -> morado -> oro.
+   --rareza: acento; --r-luz/--r-sombra: degradado de la medalla; --r-tinta: icono; --r-brillo: resplandor. */
+.r-comun[b-u9gryr7lvp] {
+    --rareza: #c3ccd1; --r-luz: #f1f4f5; --r-sombra: #8d9aa1; --r-tinta: #2f3a40; --r-brillo: rgba(205, 216, 222, 0.55);
+    --r-placa-a: #d5dcdf; --r-placa-b: #8f9ca3; --r-placa-t: #263035;
+}
+.r-raro[b-u9gryr7lvp] {
+    --rareza: #5fb3ff; --r-luz: #bfe2ff; --r-sombra: #2f7fd1; --r-tinta: #0b2c52; --r-brillo: rgba(95, 179, 255, 0.65);
+    --r-placa-a: #8cc8ff; --r-placa-b: #2f7fd1; --r-placa-t: #06223f;
+}
+.r-epico[b-u9gryr7lvp] {
+    --rareza: #c283ff; --r-luz: #e6c8ff; --r-sombra: #8a3fd6; --r-tinta: #2c0b52; --r-brillo: rgba(194, 131, 255, 0.7);
+    --r-placa-a: #cf9bff; --r-placa-b: #8a3fd6; --r-placa-t: #230a42;
+}
+.r-legendario[b-u9gryr7lvp] {
+    --rareza: #ffb53d; --r-luz: #fff0b8; --r-sombra: #e8801a; --r-tinta: #5a2c04; --r-brillo: rgba(255, 181, 61, 0.8);
+    --r-placa-a: #ffd36a; --r-placa-b: #e8801a; --r-placa-t: #4a2402;
+}
+/* Frikadas: categoria aparte (no es una rareza), en verde menta. */
+.r-frikada[b-u9gryr7lvp] {
+    --rareza: #4be3b0; --r-luz: #c8ffe9; --r-sombra: #1fa57b; --r-tinta: #053b2a; --r-brillo: rgba(75, 227, 176, 0.65);
+    --r-placa-a: #7df0c8; --r-placa-b: #1fa57b; --r-placa-t: #04301f;
+}
+/* Hyrox: categoria aparte con el amarillo de la competicion. */
+.r-hyrox[b-u9gryr7lvp] {
+    --rareza: #ffe14d; --r-luz: #fff6b0; --r-sombra: #d9a300; --r-tinta: #2a2200; --r-brillo: rgba(255, 225, 77, 0.7);
+    --r-placa-a: #ffe974; --r-placa-b: #d9a300; --r-placa-t: #231c00;
+}
+
+.categoria[b-u9gryr7lvp] {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0.5rem 4px 0.2rem;
+    color: var(--rareza);
+    font-family: "Saira Extra Condensed", "Muli", sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.categoria[b-u9gryr7lvp]::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--rareza), transparent);
+    opacity: 0.55;
+}
+
+.categoria small[b-u9gryr7lvp] {
+    order: 2;
+    padding: 0 0.5rem;
+    border: 1px solid var(--rareza);
+    border-radius: 999px;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+}
+
+.ficha-rareza[b-u9gryr7lvp] {
+    margin-left: 0.6rem;
+    padding: 0.05rem 0.55rem;
+    border: 1px solid var(--rareza);
+    border-radius: 999px;
+    color: var(--rareza);
+    letter-spacing: 0.1em;
+}
+
+/* Insignia NEW: logro recien conseguido */
+.nuevo[b-u9gryr7lvp] {
+    position: absolute;
+    top: -4px;
+    right: 6px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ff5d6c, #ff9a3d);
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    box-shadow: 0 3px 10px rgba(255, 93, 108, 0.55);
+    pointer-events: none;
+    animation: nuevo-pulso-b-u9gryr7lvp 1.3s ease-in-out infinite;
+}
+
+.nuevo i[b-u9gryr7lvp], .nuevo svg[b-u9gryr7lvp] { font-size: 0.6rem; }
+
+.nuevo-ficha[b-u9gryr7lvp] { position: static; margin-left: 0.6rem; font-size: 0.65rem; animation: none; }
+
+@keyframes nuevo-pulso-b-u9gryr7lvp { 0%, 100% { transform: scale(1) rotate(-4deg); } 50% { transform: scale(1.12) rotate(4deg); } }
+
+.ficha-jugadores[b-u9gryr7lvp] {
+    margin: 0.5rem 0 0;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.ficha-jugadores strong[b-u9gryr7lvp] { color: #fff; }
+
+/* Boton para cerrar la hoja (solo en movil) */
+.ficha-cerrar[b-u9gryr7lvp] { display: none; }
+
+.ficha-nav[b-u9gryr7lvp] { display: flex; flex-shrink: 0; align-items: center; gap: 0.6rem; }
+
+.nav[b-u9gryr7lvp] {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.nav:hover[b-u9gryr7lvp] { background: rgba(255, 179, 71, 0.25); border-color: #ffb347; transform: scale(1.08); }
+.nav:focus-visible[b-u9gryr7lvp] { outline: 2px solid #ffb347; outline-offset: 3px; }
+
+.ficha-pos[b-u9gryr7lvp] {
+    min-width: 3.4rem;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+.ficha-pista[b-u9gryr7lvp] { width: 100%; margin: 0; color: rgba(255, 255, 255, 0.65); text-align: center; }
+
+/* ---------- Animaciones ---------- */
+@keyframes llegada-b-u9gryr7lvp { from { opacity: 0; transform: scale(1.4); } to { opacity: 1; transform: none; } }
+@keyframes foco-in-b-u9gryr7lvp { to { opacity: 1; } }
+@keyframes viaje-in-b-u9gryr7lvp { from { opacity: 0; } to { opacity: 1; } }
+@keyframes viaje-out-b-u9gryr7lvp { to { opacity: 0; transform: scale(1.18); } }
+@keyframes fondo-pulso-b-u9gryr7lvp { from { transform: scale(0.85); opacity: 0.7; } to { transform: scale(1.15); opacity: 1; } }
+@keyframes rayo-b-u9gryr7lvp {
+    0%   { transform: rotate(var(--a)) translateX(4vmin) scaleX(0.2); opacity: 0; }
+    14%  { opacity: 1; }
+    100% { transform: rotate(var(--a)) translateX(78vmax) scaleX(3.4); opacity: 0; }
+}
+@keyframes anillo-b-u9gryr7lvp { 0% { transform: scale(0.15); opacity: 0.9; } 100% { transform: scale(5.5); opacity: 0; } }
+@keyframes maleta-b-u9gryr7lvp { from { transform: translateY(-8px) rotate(-6deg); } to { transform: translateY(8px) rotate(6deg); } }
+@keyframes texto-pulso-b-u9gryr7lvp { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+@keyframes destello-b-u9gryr7lvp { 0% { opacity: 0; } 70% { opacity: 1; } 100% { opacity: 0.9; } }
+@keyframes objeto-in-b-u9gryr7lvp { from { opacity: 0; transform: translateY(16px) scale(0.7); } to { opacity: 1; transform: none; } }
+@keyframes ficha-pop-b-u9gryr7lvp { from { opacity: 0; transform: scale(0.5) rotate(-20deg); } to { opacity: 1; transform: none; } }
+@keyframes brillo-b-u9gryr7lvp { 0%, 45% { transform: translateX(-130%); } 100% { transform: translateX(130%); } }
+@keyframes latido-b-u9gryr7lvp {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 34px rgba(255, 179, 71, 0.4); }
+    50%      { transform: translate(-50%, -50%) scale(1.05); box-shadow: 0 0 52px rgba(255, 179, 71, 0.7); }
+}
+
+/* ---------- Efectos de los logros (a pantalla completa) ---------- */
+.efecto[b-u9gryr7lvp] {
+    position: fixed;
+    inset: 0;
+    z-index: 3050;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.p[b-u9gryr7lvp] {
+    position: absolute;
+    left: var(--x);
+    font-size: var(--s);
+    line-height: 1;
+    color: var(--c, #fff);
+    white-space: nowrap;
+    opacity: 0;
+    animation-duration: var(--d);
+    animation-delay: var(--t);
+    animation-fill-mode: both;
+    animation-timing-function: linear;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+}
+
+/* Salto: sale de abajo, sube, cae y rebota varias veces mientras cruza la pantalla */
+.p-salto[b-u9gryr7lvp] {
+    bottom: 2vh;
+    animation-name: salto-b-u9gryr7lvp, giro-b-u9gryr7lvp;
+    animation-timing-function: ease-out, linear;
+}
+
+/* Pop: aparece con un golpe, se mantiene y se apaga */
+.p-pop[b-u9gryr7lvp] {
+    top: var(--y);
+    font-weight: 800;
+    font-family: "Saira Extra Condensed", "Muli", sans-serif;
+    text-shadow: 0 0 18px rgba(255, 200, 120, 0.8);
+    animation-name: pop-b-u9gryr7lvp;
+}
+
+.p-caer[b-u9gryr7lvp] {
+    top: -8%;
+    font-weight: 800;
+    font-family: "Saira Extra Condensed", "Muli", sans-serif;
+    animation-name: caer-b-u9gryr7lvp;
+    animation-timing-function: ease-in;
+}
+
+.p-subir[b-u9gryr7lvp] {
+    bottom: -10%;
+    animation-name: subir-b-u9gryr7lvp;
+    animation-timing-function: ease-out;
+}
+
+/* Sin glifo: confeti (rectangulo) o flash de camara (circulo de luz) */
+.p-vacio[b-u9gryr7lvp] {
+    width: calc(var(--s) * 0.7);
+    height: var(--s);
+    background: var(--c, #fff);
+    border-radius: 2px;
+    font-size: 0;
+}
+
+.p-vacio.p-pop[b-u9gryr7lvp] {
+    top: var(--y);
+    width: var(--s);
+    height: var(--s);
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff 0%, rgba(255, 255, 255, 0.85) 30%, transparent 70%);
+    filter: none;
+    box-shadow: 0 0 60px 30px rgba(255, 255, 255, 0.35);
+    animation-name: flash-b-u9gryr7lvp;
+}
+
+@keyframes salto-b-u9gryr7lvp {
+    0%   { translate: 0 0; opacity: 0; }
+    4%   { opacity: 1; }
+    26%  { translate: calc(var(--dx) * 0.35) calc(var(--h) * -1); animation-timing-function: ease-in; }
+    46%  { translate: calc(var(--dx) * 0.6) 0; }
+    60%  { translate: calc(var(--dx) * 0.75) calc(var(--h) * -0.45); animation-timing-function: ease-in; }
+    73%  { translate: calc(var(--dx) * 0.88) 0; }
+    84%  { translate: calc(var(--dx) * 0.95) calc(var(--h) * -0.18); animation-timing-function: ease-in; opacity: 1; }
+    94%  { translate: var(--dx) 0; opacity: 1; }
+    100% { translate: var(--dx) 0; opacity: 0; }
+}
+
+@keyframes giro-b-u9gryr7lvp { to { rotate: var(--r); } }
+
+@keyframes pop-b-u9gryr7lvp {
+    0%   { opacity: 0; scale: 0.2; rotate: var(--r); }
+    14%  { opacity: 1; scale: 1.35; }
+    24%  { scale: 1; }
+    78%  { opacity: 1; scale: 1.04; }
+    100% { opacity: 0; scale: 0.9; translate: 0 -2vh; }
+}
+
+@keyframes caer-b-u9gryr7lvp {
+    0%   { opacity: 0; translate: 0 0; rotate: 0deg; }
+    10%  { opacity: 0.95; }
+    85%  { opacity: 0.95; }
+    100% { opacity: 0; translate: var(--dx) 112vh; rotate: var(--r); }
+}
+
+@keyframes subir-b-u9gryr7lvp {
+    0%   { opacity: 0; translate: 0 0; scale: 0.6; }
+    12%  { opacity: 1; scale: 1; }
+    50%  { translate: calc(var(--dx) * 0.4) -55vh; }
+    85%  { opacity: 1; }
+    100% { opacity: 0; translate: var(--dx) -112vh; scale: 1.15; }
+}
+
+@keyframes flash-b-u9gryr7lvp {
+    0%   { opacity: 0; scale: 0.2; }
+    12%  { opacity: 1; scale: 1.4; }
+    100% { opacity: 0; scale: 2.2; }
+}
+
+/* ---------- Movil y pantallas tactiles ----------
+   Sin efectos caros de GPU (blur, mix-blend-mode, 3D, backdrop-filter) que en el movil parpadean, y la ficha de
+   detalle pasa a ser una hoja fija en la parte baja de la pantalla para leerla sin hacer scroll. */
+@media (max-width: 767.98px), (hover: none) and (pointer: coarse) {
+    .objetos[b-u9gryr7lvp] { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0.9rem; }
+    .medalla[b-u9gryr7lvp] { width: 60px; height: 60px; font-size: 1.4rem; }
+    .interior[b-u9gryr7lvp] { min-height: 0; }
+    .abrir[b-u9gryr7lvp] { padding: 0.7rem 1.1rem; font-size: 0.9rem; }
+    .close span[b-u9gryr7lvp] { display: none; }
+    .close[b-u9gryr7lvp] { width: 44px; padding: 0; justify-content: center; }
+
+    /* Sala simple: sin suelo en perspectiva ni foco desenfocado */
+    .sala-suelo[b-u9gryr7lvp] { display: none; }
+    .sala-foco[b-u9gryr7lvp] { filter: none; }
+
+    /* Vitrina plana: las puertas se deslizan en lugar de girar en 3D */
+    .vitrina[b-u9gryr7lvp] { perspective: none; }
+    .marco[b-u9gryr7lvp], .puertas[b-u9gryr7lvp] { transform-style: flat; }
+    .puerta[b-u9gryr7lvp] { transition: transform 1.2s cubic-bezier(0.55, 0.05, 0.2, 1), opacity 0.8s ease 0.5s; }
+    .is-open .puerta-izq[b-u9gryr7lvp] { transform: translateX(-104%); opacity: 0; }
+    .is-open .puerta-der[b-u9gryr7lvp] { transform: translateX(104%); opacity: 0; }
+    .is-closed .puerta[b-u9gryr7lvp]::after { display: none; }
+    .luz[b-u9gryr7lvp] { mix-blend-mode: normal; }
+
+    /* Objetos: se atenuan con opacity (barato) en vez de con filter */
+    .objeto[b-u9gryr7lvp] { filter: none; opacity: 0.4; transition: opacity 1.1s ease 0.6s, transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1); }
+    .is-open .objeto[b-u9gryr7lvp] { opacity: 1; }
+
+    .abrir[b-u9gryr7lvp] { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(22, 13, 5, 0.94); }
+
+    /* Viaje y efectos: menos elementos y sin sombras proyectadas */
+    .rayo:nth-child(n+26)[b-u9gryr7lvp] { display: none; }
+    .viaje-icono[b-u9gryr7lvp] { filter: none; }
+    .p[b-u9gryr7lvp] { filter: none; }
+    .p:nth-child(n+19)[b-u9gryr7lvp] { display: none; }
+    .p-vacio.p-pop[b-u9gryr7lvp] { box-shadow: 0 0 22px 8px rgba(255, 255, 255, 0.3); }
+
+    /* Hoja de detalle: fija abajo, oculta hasta elegir un logro */
+    .escena.ficha-abierta[b-u9gryr7lvp] { padding-bottom: 15rem; }
+
+    .ficha[b-u9gryr7lvp] {
+        position: fixed;
+        left: 0.6rem;
+        right: 0.6rem;
+        bottom: calc(0.6rem + env(safe-area-inset-bottom, 0px));
+        z-index: 6;
+        max-height: 55vh;
+        max-height: 55dvh;
+        margin: 0;
+        padding: 1rem 1rem 0.9rem;
+        overflow-y: auto;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 0.7rem 0.9rem;
+        border-color: rgba(255, 214, 150, 0.4);
+        background: linear-gradient(160deg, #2e2012, #1a1109);
+        box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.65);
+        transform: translateY(calc(100% + 1.5rem));
+        visibility: hidden;
+        transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1), visibility 0s linear 0.35s;
+    }
+
+    .ficha.is-abierta[b-u9gryr7lvp] {
+        transform: none;
+        visibility: visible;
+        transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1), visibility 0s;
+    }
+
+    .ficha-medalla[b-u9gryr7lvp] { width: 64px; height: 64px; font-size: 1.6rem; }
+    .ficha-texto[b-u9gryr7lvp] { flex: 1 1 0; min-width: 0; padding-right: 2rem; text-align: left; }
+    .ficha-titulo[b-u9gryr7lvp] { font-size: 1.45rem; }
+    .ficha-nav[b-u9gryr7lvp] { flex-basis: 100%; justify-content: center; }
+
+    .ficha-cerrar[b-u9gryr7lvp] {
+        position: absolute;
+        top: 0.55rem;
+        right: 0.55rem;
+        z-index: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        cursor: pointer;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nuevo[b-u9gryr7lvp] { animation: none; }
+    .abrir[b-u9gryr7lvp], .is-open .peana[b-u9gryr7lvp], .is-closed .puerta[b-u9gryr7lvp]::after, .ficha-medalla > span[b-u9gryr7lvp] { animation: none; }
+    /* Sin movimiento: no hay viaje, se va directo a la sala */
+    .viaje[b-u9gryr7lvp] { display: none; }
+    .efecto[b-u9gryr7lvp] { display: none; }
+    .escena[b-u9gryr7lvp] { opacity: 1; animation: none; }
+    .sala-foco[b-u9gryr7lvp] { opacity: 1; animation: none; }
+    .puerta[b-u9gryr7lvp], .objeto[b-u9gryr7lvp], .luz[b-u9gryr7lvp], .progress-fill[b-u9gryr7lvp], .close[b-u9gryr7lvp], .nav[b-u9gryr7lvp] { transition: none; }
+}
+
+/* ---------- Logros con foto: marco de polaroid (forma distinta a la medalla redonda) ---------- */
+.objeto.con-foto .medalla[b-u9gryr7lvp] {
+    position: relative;
+    width: 62px;
+    height: 78px;
+    padding: 5px 5px 16px;
+    border: 0;
+    border-radius: 4px;
+    background: linear-gradient(#3a3834, #26241f);
+    color: rgba(255, 255, 255, 0.45);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.12);
+    rotate: -5deg;
+    transition: box-shadow 0.3s ease, rotate 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.objeto.con-foto.is-unlocked .medalla[b-u9gryr7lvp] {
+    background: linear-gradient(#fdf6e6, #e9dcc0);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.5), 0 0 22px var(--r-brillo, rgba(255, 179, 71, 0.6));
+}
+
+.objeto.con-foto.is-unlocked:hover .medalla[b-u9gryr7lvp] { rotate: -1deg; }
+.objeto.con-foto.is-selected .medalla[b-u9gryr7lvp] { rotate: 2deg; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4), 0 5px 12px rgba(0, 0, 0, 0.5), 0 0 34px var(--r-brillo, rgba(255, 214, 150, 0.95)); }
+
+/* El hueco de la foto: la miniatura si esta desbloqueado, o el candado sobre fondo oscuro */
+.objeto.con-foto .medalla-icono[b-u9gryr7lvp] { flex: 1; align-self: stretch; border-radius: 2px; background: #15130f; font-size: 1.4rem; }
+.medalla-foto[b-u9gryr7lvp], .ficha-foto[b-u9gryr7lvp] { display: block; width: 100%; height: 100%; border-radius: 2px; object-fit: cover; object-position: 50% 28%; }
+
+/* La polaroid gira y sobresale: se deja aire para que no pise la placa con el titulo */
+.objeto.con-foto .peana[b-u9gryr7lvp] { padding-bottom: 18px; }
+.objeto.con-foto .placa[b-u9gryr7lvp] { position: relative; z-index: 1; margin-top: 0.25rem; }
+
+/* Insignia de camara: avisa de que el logro tiene foto */
+.insignia-foto[b-u9gryr7lvp] {
+    position: absolute;
+    right: -9px;
+    bottom: -9px;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border: 2px solid #1b1409;
+    border-radius: 50%;
+    background: var(--rareza, #ffb347);
+    color: #1b1409;
+    font-size: 0.68rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.ficha-medalla.con-foto[b-u9gryr7lvp] {
+    position: relative;
+    width: 70px;
+    height: 88px;
+    padding: 5px 5px 17px;
+    border: 0;
+    border-radius: 4px;
+    background: linear-gradient(#3a3834, #26241f);
+    rotate: -5deg;
+}
+
+.ficha-medalla.con-foto.is-unlocked[b-u9gryr7lvp] {
+    background: linear-gradient(#fdf6e6, #e9dcc0);
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.5), 0 0 26px var(--r-brillo, rgba(255, 179, 71, 0.6));
+}
+
+.ficha-medalla.con-foto > span:not(.insignia-foto)[b-u9gryr7lvp] { flex: 1; align-self: stretch; border-radius: 2px; background: #15130f; align-items: center; justify-content: center; }
+
+.ver-foto[b-u9gryr7lvp] {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0.2rem 0 0.5rem;
+    padding: 0.3rem 0.85rem;
+    border: 1px solid var(--rareza, #ffb347);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--rareza, #ffd27a);
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+.ver-foto:hover[b-u9gryr7lvp] { background: rgba(255, 255, 255, 0.18); }
+.ver-foto:focus-visible[b-u9gryr7lvp] { outline: 2px solid #ffb347; outline-offset: 2px; }
+
+/* ---------- La foto del logro: una camara instantanea imprime la polaroid junto a la descripcion ----------
+   Secuencia (s): 0.1 cae la camara (con su boton Volver integrado) · 0.9 flash · 1.1 empieza a imprimir (a tirones, hasta 3.1)
+   · 1.15 la foto se revela · 3.1 se escribe el texto · 3.3 la cinta · 3.9 el sello · 4.4 el brillo.
+   Al pulsar en cualquier sitio todo esto se acelera (acelerar.js); solo el boton Volver cierra. */
+.foto-fondo[b-u9gryr7lvp] {
+    position: fixed;
+    inset: 0;
+    z-index: 3040;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    overflow: hidden auto;
+    background: radial-gradient(ellipse at 50% 40%, rgba(46, 28, 9, 0.86), rgba(0, 0, 0, 0.95));
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    cursor: pointer;
+    animation: foto-fondo-in-b-u9gryr7lvp 0.25s ease both;
+}
+
+/* Flash de camara a pantalla completa */
+.foto-flash[b-u9gryr7lvp] {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: #fff;
+    opacity: 0;
+    pointer-events: none;
+    animation: foto-flash-b-u9gryr7lvp 0.6s ease-out 0.9s both;
+}
+
+/* Camara + foto: se centran juntas; con margin auto no se corta la parte de arriba si no cabe */
+.imprimir[b-u9gryr7lvp] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-block: auto;
+    cursor: default;
+}
+
+/* La camara (con su boton Volver integrado en el cuerpo): cae desde arriba y rebota */
+.camara-caja[b-u9gryr7lvp] {
+    position: relative;
+    z-index: 2;
+    width: min(62vw, 16rem);
+    margin-top: 0.4rem;
+    container-type: inline-size;
+    transform-origin: 50% 100%;
+    animation: camara-in-b-u9gryr7lvp 0.8s cubic-bezier(0.2, 0.9, 0.3, 1) 0.1s both;
+}
+
+.camara[b-u9gryr7lvp] {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.6));
+    animation: camara-vibra-b-u9gryr7lvp 0.14s linear 1.1s 14 both;
+}
+
+.camara-bulbo[b-u9gryr7lvp] { fill: #fff6c9; animation: bulbo-b-u9gryr7lvp 0.8s ease-out 0.9s both; }
+
+/* Boton de volver: va en la banda negra del cuerpo de la camara (como su disparador); sus medidas siguen a las del dibujo (viewBox 220x170) */
+.camara-volver[b-u9gryr7lvp] {
+    appearance: none;
+    position: absolute;
+    left: 24.5%;
+    top: 22.4%;
+    width: 51%;
+    height: 16.5%;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4em;
+    min-height: 28px;
+    padding: 0;
+    border: 2px solid #f4d9a8;
+    border-radius: 999px;
+    background: linear-gradient(#ee4b51, #c42a30);
+    color: #fff;
+    font: inherit;
+    font-size: max(0.78rem, 6.4cqw);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 2px 0 #7d1a1e, inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    transition: filter 0.2s ease, translate 0.12s ease, box-shadow 0.12s ease;
+}
+.camara-volver:hover[b-u9gryr7lvp] { filter: brightness(1.12); }
+.camara-volver:active[b-u9gryr7lvp] { translate: 0 2px; box-shadow: 0 0 0 #7d1a1e, inset 0 1px 0 rgba(255, 255, 255, 0.4); }
+.camara-volver:focus-visible[b-u9gryr7lvp] { outline: 3px solid #ffd27a; outline-offset: 3px; }
+
+/* La ranura: la foto sale por debajo de la camara; todo lo que queda por encima de la ranura se recorta */
+.salida[b-u9gryr7lvp] {
+    position: relative;
+    z-index: 1;
+    margin-top: -0.55rem;
+    clip-path: inset(0 -3rem -3rem -3rem);
+}
+
+.polaroid[b-u9gryr7lvp] {
+    position: relative;
+    margin: 0;
+    padding: 0.9rem 0.9rem 0;
+    max-width: min(90vw, 25rem);
+    border-radius: 4px;
+    background: linear-gradient(#fdf8ec, #f3e9d2);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(0, 0, 0, 0.08), 0 0 70px var(--r-brillo, rgba(255, 179, 71, 0.6));
+    cursor: default;
+    transform-origin: 50% 0;
+    /* 7 tirones: la impresora saca la foto a golpes, no de corrido; despues se mece colgada de arriba */
+    animation: imprimir-b-u9gryr7lvp 2s steps(7, end) 1.1s both, balanceo-b-u9gryr7lvp 5.5s ease-in-out 3.2s infinite alternate;
+}
+
+/* Dos trozos de cinta que pegan la foto cuando ya ha salido */
+.cinta[b-u9gryr7lvp] {
+    position: absolute;
+    top: -0.65rem;
+    width: 4.4rem;
+    height: 1.5rem;
+    background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.28) 0 4px, transparent 4px 8px), var(--rareza, #ffd27a);
+    opacity: 0.88;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    animation: cinta-in-b-u9gryr7lvp 0.3s cubic-bezier(0.2, 1.4, 0.3, 1) 3.3s both;
+}
+.cinta-izq[b-u9gryr7lvp] { left: -1.5rem; rotate: -36deg; }
+.cinta-der[b-u9gryr7lvp] { right: -1.5rem; rotate: 36deg; }
+
+.polaroid-marco[b-u9gryr7lvp] { position: relative; overflow: hidden; display: flex; justify-content: center; background: #15130f; }
+
+/* La foto se revela mientras sale: empieza lavada, borrosa y en sepia, como una polaroid recien impresa */
+.polaroid-img[b-u9gryr7lvp] {
+    display: block;
+    max-width: min(78vw, 22rem);
+    /* Deja sitio para la camara, el texto y el boton aunque la ventana sea baja */
+    max-height: max(12rem, calc(100dvh - 22rem));
+    width: auto;
+    height: auto;
+    animation: revelar-b-u9gryr7lvp 2.6s ease-out 1.15s both;
+}
+
+.polaroid-brillo[b-u9gryr7lvp] {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
+    transform: translateX(-130%);
+    pointer-events: none;
+    animation: brillo-foto-b-u9gryr7lvp 1.2s ease 4.4s both;
+}
+
+.polaroid-icono[b-u9gryr7lvp] {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+    display: grid;
+    place-items: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    border-radius: 50%;
+    background: var(--r-sombra, #e0902b);
+    color: var(--r-luz, #fff0b8);
+    font-size: 1rem;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+    animation: sello-b-u9gryr7lvp 0.45s cubic-bezier(0.2, 1.4, 0.3, 1) 3.9s both;
+}
+
+.polaroid-pie[b-u9gryr7lvp] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.9rem 0.4rem 1.1rem;
+    text-align: center;
+    color: #3a2a14;
+    /* Sin animacion propia: el titulo y el hueco del texto salen impresos con la foto, asi se leen durante toda la secuencia */
+}
+
+.polaroid-titulo[b-u9gryr7lvp] {
+    font-family: "Saira Extra Condensed", "Muli", sans-serif;
+    font-size: 1.55rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #2a1c0a;
+}
+
+/* La descripcion va a mano, como escrita en el margen de la polaroid */
+.polaroid-texto[b-u9gryr7lvp] {
+    display: block;
+    min-height: 2.7em;
+    font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", "Marker Felt", cursive;
+    font-size: 1.05rem;
+    line-height: 1.35;
+    color: #4a3820;
+}
+
+/* Maquina de escribir: cada letra aparece una tras otra cuando la foto ya casi ha salido */
+.palabra[b-u9gryr7lvp] { display: inline-block; margin-right: 0.28em; }
+.letra[b-u9gryr7lvp] { display: inline-block; opacity: 0; animation: tecla-b-u9gryr7lvp 0.12s ease-out calc(3.1s + var(--i) * 28ms) both; }
+@keyframes tecla-b-u9gryr7lvp { from { opacity: 0; transform: translateY(4px) rotate(-3deg); } to { opacity: 1; transform: none; } }
+
+.polaroid-fecha[b-u9gryr7lvp] { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #8a7350; }
+
+@keyframes foto-fondo-in-b-u9gryr7lvp { from { opacity: 0; } to { opacity: 1; } }
+@keyframes foto-flash-b-u9gryr7lvp { 0% { opacity: 0; } 10% { opacity: 0.95; } 100% { opacity: 0; } }
+
+@keyframes camara-in-b-u9gryr7lvp {
+    0%   { transform: translateY(-60vh) rotate(-14deg) scale(0.8); opacity: 0; }
+    30%  { opacity: 1; }
+    62%  { transform: translateY(1rem) rotate(3deg) scale(1.04); }
+    82%  { transform: translateY(-0.3rem) rotate(-1deg); }
+    100% { transform: none; opacity: 1; }
+}
+
+/* Vibra con cada tiron de la impresora */
+@keyframes camara-vibra-b-u9gryr7lvp {
+    0%, 100% { translate: 0 0; rotate: 0deg; }
+    25% { translate: -1.5px 0; rotate: -0.5deg; }
+    75% { translate: 1.5px 1px; rotate: 0.5deg; }
+}
+
+/* Destello del flash de la camara */
+@keyframes bulbo-b-u9gryr7lvp {
+    0%   { filter: brightness(1); }
+    12%  { filter: brightness(3) drop-shadow(0 0 14px #fff) drop-shadow(0 0 30px #fff3b0); }
+    100% { filter: brightness(1); }
+}
+
+/* La foto sale por la ranura: arranca por encima (oculta) y baja de golpe en 7 tirones */
+@keyframes imprimir-b-u9gryr7lvp {
+    /* Sin sombra al empezar: si no, la sombra de la foto (aun oculta) se veria bajo la camara */
+    from { transform: translateY(-101%); box-shadow: 0 0 0 rgba(0, 0, 0, 0); }
+    to   { transform: translateY(0); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(0, 0, 0, 0.08), 0 0 70px var(--r-brillo, rgba(255, 179, 71, 0.6)); }
+}
+
+@keyframes balanceo-b-u9gryr7lvp { from { rotate: -1.6deg; } to { rotate: 1.4deg; } }
+
+@keyframes revelar-b-u9gryr7lvp {
+    0%   { filter: grayscale(1) sepia(0.85) brightness(2.4) contrast(0.45) blur(16px); opacity: 0.25; }
+    45%  { filter: grayscale(0.6) sepia(0.5) brightness(1.5) contrast(0.8) blur(6px); opacity: 1; }
+    100% { filter: none; opacity: 1; }
+}
+
+@keyframes brillo-foto-b-u9gryr7lvp { to { transform: translateX(130%); } }
+@keyframes sello-b-u9gryr7lvp { from { transform: scale(0) rotate(-120deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes cinta-in-b-u9gryr7lvp { from { transform: scale(0.2); opacity: 0; } to { transform: none; opacity: 0.88; } }
+
+@media (max-width: 767.98px), (hover: none) and (pointer: coarse) {
+    .objeto.con-foto .medalla[b-u9gryr7lvp] { width: 54px; height: 68px; padding: 4px 4px 14px; }
+    .ficha-medalla.con-foto[b-u9gryr7lvp] { width: 58px; height: 74px; padding: 4px 4px 14px; }
+    .foto-fondo[b-u9gryr7lvp] { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(8, 5, 2, 0.95); }
+    .camara-caja[b-u9gryr7lvp] { width: min(60vw, 12rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .foto-fondo[b-u9gryr7lvp], .foto-flash[b-u9gryr7lvp], .camara-caja[b-u9gryr7lvp], .camara[b-u9gryr7lvp], .camara-bulbo[b-u9gryr7lvp], .polaroid[b-u9gryr7lvp], .cinta[b-u9gryr7lvp], .polaroid-img[b-u9gryr7lvp], .polaroid-brillo[b-u9gryr7lvp], .polaroid-icono[b-u9gryr7lvp] { animation: none; }
+    .foto-flash[b-u9gryr7lvp] { display: none; }
+    .letra[b-u9gryr7lvp] { animation: none; opacity: 1; }
+}
+/* _content/Marina/MarinaPage.razor.rz.scp.css */
+/* Portada de /Marina: fondo desenfocado, retrato, galeria (SD.PhotoWall) y barra de accesos. */
+
+.marina[b-o1l7kgpktu] {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    overflow: hidden;
+    background: #0c120d;
+    color: var(--cv-ink, #fff);
+    font-family: "Muli", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Fondo: la foto principal ampliada y desenfocada, a la deriva */
+.marina-bg[b-o1l7kgpktu] {
+    position: absolute;
+    inset: -6%;
+    background-size: cover;
+    background-position: center 35%;
+    filter: blur(34px) brightness(0.6) saturate(1.5);
+    transform: scale(1.08);
+    animation: bg-drift-b-o1l7kgpktu 30s ease-in-out infinite alternate;
+}
+
+.marina[b-o1l7kgpktu]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 30%, transparent 30%, rgba(0, 0, 0, 0.55) 100%);
+    pointer-events: none;
+}
+
+/* Brillos dorados que suben */
+.marina-brillos[b-o1l7kgpktu] { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+
+.brillo[b-o1l7kgpktu] {
+    position: absolute;
+    left: var(--x);
+    bottom: -4%;
+    width: var(--s);
+    height: var(--s);
+    border-radius: 50%;
+    background: #ffd27a;
+    box-shadow: 0 0 10px 2px rgba(255, 210, 122, 0.7);
+    opacity: 0;
+    animation: brillo-sube-b-o1l7kgpktu var(--d) linear var(--t) infinite;
+}
+
+/* ---------- Contenido: se desplaza dentro de la pagina fija ---------- */
+.marina-scroll[b-o1l7kgpktu] {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    overflow-y: auto;
+    padding: 2.5rem 1.4rem 6.5rem;
+    scroll-behavior: smooth;
+}
+
+.marina-retrato[b-o1l7kgpktu] {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 3;
+    width: min(40vw, 12rem);
+    margin: 0;
+    padding: 0.4rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffd27a, #ff7a9c);
+    box-shadow: 0 0 0 6px rgba(12, 18, 13, 0.55), 0 0 50px rgba(255, 190, 110, 0.55);
+    translate: -50% -50%;
+    pointer-events: none;
+    opacity: 0;
+    animation: pop-in-b-o1l7kgpktu 1s cubic-bezier(0.2, 1.2, 0.3, 1) 0.3s forwards, latido-b-o1l7kgpktu 5s ease-in-out 1.4s infinite;
+}
+
+.marina-retrato img[b-o1l7kgpktu] {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.marina-galeria[b-o1l7kgpktu] {
+    position: relative;
+    max-width: 70rem;
+    margin: 0 auto;
+}
+
+/* ---------- Barra inferior ---------- */
+.marina-acciones[b-o1l7kgpktu] {
+    position: absolute;
+    left: 1.4rem;
+    right: 1.4rem;
+    bottom: 1.2rem;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    pointer-events: none;
+}
+
+.marina-acciones > button[b-o1l7kgpktu],
+.marina-acciones[b-o1l7kgpktu]  .btn-cv { pointer-events: auto; }
+
+.marina-acciones[b-o1l7kgpktu]  .btn-cv {
+    background: rgba(20, 14, 8, 0.8);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+/* ---------- Animaciones ---------- */
+@keyframes bg-drift-b-o1l7kgpktu { from { transform: scale(1.08) translateX(-1.5%); } to { transform: scale(1.14) translateX(1.5%); } }
+@keyframes fade-up-b-o1l7kgpktu { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes pop-in-b-o1l7kgpktu { from { opacity: 0; transform: scale(0.7); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes latido-b-o1l7kgpktu { 0%, 100% { box-shadow: 0 0 40px rgba(255, 190, 110, 0.45); } 50% { box-shadow: 0 0 70px rgba(255, 122, 156, 0.7); } }
+@keyframes brillo-sube-b-o1l7kgpktu {
+    0% { opacity: 0; transform: translateY(0); }
+    12% { opacity: 0.9; }
+    85% { opacity: 0.7; }
+    100% { opacity: 0; transform: translateY(-110vh); }
+}
+
+/* ---------- Movil ---------- */
+@media (max-width: 767.98px) {
+    .marina-acciones[b-o1l7kgpktu] { left: 0.6rem; right: 0.6rem; gap: 0.3rem; flex-wrap: wrap; justify-content: center; }
+    .marina-scroll[b-o1l7kgpktu] { padding-bottom: 8rem; }
+    .marina-bg[b-o1l7kgpktu] { filter: blur(22px) brightness(0.6) saturate(1.4); animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marina-bg[b-o1l7kgpktu], .brillo[b-o1l7kgpktu], .marina-retrato[b-o1l7kgpktu] { animation: none; }
+    .brillo[b-o1l7kgpktu] { display: none; }
+    .marina-retrato[b-o1l7kgpktu] { opacity: 1; animation: none; }
+}
+/* _content/Marina/Planes/PlanesPanel.razor.rz.scp.css */
+/* Planes pendientes: bolsa de tela y galleta de la suerte. Fondo granate con farolillos y oro. */
+
+.overlay[b-nk09nfwom2] {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(0.8rem, 3vh, 2rem) 0.8rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background:
+        radial-gradient(ellipse at 50% 30%, rgba(255, 190, 90, 0.16) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 0%, #4a0f16 0%, #230509 60%, #110204 100%);
+    outline: none;
+    color: #fff;
+    font-family: "Muli", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    animation: entrar-b-nk09nfwom2 0.5s ease both;
+}
+
+/* ---------- Farolillos de fondo ---------- */
+.fondo[b-nk09nfwom2] { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+
+.farol[b-nk09nfwom2] {
+    position: absolute;
+    left: var(--x);
+    top: 0;
+    width: var(--s);
+    height: calc(var(--s) * 1.25);
+    border-radius: 45% 45% 40% 40%;
+    background: radial-gradient(circle at 40% 30%, #ff8a5c 0%, #d4252c 55%, #7d0d14 100%);
+    box-shadow: 0 0 1.2rem rgba(255, 120, 70, 0.55);
+    transform-origin: 50% calc(var(--y) * -1);
+    translate: 0 var(--y);
+    opacity: 0.8;
+    animation: mecer-b-nk09nfwom2 var(--d) ease-in-out var(--t) infinite alternate;
+}
+
+.farol[b-nk09nfwom2]::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    width: 1px;
+    height: var(--y);
+    background: rgba(255, 210, 140, 0.45);
+}
+
+.farol[b-nk09nfwom2]::after {
+    content: "";
+    position: absolute;
+    left: 25%;
+    right: 25%;
+    top: -0.12rem;
+    height: 0.2rem;
+    border-radius: 2px;
+    background: #f5c15d;
+}
+
+/* ---------- Escena ---------- */
+.escena[b-nk09nfwom2] { position: relative; width: min(100%, 34rem); }
+
+.head[b-nk09nfwom2] { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 0.6rem; }
+
+.head-title[b-nk09nfwom2] {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    font-family: "Saira Extra Condensed", "Muli", sans-serif;
+    font-size: clamp(1.8rem, 6vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #ffe3a3;
+}
+
+.head-icono[b-nk09nfwom2] { color: #f5c15d; filter: drop-shadow(0 0 8px rgba(245, 193, 93, 0.7)); }
+.head-count[b-nk09nfwom2] { margin: 0.1rem 0 0; color: rgba(255, 255, 255, 0.65); font-size: 0.9rem; }
+.head-count strong[b-nk09nfwom2] { color: #ffd27a; }
+
+.close[b-nk09nfwom2] {
+    appearance: none;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    height: 44px;
+    padding: 0 1.1rem;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.close:hover[b-nk09nfwom2] { background: rgba(255, 255, 255, 0.18); }
+.close:focus-visible[b-nk09nfwom2], .btn:focus-visible[b-nk09nfwom2], .bolsa:focus-visible[b-nk09nfwom2], .ficha:focus-visible[b-nk09nfwom2] { outline: 2px solid #ffd27a; outline-offset: 3px; }
+
+/* ---------- Zona: galleta arriba, bolsa abajo ---------- */
+.zona[b-nk09nfwom2] { position: relative; display: flex; flex-direction: column; align-items: center; }
+
+.escenario[b-nk09nfwom2] {
+    position: relative;
+    width: 100%;
+    height: clamp(20rem, 46vh, 22rem);
+}
+
+/* ---------- La bolsa ---------- */
+.bolsa[b-nk09nfwom2] {
+    appearance: none;
+    position: relative;
+    width: clamp(9rem, 34vw, 11.5rem);
+    margin-top: -1.2rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    transform-origin: 50% 100%;
+    -webkit-tap-highlight-color: transparent;
+    animation: respirar-b-nk09nfwom2 3.6s ease-in-out infinite;
+}
+
+.bolsa:disabled[b-nk09nfwom2] { cursor: default; }
+.bolsa-svg[b-nk09nfwom2] { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.5)); transition: filter 0.3s ease; }
+.bolsa:not(:disabled):hover .bolsa-svg[b-nk09nfwom2] { filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 18px rgba(255, 190, 90, 0.65)); }
+
+.bolsa-sombra[b-nk09nfwom2] {
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    bottom: -0.5rem;
+    height: 0.9rem;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.45);
+    filter: blur(6px);
+    z-index: -1;
+}
+
+.bolsa.is-cayendo[b-nk09nfwom2] { animation: caer-b-nk09nfwom2 1.2s cubic-bezier(0.3, 0.1, 0.4, 1) both; }
+.fase-agitando .bolsa[b-nk09nfwom2] { animation: agitar-b-nk09nfwom2 1.3s ease-in-out both; }
+.bolsa-cuerda[b-nk09nfwom2] { fill: none; stroke: #c1272d; stroke-width: 6; stroke-linecap: round; }
+.bolsa-cola[b-nk09nfwom2] { stroke-width: 4; }
+.bolsa-nudo[b-nk09nfwom2] { fill: #d9363c; stroke: #8f1a1f; stroke-width: 2; }
+.bolsa-parche[b-nk09nfwom2] { fill: #c1272d; stroke: #f5c15d; stroke-width: 3; }
+.bolsa-parche-borde[b-nk09nfwom2] { fill: none; stroke: rgba(245, 193, 93, 0.6); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.bolsa-signo[b-nk09nfwom2] { fill: #ffe3a3; font-family: "Saira Extra Condensed", "Muli", sans-serif; font-size: 40px; font-weight: 700; }
+.bolsa-puntadas[b-nk09nfwom2] { fill: none; stroke: rgba(255, 235, 190, 0.55); stroke-width: 2; stroke-dasharray: 6 5; stroke-linecap: round; }
+
+/* ---------- La galleta ---------- */
+.galleta[b-nk09nfwom2] {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: min(78%, 16.5rem);
+    margin-left: calc(min(78%, 16.5rem) / -2);
+    transform-origin: 50% 70%;
+    animation: salir-b-nk09nfwom2 1.1s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+.galleta-svg[b-nk09nfwom2] { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.4)); }
+.galleta-sombra[b-nk09nfwom2] { fill: rgba(0, 0, 0, 0.35); }
+.galleta-brillo[b-nk09nfwom2] { fill: none; stroke: rgba(255, 255, 255, 0.5); stroke-width: 4; stroke-linecap: round; }
+
+.mitad[b-nk09nfwom2] { transform-origin: 120px 120px; transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+.fase-abierta .izq[b-nk09nfwom2] { transform: translate(-34px, 8px) rotate(-20deg); }
+.fase-abierta .der[b-nk09nfwom2] { transform: translate(34px, 8px) rotate(20deg); }
+
+/* Chispas al partirse */
+.chispas[b-nk09nfwom2] { position: absolute; left: 50%; top: 52%; width: 0; height: 0; pointer-events: none; }
+.chispa[b-nk09nfwom2] { position: absolute; left: -0.2rem; top: -0.2rem; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: #ffe3a3; box-shadow: 0 0 8px #f5c15d; opacity: 0; }
+.fase-abierta .chispa[b-nk09nfwom2] { animation: chispa-b-nk09nfwom2 1s ease-out var(--d) both; }
+
+/* ---------- El papel ---------- */
+.papel[b-nk09nfwom2] {
+    position: absolute;
+    left: 50%;
+    top: 56%;
+    z-index: 2;
+    box-sizing: border-box;
+    width: min(92vw, 25rem);
+    margin-left: calc(min(92vw, 25rem) / -2);
+    padding: 1.1rem 1.4rem 1.2rem;
+    border-radius: 6px;
+    background:
+        linear-gradient(90deg, rgba(193, 39, 45, 0.9) 0 0.45rem, transparent 0.45rem calc(100% - 0.45rem), rgba(193, 39, 45, 0.9) calc(100% - 0.45rem)),
+        linear-gradient(#fdf3d9, #f4e2b4);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+    color: #3a2410;
+    text-align: center;
+    transform-origin: 50% 0;
+    animation: desplegar-b-nk09nfwom2 0.8s cubic-bezier(0.2, 0.9, 0.3, 1) 0.35s both;
+}
+
+.papel-sello[b-nk09nfwom2] { margin: 0 0 0.3rem; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.3em; text-transform: uppercase; color: #a3262b; }
+.papel-icono[b-nk09nfwom2] { display: block; margin-bottom: 0.2rem; font-size: 1.9rem; color: #c1272d; }
+.papel-titulo[b-nk09nfwom2] { margin: 0 0 0.35rem; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.25rem, 4.5vw, 1.6rem); line-height: 1.2; }
+.papel-texto[b-nk09nfwom2] { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 1rem; font-style: italic; line-height: 1.45; color: #5a3d20; }
+.papel-categoria[b-nk09nfwom2] { display: inline-block; margin-top: 0.7rem; padding: 0.1rem 0.7rem; border: 1px solid #c1272d; border-radius: 999px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #a3262b; }
+
+/* Al releer un plan ya sacado no se repite la animacion */
+.is-estatica .galleta[b-nk09nfwom2], .is-estatica .papel[b-nk09nfwom2], .is-estatica .chispa[b-nk09nfwom2] { animation: none; }
+.is-estatica .mitad[b-nk09nfwom2] { transition: none; }
+
+/* ---------- Mensaje y acciones ---------- */
+.mensaje[b-nk09nfwom2] { min-height: 1.4em; margin: 1.1rem 0 0.7rem; text-align: center; font-size: 0.95rem; color: rgba(255, 255, 255, 0.8); }
+.acciones[b-nk09nfwom2] { display: flex; justify-content: center; min-height: 44px; }
+
+.btn[b-nk09nfwom2] {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 1.3rem;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.btn:hover:not(:disabled)[b-nk09nfwom2] { transform: translateY(-1px); background: rgba(255, 255, 255, 0.2); }
+.btn:disabled[b-nk09nfwom2] { opacity: 0.45; cursor: default; }
+.btn-principal[b-nk09nfwom2] { border-color: #f5c15d; background: #b8232a; }
+.btn-principal:hover:not(:disabled)[b-nk09nfwom2] { background: #d12d34; }
+
+/* ---------- Historial ---------- */
+.historial[b-nk09nfwom2] { margin-top: 1.2rem; padding-top: 0.9rem; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.historial-titulo[b-nk09nfwom2] { margin: 0 0 0.6rem; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255, 227, 163, 0.75); }
+.fichas[b-nk09nfwom2] { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0; padding: 0; list-style: none; }
+
+.ficha[b-nk09nfwom2] {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid rgba(245, 193, 93, 0.35);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffe9bd;
+    font: inherit;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.ficha:hover:not(:disabled)[b-nk09nfwom2] { background: rgba(245, 193, 93, 0.2); }
+.ficha:disabled[b-nk09nfwom2] { opacity: 0.5; cursor: default; }
+.ficha.is-actual[b-nk09nfwom2] { border-color: #f5c15d; background: rgba(245, 193, 93, 0.25); }
+
+/* ---------- Animaciones ---------- */
+@keyframes entrar-b-nk09nfwom2 { from { opacity: 0; } to { opacity: 1; } }
+
+@keyframes mecer-b-nk09nfwom2 { from { rotate: -7deg; } to { rotate: 7deg; } }
+
+@keyframes respirar-b-nk09nfwom2 {
+    0%, 100% { transform: translateY(0) scale(1, 1); }
+    50% { transform: translateY(-4px) scale(1.015, 0.99); }
+}
+
+/* La bolsa cae desde arriba, rebota y se aplasta un poco */
+@keyframes caer-b-nk09nfwom2 {
+    0% { transform: translateY(-85vh) rotate(-12deg); }
+    55% { transform: translateY(0) rotate(3deg) scale(1.08, 0.88); }
+    72% { transform: translateY(-1.6rem) rotate(-2deg) scale(0.97, 1.05); }
+    86% { transform: translateY(0) scale(1.03, 0.97); }
+    100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes agitar-b-nk09nfwom2 {
+    0%, 100% { transform: rotate(0) scale(1); }
+    10% { transform: rotate(-9deg) translateX(-6px) scale(1.04, 0.96); }
+    22% { transform: rotate(9deg) translateX(6px) scale(0.97, 1.04); }
+    34% { transform: rotate(-8deg) translateX(-5px); }
+    46% { transform: rotate(8deg) translateX(5px); }
+    58% { transform: rotate(-6deg) translateX(-4px); }
+    70% { transform: rotate(6deg) translateX(4px); }
+    82% { transform: rotate(-3deg) scale(1.06, 0.94); }
+}
+
+/* La galleta sale de la bolsa (abajo), gira y se coloca arriba */
+@keyframes salir-b-nk09nfwom2 {
+    0% { transform: translateY(19rem) scale(0.2) rotate(-50deg); opacity: 0; }
+    35% { opacity: 1; }
+    65% { transform: translateY(-1.6rem) scale(1.12) rotate(14deg); }
+    82% { transform: translateY(0.3rem) scale(0.98) rotate(-4deg); }
+    100% { transform: translateY(0) scale(1) rotate(0); opacity: 1; }
+}
+
+@keyframes desplegar-b-nk09nfwom2 {
+    0% { transform: scaleY(0) rotateX(-70deg); opacity: 0; }
+    60% { opacity: 1; }
+    100% { transform: scaleY(1) rotateX(0); opacity: 1; }
+}
+
+@keyframes chispa-b-nk09nfwom2 {
+    0% { transform: rotate(var(--a)) translateY(0) scale(1); opacity: 1; }
+    100% { transform: rotate(var(--a)) translateY(-7.5rem) scale(0.2); opacity: 0; }
+}
+
+@media (max-width: 480px) {
+    .papel[b-nk09nfwom2] { padding: 0.9rem 1.1rem 1rem; }
+    .escenario[b-nk09nfwom2] { height: 21.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .overlay[b-nk09nfwom2], .farol[b-nk09nfwom2], .bolsa[b-nk09nfwom2], .bolsa.is-cayendo[b-nk09nfwom2], .fase-agitando .bolsa[b-nk09nfwom2], .galleta[b-nk09nfwom2], .papel[b-nk09nfwom2], .chispa[b-nk09nfwom2] { animation: none; }
+    .mitad[b-nk09nfwom2] { transition: none; }
+    .chispas[b-nk09nfwom2] { display: none; }
+}
+
+/* ---------- Pestanas: bolsa al azar / lista ---------- */
+.vistas[b-nk09nfwom2] {
+    display: inline-flex;
+    gap: 0.25rem;
+    margin: 0.2rem auto 0.6rem;
+    padding: 0.25rem;
+    border: 1px solid rgba(245, 193, 93, 0.3);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.25);
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.vista[b-nk09nfwom2] {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 40px;
+    padding: 0 1.1rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: rgba(255, 233, 189, 0.75);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.vista:hover[b-nk09nfwom2] { color: #fff; }
+.vista:focus-visible[b-nk09nfwom2] { outline: 2px solid #ffd27a; outline-offset: 2px; }
+.vista.is-activa[b-nk09nfwom2] { background: #b8232a; color: #fff; box-shadow: 0 2px 10px rgba(184, 35, 42, 0.5); }
+
+/* ---------- Vitrina de planes (mismo lenguaje que la vitrina de logros) ---------- */
+.vitrina[b-nk09nfwom2] { position: relative; perspective: 1900px; margin-top: 0.4rem; }
+
+.marco[b-nk09nfwom2] {
+    position: relative;
+    padding: 14px;
+    border-radius: 16px;
+    background-image:
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.1) 0 2px, transparent 2px 9px),
+        linear-gradient(135deg, #8d5c2b, #5b3916 48%, #7c5025);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55), inset 0 0 0 2px rgba(255, 214, 150, 0.14);
+    transform-style: preserve-3d;
+}
+
+.interior[b-nk09nfwom2] {
+    position: relative;
+    min-height: 300px;
+    padding: 12px 8px 0.6rem;
+    overflow: hidden;
+    border-radius: 8px;
+    background: radial-gradient(ellipse at 50% 0%, #41301f, #170f09 72%);
+    box-shadow: inset 0 0 44px rgba(0, 0, 0, 0.85);
+}
+
+.luz[b-nk09nfwom2] {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(255, 214, 150, 0.35), transparent 65%);
+    opacity: 0;
+    transition: opacity 1.6s ease 0.4s;
+    pointer-events: none;
+}
+
+.is-open .luz[b-nk09nfwom2] { opacity: 1; }
+
+.categoria[b-nk09nfwom2] {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0.5rem 4px 0.2rem;
+    font-family: "Saira Extra Condensed", "Muli", sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #ffd27a;
+}
+
+.categoria[b-nk09nfwom2]::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(245, 193, 93, 0.5), transparent); }
+.categoria small[b-nk09nfwom2] { order: 2; padding: 0.05rem 0.55rem; border-radius: 999px; background: rgba(245, 193, 93, 0.2); font-size: 0.75rem; letter-spacing: 0; }
+.categoria.is-hechos[b-nk09nfwom2] { color: #8fe3b4; }
+.categoria.is-hechos[b-nk09nfwom2]::after { background: linear-gradient(90deg, rgba(143, 227, 180, 0.45), transparent); }
+.categoria.is-hechos small[b-nk09nfwom2] { background: rgba(143, 227, 180, 0.2); }
+
+.balda[b-nk09nfwom2] { position: relative; padding: 4px 4px 0; }
+
+.objetos[b-nk09nfwom2] {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0 0 0.4rem;
+    list-style: none;
+}
+
+.tabla[b-nk09nfwom2] {
+    display: block;
+    height: 10px;
+    border-radius: 3px;
+    background: linear-gradient(#a8743a, #5d3a17);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.6);
+}
+
+.objeto[b-nk09nfwom2] {
+    appearance: none;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    width: 100%;
+    padding: 0.3rem 0.2rem 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(14px);
+}
+
+.is-open .objeto[b-nk09nfwom2] { animation: aparecer-b-nk09nfwom2 0.6s cubic-bezier(0.2, 0.9, 0.3, 1) calc(1.2s + var(--i, 0) * 90ms) both; }
+.objeto:focus-visible[b-nk09nfwom2] { outline: 2px solid #ffb347; outline-offset: 2px; border-radius: 10px; }
+
+.peana[b-nk09nfwom2] { position: relative; display: grid; place-items: center; padding-bottom: 8px; }
+
+.peana[b-nk09nfwom2]::after {
+    content: "";
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    bottom: 0;
+    height: 7px;
+    border-radius: 50%;
+    background: linear-gradient(#f3d78f, #8a6420);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+.medalla[b-nk09nfwom2] {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ff8a72, #c1272d);
+    box-shadow: 0 0 18px rgba(214, 60, 60, 0.5);
+    color: #fff3d9;
+    font-size: 1.5rem;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.medalla-icono[b-nk09nfwom2] { display: inline-flex; align-items: center; justify-content: center; }
+.objeto:hover .medalla[b-nk09nfwom2] { transform: translateY(-3px) scale(1.05); }
+.objeto.is-selected .medalla[b-nk09nfwom2] { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35), 0 0 34px rgba(255, 214, 150, 0.95); }
+.objeto.is-hecho .medalla[b-nk09nfwom2] { background: radial-gradient(circle at 35% 30%, #7fe6b0, #1f9a63); box-shadow: 0 0 18px rgba(63, 185, 127, 0.5); }
+
+/* Con foto: marco de polaroid ligeramente girado */
+.objeto.con-foto .medalla[b-nk09nfwom2] {
+    display: block;
+    overflow: hidden;
+    width: 82px;
+    height: 94px;
+    box-sizing: border-box;
+    padding: 5px 5px 17px;
+    border-radius: 3px;
+    background: #fdf9ef;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.5);
+    rotate: calc((var(--i, 0) % 3 - 1) * 3deg);
+}
+
+.objeto.con-foto .peana[b-nk09nfwom2] { padding-bottom: 18px; }
+.objeto.con-foto .placa[b-nk09nfwom2] { position: relative; z-index: 1; margin-top: 0.25rem; }
+.objeto.con-foto:hover .medalla[b-nk09nfwom2] { rotate: 0deg; }
+.objeto.con-foto.is-selected .medalla[b-nk09nfwom2] { rotate: 2deg; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4), 0 5px 12px rgba(0, 0, 0, 0.5), 0 0 34px rgba(255, 214, 150, 0.95); }
+.medalla-foto[b-nk09nfwom2], .ficha-foto[b-nk09nfwom2] { display: block; width: 100%; height: 100%; border-radius: 2px; object-fit: cover; object-position: 50% 30%; }
+
+.placa[b-nk09nfwom2] {
+    max-width: 100%;
+    padding: 0.12rem 0.55rem;
+    border-radius: 4px;
+    background: rgba(255, 241, 207, 0.9);
+    color: #3a2410;
+    font-size: 0.72rem;
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.objeto.is-hecho .placa[b-nk09nfwom2] { background: rgba(190, 240, 210, 0.92); color: #0f3a24; }
+
+/* Las dos puertas de cristal: giran sobre sus bisagras al abrir */
+.puertas[b-nk09nfwom2] { position: absolute; inset: 14px; transform-style: preserve-3d; pointer-events: none; }
+.is-closed .puertas[b-nk09nfwom2] { pointer-events: auto; cursor: pointer; }
+
+.puerta[b-nk09nfwom2] {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    box-sizing: border-box;
+    overflow: hidden;
+    border: 8px solid #6b4220;
+    border-radius: 6px;
+    background:
+        linear-gradient(115deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.05) 32%, rgba(255, 255, 255, 0.15) 58%, rgba(255, 255, 255, 0.03) 100%),
+        rgba(150, 190, 210, 0.07);
+    box-shadow: inset 0 0 0 1px rgba(255, 214, 150, 0.28), 0 0 22px rgba(0, 0, 0, 0.4);
+    transition: transform 1.8s cubic-bezier(0.55, 0.05, 0.2, 1);
+}
+
+.puerta-izq[b-nk09nfwom2] { left: 0; transform-origin: 0 50%; border-right-width: 4px; }
+.puerta-der[b-nk09nfwom2] { right: 0; transform-origin: 100% 50%; border-left-width: 4px; }
+.is-open .puerta-izq[b-nk09nfwom2] { transform: rotateY(-112deg); }
+.is-open .puerta-der[b-nk09nfwom2] { transform: rotateY(112deg); }
+
+.tirador[b-nk09nfwom2] {
+    position: absolute;
+    top: 50%;
+    width: 6px;
+    height: 64px;
+    margin-top: -32px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #f3d78f, #b8893a);
+    box-shadow: 0 0 8px rgba(255, 214, 150, 0.55);
+}
+
+.puerta-izq .tirador[b-nk09nfwom2] { right: 10px; }
+.puerta-der .tirador[b-nk09nfwom2] { left: 10px; }
+
+.is-closed .puerta[b-nk09nfwom2]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.3) 50%, transparent 62%);
+    transform: translateX(-130%);
+    animation: brillo-b-nk09nfwom2 5.5s ease-in-out infinite;
+}
+
+.abrir[b-nk09nfwom2] { position: absolute; left: 50%; top: 50%; z-index: 3; transform: translate(-50%, -50%); animation: latido-b-nk09nfwom2 2.4s ease-in-out infinite; }
+.abrir[b-nk09nfwom2]  .btn-cv { padding: 0.85rem 1.5rem; }
+
+.pie[b-nk09nfwom2] { height: 16px; margin: 0 22px; border-radius: 0 0 10px 10px; background: linear-gradient(#5a3813, #2f1d0a); box-shadow: 0 14px 24px rgba(0, 0, 0, 0.6); }
+
+/* ---------- Ficha de detalle ---------- */
+.ficha[b-nk09nfwom2] {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.4rem 1rem;
+    align-items: center;
+    margin-top: 1.2rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid rgba(245, 193, 93, 0.35);
+    border-radius: 14px;
+    background: rgba(20, 6, 8, 0.7);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+.ficha-cerrar[b-nk09nfwom2] { position: absolute; top: 0.4rem; right: 0.5rem; display: none; border: 0; background: none; color: #fff; font-size: 1.1rem; cursor: pointer; }
+.ficha-pista[b-nk09nfwom2] { grid-column: 1 / -1; margin: 0; text-align: center; color: rgba(255, 233, 189, 0.7); }
+
+.ficha-medalla[b-nk09nfwom2] {
+    display: grid;
+    place-items: center;
+    width: 5rem;
+    height: 5rem;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ff8a72, #c1272d);
+    color: #fff3d9;
+    font-size: 1.8rem;
+    animation: aparecer-b-nk09nfwom2 0.5s ease both;
+}
+
+.ficha-medalla.is-hecho[b-nk09nfwom2] { background: radial-gradient(circle at 35% 30%, #7fe6b0, #1f9a63); }
+.ficha-medalla.con-foto[b-nk09nfwom2] { display: block; overflow: hidden; width: 6.2rem; height: 7rem; box-sizing: border-box; padding: 6px 6px 22px; border-radius: 3px; background: #fdf9ef; rotate: -3deg; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5); }
+
+.ficha-estado[b-nk09nfwom2] { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.2rem; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #ffd27a; }
+.ficha-estado.is-hecho[b-nk09nfwom2] { color: #8fe3b4; }
+.ficha-titulo[b-nk09nfwom2] { margin: 0; font-size: 1.25rem; font-weight: 800; line-height: 1.2; color: #fff1cf; }
+.ficha-desc[b-nk09nfwom2] { margin: 0.25rem 0 0.6rem; font-size: 0.92rem; line-height: 1.45; color: rgba(255, 255, 255, 0.78); }
+
+.ficha-nav[b-nk09nfwom2] { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 0.8rem; }
+.ficha-pos[b-nk09nfwom2] { font-size: 0.85rem; font-weight: 700; color: rgba(255, 233, 189, 0.75); }
+
+/* ---------- Foto del plan: polaroid que cae sobre la mesa ---------- */
+.foto-fondo[b-nk09nfwom2] {
+    position: fixed;
+    inset: 0;
+    z-index: 3100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.4rem;
+    padding: 1rem;
+    background: rgba(12, 3, 5, 0.9);
+    animation: entrar-b-nk09nfwom2 0.3s ease both;
+}
+
+.polaroid[b-nk09nfwom2] {
+    position: relative;
+    width: min(84vw, 22rem);
+    margin: 0;
+    padding: 0.8rem 0.8rem 1rem;
+    background: #fdf9ef;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    color: #3a2a14;
+    transform-origin: 50% 0;
+    animation: caer-polaroid-b-nk09nfwom2 1.1s cubic-bezier(0.25, 1.4, 0.45, 1) both;
+}
+
+.cinta[b-nk09nfwom2] { position: absolute; top: -0.7rem; width: 4rem; height: 1.4rem; background: rgba(255, 224, 150, 0.75); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); }
+.cinta-izq[b-nk09nfwom2] { left: -1rem; rotate: -35deg; }
+.cinta-der[b-nk09nfwom2] { right: -1rem; rotate: 35deg; }
+
+.polaroid-marco[b-nk09nfwom2] { position: relative; overflow: hidden; background: #15130f; }
+.polaroid-img[b-nk09nfwom2] { display: block; width: 100%; max-height: 58vh; object-fit: cover; }
+.polaroid-brillo[b-nk09nfwom2] { position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255, 255, 255, 0.28), transparent 40%); pointer-events: none; }
+.polaroid-pie[b-nk09nfwom2] { display: flex; flex-direction: column; gap: 0.2rem; padding-top: 0.8rem; text-align: center; }
+.polaroid-titulo[b-nk09nfwom2] { font-family: "Saira Extra Condensed", "Muli", sans-serif; font-size: 1.5rem; }
+.polaroid-texto[b-nk09nfwom2] { font-size: 0.9rem; line-height: 1.35; }
+
+@keyframes aparecer-b-nk09nfwom2 {
+    from { opacity: 0; transform: translateY(14px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes brillo-b-nk09nfwom2 { 0%, 60% { transform: translateX(-130%); } 100% { transform: translateX(130%); } }
+@keyframes latido-b-nk09nfwom2 { 0%, 100% { scale: 1; } 50% { scale: 1.05; } }
+@keyframes caer-polaroid-b-nk09nfwom2 {
+    from { opacity: 0; transform: translateY(-70vh) rotate(-14deg); }
+    to { opacity: 1; transform: rotate(-2deg); }
+}
+
+@media (max-width: 520px) {
+    .medalla[b-nk09nfwom2] { width: 58px; height: 58px; }
+    .objeto.con-foto .medalla[b-nk09nfwom2] { width: 70px; height: 80px; }
+    .placa[b-nk09nfwom2] { font-size: 0.66rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .is-open .objeto[b-nk09nfwom2], .ficha-medalla[b-nk09nfwom2], .polaroid[b-nk09nfwom2], .abrir[b-nk09nfwom2] { animation: none; opacity: 1; transform: none; }
+    .puerta[b-nk09nfwom2] { transition: none; }
+}
